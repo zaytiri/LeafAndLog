@@ -360,3 +360,82 @@ fun TrailLayer(
         }
     }
 }
+
+@Composable
+fun MealCard(
+title: String
+){
+    Column(
+        modifier = Modifier
+            .padding(start = 40.dp, end = 20.dp)
+            .height(100.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ){
+            Box(
+                modifier = Modifier
+                    .size(12.dp)
+                    .background(
+                        color = Color(68, 161, 148),
+                        shape = CircleShape
+                    ),
+            )
+            Spacer(modifier = Modifier.width(15.dp))
+            Text(
+                text = title,
+                fontSize = 15.sp,
+            )
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            modifier = Modifier
+                .padding(start = 20.dp)
+                .fillMaxWidth()
+                .height(75.dp)
+                .dropShadow(
+                    shape = RoundedCornerShape(20.dp),
+                    shadow = Shadow(
+                        radius = 3.dp,
+                        spread = 1.dp,
+                        color = Color(0x40000000),
+                        offset = DpOffset(x = 2.dp, 4.dp)
+                    )
+                )
+                .clip(RoundedCornerShape(10.dp))
+                .background(Color.White),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
+        ){
+            Text(text="Something that i ate today")
+        }
+    }
+}
+
+@Composable
+fun StaggeredCardWrapper(
+    index: Int,
+    trigger: Any,
+    content: @Composable () -> Unit
+) {
+    val animatable = remember { Animatable(0f) }
+
+    LaunchedEffect(trigger) {
+        animatable.snapTo(0f)
+        delay(index * 500L)
+        animatable.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(durationMillis = 500, easing = LinearEasing)
+        )
+    }
+
+    Box(
+        modifier = Modifier.graphicsLayer {
+            alpha = animatable.value
+            translationY = (1f - animatable.value) * 30.dp.toPx()
+            clip = false
+        }
+    ) {
+        content()
+    }
+}
