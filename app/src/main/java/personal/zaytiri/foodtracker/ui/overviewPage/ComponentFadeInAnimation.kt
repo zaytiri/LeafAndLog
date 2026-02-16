@@ -30,6 +30,9 @@ fun FadeInAnimation(
 ){
     val scrollState = rememberScrollState()
     Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(scrollState)
     ) {
         meals.forEachIndexed { index, meal ->
             StaggeredCardWrapper(index = index, trigger = selectedDate) {
