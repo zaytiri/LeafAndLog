@@ -1,5 +1,6 @@
 package personal.zaytiri.foodtracker.ui
 
+import android.R
 import android.R.attr.label
 import android.R.attr.onClick
 import android.R.attr.path
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -66,7 +68,9 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -107,8 +111,6 @@ fun CalendarPage() {
             onNext = { selectedDate = selectedDate.plusDays(7) },
             onToday = { selectedDate = it }
         )
-
-
 
         DateSelector(
             selectedDate = selectedDate,
@@ -381,13 +383,13 @@ title: String
                         shape = CircleShape
                     ),
             )
-            Spacer(modifier = Modifier.width(15.dp))
+            Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = title,
-                fontSize = 15.sp,
+                fontSize = 12.sp,
             )
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
         Row(
             modifier = Modifier
                 .padding(start = 20.dp)
@@ -404,10 +406,42 @@ title: String
                 )
                 .clip(RoundedCornerShape(10.dp))
                 .background(Color.White),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ){
-            Text(text="Something that i ate today")
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(start = 10.dp)
+                        .width(230.dp),
+                    verticalArrangement = Arrangement.SpaceEvenly
+                ){
+                    Text(
+                        text = "title of the meal",
+                        fontSize = 15.sp,
+                    )
+                    Spacer(modifier = Modifier.height(5.dp))
+                    Text(
+                        text = "list of ingredients separated by comma, alphabetically ordered, " +
+                                "like a looooooooot of ingredients, imagine its a lot of ingredients " +
+                                "and i want to have a defined height and width and i want to have an " +
+                                "eliipsis at the end of it.",
+                        fontSize = 10.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                IconButton(onClick = {}) {
+                    Icon(Icons.Default.KeyboardArrowRight, contentDescription = null)
+                }
+            }
+
+
         }
     }
 }
