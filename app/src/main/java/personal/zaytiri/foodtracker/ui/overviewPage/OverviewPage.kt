@@ -98,16 +98,16 @@ fun CalendarPage() {
         pathProgress
     )
 
-    ManageMealComponent(onClick = {selectedDate})
+    FloatingButtonComponent(onClick = {selectedDate})
 }
 
 @Composable
 fun WelcomeSection(
     userName: String
-){
+) {
     Row(
         Modifier.padding(start = 20.dp, bottom = 20.dp)
-    ){
+    ) {
 
         Text(
             text = "Hello $userName",
@@ -115,24 +115,5 @@ fun WelcomeSection(
             fontWeight = FontWeight.SemiBold,
             fontSize = 20.sp,
         )
-    }
-}
-
-@Composable
-fun ManageMealComponent(
-    onClick: () -> Unit
-){
-    Box(modifier = Modifier.fillMaxSize()) {
-        SmallFloatingActionButton(
-            onClick = { onClick() },
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 32.dp),
-            containerColor = Turquoise,
-            contentColor = LightGray,
-            shape = CircleShape
-        ) {
-            Icon(Icons.Filled.Add, "Add new meal entry.")
-        }
     }
 }
