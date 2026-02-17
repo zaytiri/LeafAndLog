@@ -73,6 +73,21 @@ data class MealModel(
                 ),
             )
         }
+        fun getOrderedMealsGroupedByDate(meals: List<MealModel>): Map<LocalDate, List<MealModel>> {
+            val mappedMeals = mutableMapOf<LocalDate, MutableList<MealModel>>()
+            for (meal in meals){
+                val mapKey = LocalDate.of(meal.timeOfMeal.year, meal.timeOfMeal.month, meal.timeOfMeal.dayOfMonth)
+
+                val list = mappedMeals.getOrPut(mapKey) { mutableListOf() }
+                list.add(meal)
+            }
+
+            mappedMeals.forEach { (date, meals) ->
+                mappedMeals[date] = meals.sortedBy { it.timeOfMeal }.toMutableList()
+            }
+
+            return mappedMeals.toMap()
+        }
     }
 
     fun getIngredientsFormatted(): String {
