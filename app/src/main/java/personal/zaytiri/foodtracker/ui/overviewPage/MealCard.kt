@@ -23,10 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,25 +32,6 @@ import personal.zaytiri.foodtracker.ui.models.MealModel
 import personal.zaytiri.foodtracker.ui.theme.ShadowColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
-
-@Preview
-@Composable
-fun MealComponentPreview(){
-    MealComponent(
-        MealModel(
-            0, "breakfast", title = "oatmeal", listOf(
-                "oats",
-                "milk",
-                "walnuts",
-                "chopped apple",
-                "banana",
-                "chia seeds",
-                "maple syrup",
-                "sliced almonds"
-            )
-        )
-    )
-}
 
 @Composable
 fun MealComponent(
