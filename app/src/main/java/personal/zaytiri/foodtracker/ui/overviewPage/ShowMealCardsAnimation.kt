@@ -43,6 +43,10 @@ fun ShowMealCardsAnimation(
             .verticalScroll(scrollState)
     ) {
 
+        if(meals?.isEmpty() == true){
+            NoDataError()
+            return
+        }
 
         meals?.forEachIndexed { index, meal ->
             StaggeredCardWrapper(index = index, trigger = selectedDate) {
@@ -50,6 +54,27 @@ fun ShowMealCardsAnimation(
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
+    }
+}
+
+@Composable
+fun NoDataError(){
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(
+            Icons.Default.Warning,
+            contentDescription = null,
+            Modifier.size(30.dp)
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = "No entries found. Try adding a new meal entry.",
+            fontSize = 12.sp,
+        )
     }
 }
 
