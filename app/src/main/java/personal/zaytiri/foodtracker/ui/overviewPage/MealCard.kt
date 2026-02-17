@@ -31,6 +31,9 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import personal.zaytiri.foodtracker.ui.models.MealModel
+import personal.zaytiri.foodtracker.ui.theme.ShadowColor
+import personal.zaytiri.foodtracker.ui.theme.Turquoise
+import personal.zaytiri.foodtracker.ui.theme.White
 
 @Preview
 @Composable
@@ -86,12 +89,12 @@ fun MealCard(
                 shadow = Shadow(
                     radius = 3.dp,
                     spread = 1.dp,
-                    color = Color(0x40000000),
+                    color = ShadowColor,
                     offset = DpOffset(x = 2.dp, 4.dp)
                 )
             )
             .clip(RoundedCornerShape(10.dp))
-            .background(Color.White),
+            .background(White),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ){
@@ -139,7 +142,7 @@ fun MealCategory(
             modifier = Modifier
                 .size(12.dp)
                 .background(
-                    color = Color(68, 161, 148),
+                    color = Turquoise,
                     shape = CircleShape
                 ),
         )

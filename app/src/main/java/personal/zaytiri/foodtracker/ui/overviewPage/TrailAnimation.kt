@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import personal.zaytiri.foodtracker.ui.theme.Turquoise
 
 @Composable
 fun TrailLayer(
@@ -51,7 +52,7 @@ fun TrailLayer(
 
             drawPath(
                 path = drawPath,
-                color = Color(68, 161, 148).copy(alpha = 0.6f),
+                color = Turquoise.copy(alpha = 0.6f),
                 style = Stroke(
                     width = 3.dp.toPx(),
                     cap = StrokeCap.Round,

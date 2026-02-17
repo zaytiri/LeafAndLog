@@ -32,6 +32,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import personal.zaytiri.foodtracker.ui.theme.Black
+import personal.zaytiri.foodtracker.ui.theme.Gray
+import personal.zaytiri.foodtracker.ui.theme.ShadowColor
+import personal.zaytiri.foodtracker.ui.theme.Turquoise
+import personal.zaytiri.foodtracker.ui.theme.White
 import java.time.DayOfWeek
 import java.time.LocalDate
 
@@ -43,7 +48,6 @@ fun DateSelector(
 ) {
     val startOfWeek = selectedDate.with(DayOfWeek.MONDAY)
     val days = (0..6).map { startOfWeek.plusDays(it.toLong()) }
-
 
     LazyRow(
         modifier = Modifier
@@ -73,13 +77,12 @@ fun DateItem(
     onClick: () -> Unit,
     onPositionCalculated: (Offset) -> Unit,
 ) {
-    val backgroundColor = if (isSelected) Color(63, 154, 174) else Color.White
-    val textColor = if (isSelected) Color.White else Color.Black
-    val dayOfTheWeekColor = if (isSelected) Color.White else Color.DarkGray
+    val backgroundColor = if (isSelected) Turquoise else White
+    val textColor = if (isSelected) White else Black
+    val dayOfTheWeekColor = if (isSelected) White else Gray
     val daySize = if (isSelected) 30.sp else 20.sp
     val scale by animateFloatAsState(if (isSelected) 1.3f else 1f)
     val interactionSource = remember { MutableInteractionSource() }
-
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -110,7 +113,7 @@ fun DateItem(
                     shadow = Shadow(
                         radius = 3.dp,
                         spread = 1.dp,
-                        color = Color(0x40000000),
+                        color = ShadowColor,
                         offset = DpOffset(x = 2.dp, 4.dp)
                     )
                 )

@@ -20,6 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import personal.zaytiri.foodtracker.ui.theme.Gray
+import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import java.time.LocalDate
 
 @Composable
@@ -55,7 +57,7 @@ fun MonthHeader(
                         .replaceFirstChar { it.uppercase() },
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(63, 154, 174)
+                    color = Turquoise
                 )
                 TextButton (
                     onClick = { onToday(LocalDate.now()) },
@@ -64,7 +66,7 @@ fun MonthHeader(
                         text = "Today",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(63, 154, 174)
+                        color = Gray
                     )
                 }
             }

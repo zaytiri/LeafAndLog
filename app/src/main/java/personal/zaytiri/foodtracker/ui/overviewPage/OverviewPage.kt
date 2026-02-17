@@ -51,7 +51,7 @@ fun CalendarPage() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xAFF7F9FC))
+            .background(LightGray)
             .padding(top = 100.dp)
     ) {
         WelcomeSection(
@@ -72,12 +72,14 @@ fun CalendarPage() {
                 selectedDateOffset = newOffset
             }
         )
+
         Spacer(modifier = Modifier.height(70.dp))
 
         FadeInAnimation(
             selectedDate,
             meals
         )
+
     }
 
     TrailLayer(
