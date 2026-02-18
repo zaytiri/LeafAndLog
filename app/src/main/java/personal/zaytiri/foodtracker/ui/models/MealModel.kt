@@ -101,4 +101,11 @@ data class MealModel(
     fun getIngredientsFormatted(): String {
         return ingredients.joinToString(separator = ", ")
     }
+
+    fun getTimeOfMealFormatted(): String {
+        val hour = timeOfMeal.hour.toString().padStart(2, '0')
+        val minute = timeOfMeal.minute.toString().padStart(2, '0')
+
+        return "$hour:$minute"
+    }
 }
