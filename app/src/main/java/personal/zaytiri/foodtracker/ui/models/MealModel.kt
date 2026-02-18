@@ -58,7 +58,6 @@ data class MealModel(
                     timeOfMeal = LocalDateTime.of(LocalDate.now().minusDays(1), LocalTime.of(13,30))
                 ),
                 MealModel(
-                    id = 3,
                     id = generateNewId(),
                     title = "Grilled Salmon",
                     category = "Dinner",
@@ -74,10 +73,10 @@ data class MealModel(
                 ),
             )
         }
-        fun getOrderedMealsGroupedByDate(meals: List<MealModel>): Map<LocalDate, List<MealModel>> {
+        fun getOrderedMealsGroupedByDate(meals: List<MealModel>): MutableMap<LocalDate, MutableList<MealModel>> {
             val mappedMeals = mutableMapOf<LocalDate, MutableList<MealModel>>()
             for (meal in meals){
-                val mapKey = LocalDate.of(meal.timeOfMeal.year, meal.timeOfMeal.month, meal.timeOfMeal.dayOfMonth)
+                val mapKey = meal.getMealKey()
 
                 val list = mappedMeals.getOrPut(mapKey) { mutableListOf() }
                 list.add(meal)
@@ -87,12 +86,16 @@ data class MealModel(
                 mappedMeals[date] = meals.sortedBy { it.timeOfMeal }.toMutableList()
             }
 
-            return mappedMeals.toMap()
+            return mappedMeals
         }
 
         fun generateNewId(): String {
             return UUID.randomUUID().toString()
         }
+    }
+
+    fun getMealKey(): LocalDate{
+        return LocalDate.of(timeOfMeal.year, timeOfMeal.month, timeOfMeal.dayOfMonth)
     }
 
     fun getIngredientsFormatted(): String {
