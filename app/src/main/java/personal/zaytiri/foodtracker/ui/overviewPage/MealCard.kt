@@ -1,5 +1,6 @@
 package personal.zaytiri.foodtracker.ui.overviewPage
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,8 +16,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -39,11 +46,11 @@ fun MealComponent(
 ){
     Column(
         modifier = Modifier
-            .padding(start = 40.dp, end = 20.dp)
+            .padding(start = 25.dp, end = 20.dp)
             .height(100.dp)
     ) {
         MealCategory(
-            mealDataModel.category
+            mealDataModel
         )
         Spacer(modifier = Modifier.height(10.dp))
         MealCard(
@@ -101,9 +108,15 @@ fun MealCard(
                 )
             }
 
-            IconButton(onClick = {}) {
-                Icon(Icons.Default.KeyboardArrowRight, contentDescription = null)
+            Column(
+
+            ) {
+
+                IconButton(onClick = {}) {
+                    Icon(Icons.Default.KeyboardArrowRight, contentDescription = null)
+                }
             }
+
         }
 
 
@@ -112,23 +125,33 @@ fun MealCard(
 
 @Composable
 fun MealCategory(
-    mealCategory: String
+    mealDataModel: MealModel
 ){
     Row(
         verticalAlignment = Alignment.CenterVertically
     ){
-        Box(
-            modifier = Modifier
-                .size(12.dp)
-                .background(
-                    color = Turquoise,
-                    shape = CircleShape
-                ),
-        )
-        Spacer(modifier = Modifier.width(12.dp))
+        Surface(
+            color = Turquoise.copy(alpha = 1f),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, Turquoise)
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = mealDataModel.getTimeOfMealFormatted(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = White,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+        Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = mealCategory,
+            text = mealDataModel.category,
             fontSize = 12.sp,
+            style = MaterialTheme.typography.labelLarge
         )
     }
 }
