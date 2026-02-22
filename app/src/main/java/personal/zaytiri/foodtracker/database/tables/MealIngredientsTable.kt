@@ -7,7 +7,6 @@ class MealIngredientsTable(context: Context) : AbstractTable(context) {
     companion object {
         const val COL_USER_ID = "user_id"
         const val COL_NAME = "name"
-        const val COL_MEALS_MEAL_CATEGORY_ID = "meals_meal_category_id"
     }
 
     override fun tableName(): String {
@@ -17,10 +16,9 @@ class MealIngredientsTable(context: Context) : AbstractTable(context) {
     override fun createTableSQL(): String {
         return """
             CREATE TABLE """ + tableName() + """ (
-                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID INTEGER,
                 $COL_NAME TEXT,
-                $COL_MEALS_MEAL_CATEGORY_ID INTEGER,
             )
         """.trimIndent()
     }
