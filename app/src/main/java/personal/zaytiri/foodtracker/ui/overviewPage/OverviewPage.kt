@@ -1,5 +1,6 @@
 package personal.zaytiri.foodtracker.ui.overviewPage
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -26,9 +27,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.ui.models.MealModel
+import personal.zaytiri.foodtracker.ui.models.MealViewModel
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.LocalDate
+import kotlin.collections.get
+import kotlin.plus
 
+@SuppressLint("MutableCollectionMutableState")
 @Preview
 @Composable
 fun CalendarPage() {
@@ -79,11 +84,9 @@ fun CalendarPage() {
 
         ShowMealCardsAnimation(
             selectedDate,
-            currentMeals
+            meals
         )
-
     }
-
 
     TrailLayer(
         selectedDateOffset,
@@ -92,7 +95,10 @@ fun CalendarPage() {
 
     FloatingButtonComponent(
         selectedDate,
-        meals
+        onUpdateMeals = { newMeal ->
+            val currentList = meals[selectedDate] ?: emptyList()
+            meals = meals + (selectedDate to (currentList + newMeal))
+        }
     )
 }
 

@@ -54,7 +54,7 @@ import kotlin.collections.getOrPut
 @Composable
 fun FloatingButtonComponent(
     selectedDate: LocalDate,
-    meals: MutableMap<LocalDate, MutableList<MealModel>>
+    onUpdateMeals: (MealModel) -> Unit
 ){
     val sheetState = rememberModalBottomSheetState()
     var isSheetOpen by remember { mutableStateOf(false) }
@@ -82,9 +82,9 @@ fun FloatingButtonComponent(
         ) {
             MealEntryForm(
                 onSave = { newMeal ->
-                    val list = meals.getOrPut(selectedDate) { mutableListOf() }
-                    list.add(newMeal)
-                    isSheetOpen = false },
+                    onUpdateMeals(newMeal)
+                    isSheetOpen = false
+                },
                 selectedDate
             )
         }
