@@ -25,20 +25,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.yield
-import personal.zaytiri.foodtracker.ui.models.MealViewModel
-import personal.zaytiri.foodtracker.ui.repositories.MealRepository
+import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.LocalDate
 
-@Preview
-@Composable
-fun CalendarPagePreview(){
-    CalendarPage(MealViewModel(MealRepository()))
-}
 @SuppressLint("MutableCollectionMutableState")
 @Composable
-fun CalendarPage(viewModel: MealViewModel) {
+fun CalendarPage(viewModel: ViewModel) {
     var selectedDate by remember { mutableStateOf(LocalDate.now()) }
     var selectedDateOffset by remember { mutableStateOf(Offset.Zero) }
     val pathProgress = remember { Animatable(0f) }
@@ -95,9 +90,7 @@ fun CalendarPage(viewModel: MealViewModel) {
     FloatingButtonComponent(
         selectedDate,
         onUpdateMeals = { newMeal ->
-//            val currentList = meals[selectedDate] ?: emptyList()
-//            meals = meals + (selectedDate to (currentList + newMeal))
-            viewModel.addMeal(selectedDate, newMeal)
+            viewModel.addMeal(newMeal)
         }
     )
 }

@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.models
+package personal.zaytiri.foodtracker.domain.models
 
 import java.time.LocalDate
 import java.time.LocalDateTime

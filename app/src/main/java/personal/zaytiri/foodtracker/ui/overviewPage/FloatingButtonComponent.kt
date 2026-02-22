@@ -40,15 +40,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import personal.zaytiri.foodtracker.ui.models.MealModel
-import personal.zaytiri.foodtracker.ui.models.MealModel.Companion.generateNewId
+import personal.zaytiri.foodtracker.domain.models.MealModel
+import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.util.UUID
-import kotlin.collections.getOrPut
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
