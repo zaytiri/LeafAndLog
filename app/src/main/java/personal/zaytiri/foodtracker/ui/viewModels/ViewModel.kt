@@ -7,9 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
-import personal.zaytiri.foodtracker.database.tables.MealsTable
 import personal.zaytiri.foodtracker.domain.models.MealModel
-import personal.zaytiri.foodtracker.domain.repositories.IMealRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealRepository
 import java.time.LocalDate
 import kotlin.collections.sortedBy
@@ -28,7 +26,7 @@ class ViewModel(
         }
 
         viewModelScope.launch {
-            meals = MealModel.getOrderedMealsGroupedByDate(mealsRepository.getMeals(fromDate, toDate))
+            meals = MealModel.getOrderedMealsGroupedByDate(mealsRepository.get(fromDate, toDate))
         }
     }
 
