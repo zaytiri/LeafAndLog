@@ -23,7 +23,7 @@ class MealsTable(context: Context) : AbstractTable(context) {
     override fun createTableSQL(): String {
         return """
             CREATE TABLE """ + tableName() + """ (
-                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID INTEGER,
                 $COL_NAME TEXT,
                 $COL_DATE DATE,
