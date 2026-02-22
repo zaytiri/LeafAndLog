@@ -26,25 +26,24 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.yield
-import personal.zaytiri.foodtracker.ui.models.MealModel
 import personal.zaytiri.foodtracker.ui.models.MealViewModel
+import personal.zaytiri.foodtracker.ui.repositories.MealRepository
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.LocalDate
-import kotlin.collections.get
-import kotlin.plus
 
-@SuppressLint("MutableCollectionMutableState")
 @Preview
 @Composable
-fun CalendarPage() {
+fun CalendarPagePreview(){
+    CalendarPage(MealViewModel(MealRepository()))
+}
+@SuppressLint("MutableCollectionMutableState")
+@Composable
+fun CalendarPage(viewModel: MealViewModel) {
     var selectedDate by remember { mutableStateOf(LocalDate.now()) }
     var selectedDateOffset by remember { mutableStateOf(Offset.Zero) }
-
     val pathProgress = remember { Animatable(0f) }
 
-    val previewData = MealModel.getPreviewData()
-    val meals = MealModel.getOrderedMealsGroupedByDate(previewData)
-    val currentMeals = if(meals.containsKey(selectedDate)) meals[selectedDate] else emptyList()
+    val meals = viewModel.meals
 
     LaunchedEffect(selectedDate) {
         pathProgress.snapTo(0f)
@@ -96,8 +95,9 @@ fun CalendarPage() {
     FloatingButtonComponent(
         selectedDate,
         onUpdateMeals = { newMeal ->
-            val currentList = meals[selectedDate] ?: emptyList()
-            meals = meals + (selectedDate to (currentList + newMeal))
+//            val currentList = meals[selectedDate] ?: emptyList()
+//            meals = meals + (selectedDate to (currentList + newMeal))
+            viewModel.addMeal(selectedDate, newMeal)
         }
     )
 }
