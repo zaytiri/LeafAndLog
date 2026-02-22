@@ -9,7 +9,6 @@ class MealsTable(context: Context) : AbstractTable(context) {
         const val COL_NAME = "name"
         const val COL_DATE = "date"
         const val COL_MEAL_CATEGORY_ID = "meal_category_id"
-        const val COL_MEALS_MEAL_COMPONENTS_ID = "meals_meal_components_id"
         const val COL_IS_FAVORITE = "is_favorite"
         const val COL_SCORE = "score"
         const val COL_TAG_ID = "tag_id"
@@ -28,7 +27,6 @@ class MealsTable(context: Context) : AbstractTable(context) {
                 $COL_NAME TEXT,
                 $COL_DATE DATE,
                 $COL_MEAL_CATEGORY_ID INTEGER,
-                $COL_MEALS_MEAL_COMPONENTS_ID INTEGER,
                 $COL_IS_FAVORITE BOOLEAN,
                 $COL_SCORE INTEGER,
                 $COL_TAG_ID INTEGER,
