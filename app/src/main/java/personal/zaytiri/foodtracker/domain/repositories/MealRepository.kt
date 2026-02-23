@@ -35,6 +35,14 @@ class MealRepository(context: Context) {
     }
 
     fun add(newMeal: MealModel) {
-        TODO("Not yet implemented")
+        var query = AddNewMeal(
+            mealsTable,
+            mealsIngredientsTable,
+            ingredientsTable,
+        )
+
+        query.addNewMeal(newMeal)
     }
+
+
 }
