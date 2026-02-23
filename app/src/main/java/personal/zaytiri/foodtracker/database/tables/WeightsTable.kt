@@ -21,7 +21,7 @@ class WeightsTable(context: Context) : AbstractTable(context) {
                 $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID INTEGER,
                 $COL_NAME TEXT,
-                $COL_DATE DATE                
+                $COL_DATE TEXT                
             )
         """.trimIndent()
     }
