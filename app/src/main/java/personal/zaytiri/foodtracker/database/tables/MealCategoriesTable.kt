@@ -3,6 +3,7 @@ package personal.zaytiri.foodtracker.database.tables
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import personal.zaytiri.foodtracker.database.base.AbstractTable
+import personal.zaytiri.foodtracker.database.tables.GoalsTable.Companion.COL_ID
 
 class MealCategoriesTable(context: Context) : AbstractTable(context) {
     companion object {
@@ -19,7 +20,7 @@ class MealCategoriesTable(context: Context) : AbstractTable(context) {
     override fun createTableSQL(): String {
         return """
             CREATE TABLE """ + tableName() + """ (
-                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID TEXT,
                 $COL_NAME TEXT,
             )

@@ -16,7 +16,7 @@ class UsersTable(context: Context) : AbstractTable(context) {
     override fun createTableSQL(): String {
         return """
             CREATE TABLE """ + tableName() + """ (
-                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_ID TEXT PRIMARY KEY,
                 $COL_NAME TEXT
             )
         """.trimIndent()

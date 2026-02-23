@@ -8,7 +8,7 @@ class WeightsTable(context: Context) : AbstractTable(context) {
         const val COL_ID = "weight_id"
         const val COL_NAME = "weight_name"
         const val COL_USER_ID = "user_id"
-        const val COL_DATE = "date"
+        const val COL_DATE = "weight_date"
     }
 
     override fun tableName(): String {
@@ -18,7 +18,7 @@ class WeightsTable(context: Context) : AbstractTable(context) {
     override fun createTableSQL(): String {
         return """
             CREATE TABLE """ + tableName() + """ (
-                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID INTEGER,
                 $COL_NAME TEXT,
                 $COL_DATE DATE                

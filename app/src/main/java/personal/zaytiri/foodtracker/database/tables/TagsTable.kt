@@ -17,8 +17,8 @@ class TagsTable(context: Context) : AbstractTable(context) {
     override fun createTableSQL(): String {
         return """
             CREATE TABLE """ + tableName() + """ (
-                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
                 $COL_NAME TEXT,
+                $COL_ID TEXT PRIMARY KEY,
             )
         """.trimIndent()
     }
