@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,16 +21,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.yield
-import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 import personal.zaytiri.foodtracker.ui.theme.LightGray
+import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
+import java.time.DayOfWeek
 import java.time.LocalDate
 
 @SuppressLint("MutableCollectionMutableState")
@@ -37,6 +39,13 @@ fun CalendarPage(viewModel: ViewModel) {
     var selectedDate by remember { mutableStateOf(LocalDate.now()) }
     var selectedDateOffset by remember { mutableStateOf(Offset.Zero) }
     val pathProgress = remember { Animatable(0f) }
+
+    val startOfWeek = selectedDate.with(DayOfWeek.MONDAY)
+    val days = (0..6).map { startOfWeek.plusDays(it.toLong()) }
+
+    LaunchedEffect(startOfWeek) {
+        viewModel.loadMeals(days[0], days[6])
+    }
 
     val meals = viewModel.meals
 
