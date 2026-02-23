@@ -6,7 +6,8 @@ import personal.zaytiri.foodtracker.database.base.AbstractTable
 
 class TagsTable(context: Context) : AbstractTable(context) {
     companion object {
-        const val COL_NAME = "name"
+        const val COL_ID = "tag_id"
+        const val COL_NAME = "tag_name"
     }
 
     override fun tableName(): String {

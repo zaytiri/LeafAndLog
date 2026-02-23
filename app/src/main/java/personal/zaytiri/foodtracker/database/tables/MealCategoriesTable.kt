@@ -6,13 +6,14 @@ import personal.zaytiri.foodtracker.database.base.AbstractTable
 
 class MealCategoriesTable(context: Context) : AbstractTable(context) {
     companion object {
-        const val COL_NAME = "name"
+        const val COL_ID = "category_id"
+        const val COL_NAME = "category_name"
         const val COL_USER_ID = "user_id"
     }
 
 
     override fun tableName(): String {
-        return "meal_categories"
+        return "categories"
     }
 
     override fun createTableSQL(): String {

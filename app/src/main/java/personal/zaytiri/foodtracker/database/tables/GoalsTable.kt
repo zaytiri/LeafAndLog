@@ -5,7 +5,8 @@ import personal.zaytiri.foodtracker.database.base.AbstractTable
 
 class GoalsTable(context: Context) : AbstractTable(context) {
     companion object {
-        const val COL_NAME = "name"
+        const val COL_ID = "goal_id"
+        const val COL_NAME = "goal_name"
         const val COL_USER_ID = "user_id"
     }
 
