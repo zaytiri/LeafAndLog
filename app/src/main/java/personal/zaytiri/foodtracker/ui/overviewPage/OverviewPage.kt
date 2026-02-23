@@ -48,6 +48,7 @@ fun CalendarPage(viewModel: ViewModel) {
     }
 
     val meals = viewModel.meals
+    val currentMeals = meals.getOrDefault(selectedDate, emptyList())
 
     LaunchedEffect(selectedDate) {
         pathProgress.snapTo(0f)
@@ -95,10 +96,12 @@ fun CalendarPage(viewModel: ViewModel) {
         }
     }
 
-    TrailLayer(
-        selectedDateOffset,
-        pathProgress
-    )
+    if(!currentMeals.isEmpty()){
+        TrailLayer(
+            selectedDateOffset,
+            pathProgress
+        )
+    }
 
     FloatingButtonComponent(
         selectedDate,

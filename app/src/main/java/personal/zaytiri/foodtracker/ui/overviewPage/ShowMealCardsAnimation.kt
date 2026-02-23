@@ -28,14 +28,14 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import java.time.LocalDate
+import kotlin.collections.forEachIndexed
 
 @Composable
 fun ShowMealCardsAnimation(
     selectedDate: LocalDate,
-    meals: Map<LocalDate, List<MealModel>>
+    currentMeals: List<MealModel>
 ){
     val scrollState = rememberScrollState()
-    val currentMeals = if(meals.containsKey(selectedDate)) meals[selectedDate] else emptyList()
 
     Column(
         modifier = Modifier
@@ -43,12 +43,12 @@ fun ShowMealCardsAnimation(
             .verticalScroll(scrollState)
     ) {
 
-        if(currentMeals?.isEmpty() == true){
+        if(currentMeals.isEmpty()){
             NoDataError()
             return
         }
 
-        currentMeals?.forEachIndexed { index, meal ->
+        currentMeals.forEachIndexed { index, meal ->
             StaggeredCardWrapper(index = index, trigger = selectedDate) {
                 MealComponent(meal)
             }
