@@ -1,8 +1,10 @@
 package personal.zaytiri.foodtracker.database.base
 
+import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
+import java.util.UUID
 
 abstract class AbstractTable(context: Context) {
 
@@ -36,7 +38,13 @@ abstract class AbstractTable(context: Context) {
         return databaseConnection.writableDatabase.rawQuery(sql, values)
     }
 
-    companion object {
-        const val COL_ID = "id"
+    fun insert(values: ContentValues): Boolean {
+        val db = databaseConnection.writableDatabase
+        val newRowId = db.insert(tableName(), null, values)
+        return newRowId != -1L
+    }
+
+    fun generateNewId(): String {
+        return UUID.randomUUID().toString()
     }
 }
