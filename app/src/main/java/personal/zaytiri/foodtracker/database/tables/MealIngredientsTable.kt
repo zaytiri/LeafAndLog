@@ -8,7 +8,6 @@ class MealIngredientsTable(context: Context) : AbstractTable(context) {
         const val COL_ID = "ingredient_id"
         const val COL_NAME = "ingredient_name"
         const val COL_USER_ID = "user_id"
-        const val COL_NAME = "name"
     }
 
     override fun tableName(): String {
@@ -20,7 +19,7 @@ class MealIngredientsTable(context: Context) : AbstractTable(context) {
             CREATE TABLE """ + tableName() + """ (
                 $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID INTEGER,
-                $COL_NAME TEXT,
+                $COL_NAME TEXT
             )
         """.trimIndent()
     }

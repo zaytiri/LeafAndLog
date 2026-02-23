@@ -22,7 +22,7 @@ class MealCategoriesTable(context: Context) : AbstractTable(context) {
             CREATE TABLE """ + tableName() + """ (
                 $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID TEXT,
-                $COL_NAME TEXT,
+                $COL_NAME TEXT
             )
         """.trimIndent()
     }

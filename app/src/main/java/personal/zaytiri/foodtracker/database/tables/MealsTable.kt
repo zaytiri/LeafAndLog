@@ -31,7 +31,7 @@ class MealsTable(context: Context) : AbstractTable(context) {
                 $COL_IS_FAVORITE BOOLEAN,
                 $COL_SCORE INTEGER,
                 $COL_TAG_ID INTEGER,
-                $COL_PHOTO_PATH TEXT,
+                $COL_PHOTO_PATH TEXT
             )
         """.trimIndent()
     }
