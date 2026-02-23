@@ -76,10 +76,14 @@ fun CalendarPage(viewModel: ViewModel) {
 
         Spacer(modifier = Modifier.height(70.dp))
 
-        ShowMealCardsAnimation(
-            selectedDate,
-            meals
-        )
+        if (viewModel.isLoading) {
+            LoadingCircle()
+        } else {
+            ShowMealCardsAnimation(
+                selectedDate,
+                currentMeals
+            )
+        }
     }
 
     TrailLayer(
@@ -112,3 +116,14 @@ fun WelcomeSection(
     }
 }
 
+@Composable
+fun LoadingCircle(){
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ){
+        CircularProgressIndicator()
+    }
+}
