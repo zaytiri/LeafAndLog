@@ -3,7 +3,6 @@ package personal.zaytiri.foodtracker.database.tables
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import personal.zaytiri.foodtracker.database.base.AbstractTable
-import personal.zaytiri.foodtracker.database.tables.GoalsTable.Companion.COL_ID
 
 class MealCategoriesTable(context: Context) : AbstractTable(context) {
     companion object {
