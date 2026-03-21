@@ -8,10 +8,13 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,46 +41,63 @@ class MainActivity : ComponentActivity() {
                     snackbarHostState.showSnackbar(message)
                 }
             }
-            
+
             val viewModel: ViewModel = viewModel()
             var currentScreen by remember { mutableStateOf(MealCategory.CALENDAR_PAGE.label) }
 
-            Scaffold(
-                snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
-            ) { padding ->
-                Box(modifier = Modifier.padding(padding)) {
-                    FoodTrackerAppTheme {
-                        AnimatedContent(
-                            targetState = currentScreen,
-                            transitionSpec = {
-                                slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
-                            }
-                        ) { targetScreen ->
-                            when (targetScreen) {
-                                MealCategory.CALENDAR_PAGE.label -> {
-                                    CalendarPage(
-                                        viewModel,
-                                        onNavigateToAddMeal = {
-                                            currentScreen = MealCategory.ADD_MEAL_PAGE.label
-                                        })
-                                }
+            MainScaffold(snackbarHostState = snackbarHostState) {
+                AnimatedContent(
+                    targetState = currentScreen,
+                    transitionSpec = {
+                        slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+                    }
+                ) { targetScreen ->
+                    when (targetScreen) {
+                        MealCategory.CALENDAR_PAGE.label -> {
+                            CalendarPage(
+                                viewModel,
+                                onNavigateToAddMeal = {
+                                    currentScreen = MealCategory.ADD_MEAL_PAGE.label
+                                })
+                        }
 
-                                MealCategory.ADD_MEAL_PAGE.label -> {
-                                    AddMealPage(
-                                        selectedDate = viewModel.selectedDate,
-                                        onUpdateMeals = { newMeal ->
-                                            viewModel.addMeal(newMeal)
-                                        },
-                                        onNavigateBack = {
-                                            currentScreen = MealCategory.CALENDAR_PAGE.label
-                                        },
-                                        onShowMessage = showSnackbar
-                                    )
-                                }
-                            }
+                        MealCategory.ADD_MEAL_PAGE.label -> {
+                            AddMealPage(
+                                selectedDate = viewModel.selectedDate,
+                                onUpdateMeals = { newMeal ->
+                                    viewModel.addMeal(newMeal)
+                                },
+                                onNavigateBack = {
+                                    currentScreen = MealCategory.CALENDAR_PAGE.label
+                                },
+                                onShowMessage = showSnackbar
+                            )
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun MainScaffold(
+    snackbarHostState: SnackbarHostState,
+    content: @Composable () -> Unit
+) {
+    Scaffold(
+        snackbarHost = {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .imePadding()
+                    .navigationBarsPadding()
+            )
+        }
+    ) { padding ->
+        FoodTrackerAppTheme {
+            Box(modifier = Modifier.padding(padding)) {
+                content()
             }
         }
     }
