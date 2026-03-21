@@ -115,7 +115,8 @@ fun WelcomeSection(
     userName: String
 ) {
     Row(
-        Modifier.padding(start = 20.dp, bottom = 20.dp)
+        Modifier
+            .padding(top = 5.dp, start = 20.dp, bottom = 20.dp),
     ) {
 
         Text(
