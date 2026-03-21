@@ -97,7 +97,7 @@ fun MealEntryForm(
 ) {
     var title by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("Breakfast") }
-    var ingredientsText by remember { mutableStateOf("") }
+    val ingredients = remember { mutableStateListOf<String>() }
 
     Column(
         modifier = Modifier
@@ -142,8 +142,14 @@ fun MealEntryForm(
             modifier = Modifier.fillMaxWidth()
         )
 
-        IngredientTagInput()
-
+        IngredientTagInput(
+            onAddIngredient = {
+                ingredients.add(it)
+            },
+            onRemoveIngredient = {
+                ingredients.remove(it)
+            }
+        )
 
         Button(
             onClick = {
@@ -151,8 +157,7 @@ fun MealEntryForm(
                     id = generateNewId(),
                     title = title,
                     category = category,
-                    ingredients = ingredientsText.split(",").map { it.trim() }
-                        .filter { it.isNotEmpty() },
+                    ingredients = ingredients.filter { it.isNotEmpty() },
                     timeOfMeal = LocalDateTime.of(selectedDate, LocalTime.now()),
                     isFavorite = checked
                 )
@@ -167,7 +172,10 @@ fun MealEntryForm(
 }
 
 @Composable
-fun IngredientTagInput() {
+fun IngredientTagInput(
+    onAddIngredient: (String) -> Unit,
+    onRemoveIngredient: (String) -> Unit,
+) {
     var textFieldValue by remember { mutableStateOf("") }
     val ingredientList = remember { mutableStateListOf<String>() }
 
@@ -182,6 +190,7 @@ fun IngredientTagInput() {
                     onClick = {
                         if (textFieldValue.isNotBlank()) {
                             ingredientList.add(textFieldValue.trim())
+                            onAddIngredient(textFieldValue.trim())
                             textFieldValue = ""
                         }
                     }
@@ -208,7 +217,10 @@ fun IngredientTagInput() {
                             contentDescription = "Delete",
                             Modifier
                                 .size(18.dp)
-                                .clickable { ingredientList.remove(ingredient) }
+                                .clickable {
+                                    ingredientList.remove(ingredient)
+                                    onRemoveIngredient(textFieldValue.trim())
+                                }
                         )
                     }
                 )
