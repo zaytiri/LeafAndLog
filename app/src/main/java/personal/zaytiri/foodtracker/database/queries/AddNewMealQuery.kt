@@ -91,7 +91,7 @@ class AddNewMealQuery(
 
         ingredientsCursor.use { cursor ->
             if (cursor.moveToFirst()) {
-                return cursor.getString(cursor.getColumnIndexOrThrow(MealsTable.COL_ID))
+                return cursor.getString(cursor.getColumnIndexOrThrow(MealIngredientsTable.COL_ID))
             }
             return null
         }
