@@ -1,99 +1,74 @@
 package personal.zaytiri.foodtracker.ui.overviewPage
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
-import personal.zaytiri.foodtracker.ui.theme.White
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
-fun FloatingButtonComponent(
+fun AddMealPage(
     selectedDate: LocalDate,
-    onUpdateMeals: (MealModel) -> Unit
+    onUpdateMeals: (MealModel) -> Unit,
+    onNavigateBack: () -> Unit,
+    onShowMessage: (String) -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState()
-    var isSheetOpen by remember { mutableStateOf(false) }
+    BackHandler { onNavigateBack() }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        SmallFloatingActionButton(
-            onClick = { isSheetOpen = true },
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 32.dp),
-            containerColor = Turquoise,
-            contentColor = White,
-            shape = CircleShape
-        ) {
-            Icon(Icons.Filled.Add, "Add button.")
-        }
-    }
-
-    if (isSheetOpen) {
-        ModalBottomSheet(
-            onDismissRequest = { isSheetOpen = false },
-            sheetState = sheetState,
-            containerColor = White,
-            dragHandle = { BottomSheetDefaults.DragHandle() }
-        ) {
-            MealEntryForm(
-                onSave = { newMeal ->
-                    onUpdateMeals(newMeal)
-                    isSheetOpen = false
-                },
-                selectedDate
-            )
-        }
-    }
+    MealEntryForm(
+        onSave = { newMeal ->
+            onUpdateMeals(newMeal)
+        },
+        selectedDate,
+        onNavigateBack,
+        onShowMessage
+    )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MealEntryForm(
     onSave: (MealModel) -> Unit,
-    selectedDate: LocalDate
+    selectedDate: LocalDate,
+    onNavigateBack: () -> Unit,
+    onShowMessage: (String) -> Unit
 ) {
     var title by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("Breakfast") }
@@ -103,7 +78,8 @@ fun MealEntryForm(
         modifier = Modifier
             .fillMaxWidth()
             .padding(24.dp)
-            .navigationBarsPadding(),
+            .navigationBarsPadding()
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text("Add New Meal", style = MaterialTheme.typography.headlineSmall)
@@ -153,6 +129,11 @@ fun MealEntryForm(
 
         Button(
             onClick = {
+
+                if (ingredients.isEmpty()) {
+                    onShowMessage("Meal have have at least one ingredient.")
+                }
+
                 val newMeal = MealModel(
                     id = generateNewId(),
                     title = title,
@@ -162,6 +143,7 @@ fun MealEntryForm(
                     isFavorite = checked
                 )
                 onSave(newMeal)
+                onNavigateBack()
             },
             modifier = Modifier.fillMaxWidth(),
             enabled = title.isNotBlank()
@@ -219,7 +201,7 @@ fun IngredientTagInput(
                                 .size(18.dp)
                                 .clickable {
                                     ingredientList.remove(ingredient)
-                                    onRemoveIngredient(textFieldValue.trim())
+                                    onRemoveIngredient(ingredient)
                                 }
                         )
                     }

@@ -3,7 +3,24 @@ package personal.zaytiri.foodtracker
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
+import personal.zaytiri.foodtracker.ui.overviewPage.AddMealPage
 import personal.zaytiri.foodtracker.ui.overviewPage.CalendarPage
 import personal.zaytiri.foodtracker.ui.theme.FoodTrackerAppTheme
 import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
@@ -12,11 +29,61 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val viewModel: ViewModel = viewModel()
+            val snackbarHostState = remember { SnackbarHostState() }
+            val scope = rememberCoroutineScope()
 
-            FoodTrackerAppTheme {
-                CalendarPage(viewModel)
+            val showSnackbar: (String) -> Unit = { message ->
+                scope.launch {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    snackbarHostState.showSnackbar(message)
+                }
+            }
+            
+            val viewModel: ViewModel = viewModel()
+            var currentScreen by remember { mutableStateOf(MealCategory.CALENDAR_PAGE.label) }
+
+            Scaffold(
+                snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+            ) { padding ->
+                Box(modifier = Modifier.padding(padding)) {
+                    FoodTrackerAppTheme {
+                        AnimatedContent(
+                            targetState = currentScreen,
+                            transitionSpec = {
+                                slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+                            }
+                        ) { targetScreen ->
+                            when (targetScreen) {
+                                MealCategory.CALENDAR_PAGE.label -> {
+                                    CalendarPage(
+                                        viewModel,
+                                        onNavigateToAddMeal = {
+                                            currentScreen = MealCategory.ADD_MEAL_PAGE.label
+                                        })
+                                }
+
+                                MealCategory.ADD_MEAL_PAGE.label -> {
+                                    AddMealPage(
+                                        selectedDate = viewModel.selectedDate,
+                                        onUpdateMeals = { newMeal ->
+                                            viewModel.addMeal(newMeal)
+                                        },
+                                        onNavigateBack = {
+                                            currentScreen = MealCategory.CALENDAR_PAGE.label
+                                        },
+                                        onShowMessage = showSnackbar
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
+}
+
+enum class MealCategory(val label: String) {
+    CALENDAR_PAGE("calendar"),
+    ADD_MEAL_PAGE("add_meal"),
 }

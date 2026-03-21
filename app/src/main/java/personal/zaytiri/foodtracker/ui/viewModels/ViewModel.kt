@@ -10,7 +10,6 @@ import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.repositories.MealRepository
 import java.time.LocalDate
-import kotlin.collections.sortedBy
 
 class ViewModel(
     application: Application
@@ -19,10 +18,12 @@ class ViewModel(
     var meals by mutableStateOf(mapOf<LocalDate, List<MealModel>>())
         private set
 
+    var selectedDate by mutableStateOf(LocalDate.now())
+
     var isLoading by mutableStateOf(false)
 
     fun loadMeals(fromDate: LocalDate, toDate: LocalDate, isPreview: Boolean = false) {
-        if(isPreview){
+        if (isPreview) {
             meals = MealModel.getOrderedMealsGroupedByDate(MealModel.getPreviewData())
             return
         }

@@ -31,16 +31,17 @@ import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 import java.time.DayOfWeek
-import java.time.LocalDate
 
 @SuppressLint("MutableCollectionMutableState")
 @Composable
-fun CalendarPage(viewModel: ViewModel) {
-    var selectedDate by remember { mutableStateOf(LocalDate.now()) }
+fun CalendarPage(
+    viewModel: ViewModel,
+    onNavigateToAddMeal: () -> Unit
+) {
     var selectedDateOffset by remember { mutableStateOf(Offset.Zero) }
     val pathProgress = remember { Animatable(0f) }
 
-    val startOfWeek = selectedDate.with(DayOfWeek.MONDAY)
+    val startOfWeek = viewModel.selectedDate.with(DayOfWeek.MONDAY)
     val days = (0..6).map { startOfWeek.plusDays(it.toLong()) }
 
     LaunchedEffect(startOfWeek) {
@@ -48,9 +49,9 @@ fun CalendarPage(viewModel: ViewModel) {
     }
 
     val meals = viewModel.meals
-    val currentMeals = meals.getOrDefault(selectedDate, emptyList())
+    val currentMeals = meals.getOrDefault(viewModel.selectedDate, emptyList())
 
-    LaunchedEffect(selectedDate) {
+    LaunchedEffect(viewModel.selectedDate) {
         pathProgress.snapTo(0f)
         yield()
         pathProgress.animateTo(
@@ -70,15 +71,15 @@ fun CalendarPage(viewModel: ViewModel) {
         )
 
         MonthHeader(
-            currentMonth = selectedDate,
-            onPrevious = { selectedDate = selectedDate.minusDays(7) },
-            onNext = { selectedDate = selectedDate.plusDays(7) },
-            onToday = { selectedDate = it }
+            currentMonth = viewModel.selectedDate,
+            onPrevious = { viewModel.selectedDate = viewModel.selectedDate.minusDays(7) },
+            onNext = { viewModel.selectedDate = viewModel.selectedDate.plusDays(7) },
+            onToday = { viewModel.selectedDate = it }
         )
 
         DateSelector(
-            selectedDate = selectedDate,
-            onDateSelected = { selectedDate = it },
+            selectedDate = viewModel.selectedDate,
+            onDateSelected = { viewModel.selectedDate = it },
             onOffsetChanged = { newOffset ->
                 selectedDateOffset = newOffset
             }
@@ -90,26 +91,24 @@ fun CalendarPage(viewModel: ViewModel) {
             LoadingCircle()
         } else {
             ShowMealCardsAnimation(
-                selectedDate,
+                viewModel.selectedDate,
                 currentMeals
             )
         }
     }
 
-    if(!currentMeals.isEmpty()){
+    if (!currentMeals.isEmpty()) {
         TrailLayer(
             selectedDateOffset,
             pathProgress
         )
     }
 
-    FloatingButtonComponent(
-        selectedDate,
-        onUpdateMeals = { newMeal ->
-            viewModel.addMeal(newMeal)
-        }
+    AddMealFloatingButtonComponent(
+        onNavigateTo = { onNavigateToAddMeal() }
     )
 }
+
 
 @Composable
 fun WelcomeSection(
@@ -129,13 +128,13 @@ fun WelcomeSection(
 }
 
 @Composable
-fun LoadingCircle(){
+fun LoadingCircle() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-    ){
+    ) {
         CircularProgressIndicator()
     }
 }
