@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,7 +40,6 @@ fun MealCardComponent(
     Column(
         modifier = Modifier
             .padding(start = 25.dp, end = 20.dp)
-            .height(100.dp)
     ) {
         MealCategory(
             mealDataModel
@@ -63,7 +61,6 @@ fun MealCard(
         modifier = Modifier
             .padding(start = 20.dp)
             .fillMaxWidth()
-            .height(75.dp)
             .dropShadow(
                 shape = RoundedCornerShape(20.dp),
                 shadow = Shadow(
@@ -74,7 +71,8 @@ fun MealCard(
                 )
             )
             .clip(RoundedCornerShape(10.dp))
-            .background(White),
+            .background(White)
+            .padding(vertical = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -86,25 +84,21 @@ fun MealCard(
             Column(
                 modifier = Modifier
                     .padding(start = 10.dp)
-                    .width(230.dp),
+                    .weight(1f),
                 verticalArrangement = Arrangement.SpaceEvenly
             ) {
                 Text(
                     text = mealDataModel.title,
-                    fontSize = 15.sp,
+                    fontSize = 18.sp,
                 )
                 Spacer(modifier = Modifier.height(5.dp))
                 Text(
                     text = ingredients,
-                    fontSize = 10.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    fontSize = 13.sp,
                 )
             }
 
-            Column(
-
-            ) {
+            Column {
 
                 IconButton(onClick = {}) {
                     Icon(Icons.Default.KeyboardArrowRight, contentDescription = null)
