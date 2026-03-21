@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -53,7 +54,7 @@ import java.time.LocalTime
 fun FloatingButtonComponent(
     selectedDate: LocalDate,
     onUpdateMeals: (MealModel) -> Unit
-){
+) {
     val sheetState = rememberModalBottomSheetState()
     var isSheetOpen by remember { mutableStateOf(false) }
 
@@ -109,6 +110,18 @@ fun MealEntryForm(
 
         val categories = listOf("Breakfast", "Lunch", "Dinner", "Snack")
 
+        var checked by remember { mutableStateOf(true) }
+
+        Column() {
+            Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
+            Switch(
+                checked = checked,
+                onCheckedChange = {
+                    checked = it
+                }
+            )
+        }
+
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -140,7 +153,8 @@ fun MealEntryForm(
                     category = category,
                     ingredients = ingredientsText.split(",").map { it.trim() }
                         .filter { it.isNotEmpty() },
-                    timeOfMeal = LocalDateTime.of(selectedDate, LocalTime.now())
+                    timeOfMeal = LocalDateTime.of(selectedDate, LocalTime.now()),
+                    isFavorite = checked
                 )
                 onSave(newMeal)
             },
@@ -192,7 +206,9 @@ fun IngredientTagInput() {
                         Icon(
                             Icons.Default.Close,
                             contentDescription = "Delete",
-                            Modifier.size(18.dp).clickable { ingredientList.remove(ingredient) }
+                            Modifier
+                                .size(18.dp)
+                                .clickable { ingredientList.remove(ingredient) }
                         )
                     }
                 )
