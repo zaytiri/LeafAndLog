@@ -128,17 +128,18 @@ fun MealEntryForm(
         )
 
         Button(
-            onClick = {
+            onClick = onClick@{
 
                 if (ingredients.isEmpty()) {
                     onShowMessage("Meal have have at least one ingredient.")
+                    return@onClick
                 }
 
                 val newMeal = MealModel(
                     id = generateNewId(),
                     title = title,
                     category = category,
-                    ingredients = ingredients.filter { it.isNotEmpty() },
+                    ingredients = ingredients,
                     timeOfMeal = LocalDateTime.of(selectedDate, LocalTime.now()),
                     isFavorite = checked
                 )
