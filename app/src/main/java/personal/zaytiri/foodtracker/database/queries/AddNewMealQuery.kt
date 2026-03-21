@@ -65,7 +65,7 @@ class AddNewMealQuery(
             put(
                 MealsTable.COL_DATE,
                 newMeal.timeOfMeal.toString()
-            ) // TODO: need to check if i can just do toString()
+            )
             put(MealsTable.COL_CATEGORY_ID, getCategoryId(newMeal.category))
             put(MealsTable.COL_IS_FAVORITE, newMeal.isFavorite)
             put(MealsTable.COL_SCORE, 0) // TODO: need to incorporate score somehow
