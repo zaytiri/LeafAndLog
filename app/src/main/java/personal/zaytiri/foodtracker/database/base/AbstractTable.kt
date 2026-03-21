@@ -29,7 +29,10 @@ abstract class AbstractTable(context: Context) {
 
         if (!exists) {
             db.execSQL(createTableSQL())
-            populateDefaultsIfAny(db)
+            val count = DatabaseUtils.queryNumEntries(db, tableName())
+            if (count == 0L) {
+                populateDefaultsIfAny(db)
+            }
         }
         db.close()
     }
