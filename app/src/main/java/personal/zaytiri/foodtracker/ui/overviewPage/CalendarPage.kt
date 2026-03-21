@@ -64,7 +64,7 @@ fun CalendarPage(
         modifier = Modifier
             .fillMaxSize()
             .background(LightGray)
-            .padding(top = 100.dp)
+            .padding(top = 20.dp)
     ) {
         WelcomeSection(
             "catarina"

@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -24,7 +23,7 @@ import personal.zaytiri.foodtracker.ui.theme.Turquoise
 fun TrailLayer(
     selectedDateOffset: Offset,
     pathProgress: Animatable<Float, AnimationVector1D>
-){
+) {
     if (selectedDateOffset == Offset.Zero) return
 
     val density = LocalDensity.current
@@ -32,7 +31,7 @@ fun TrailLayer(
     val path = remember(selectedDateOffset) {
         with(density) {
             val startX = selectedDateOffset.x
-            val startY = selectedDateOffset.y + 10.dp.toPx()
+            val startY = selectedDateOffset.y - 10.dp.toPx()
 
             Path().apply {
                 moveTo(startX, startY)
@@ -48,7 +47,12 @@ fun TrailLayer(
 
             val pathMeasure = PathMeasure(path.asAndroidPath(), false)
             val drawPath = Path()
-            pathMeasure.getSegment(0f, pathMeasure.length * pathProgress.value, drawPath.asAndroidPath(), true)
+            pathMeasure.getSegment(
+                0f,
+                pathMeasure.length * pathProgress.value,
+                drawPath.asAndroidPath(),
+                true
+            )
 
             drawPath(
                 path = drawPath,
