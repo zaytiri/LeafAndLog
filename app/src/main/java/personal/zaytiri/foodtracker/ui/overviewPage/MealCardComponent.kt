@@ -35,9 +35,9 @@ import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
 
 @Composable
-fun MealComponent(
+fun MealCardComponent(
     mealDataModel: MealModel
-){
+) {
     Column(
         modifier = Modifier
             .padding(start = 25.dp, end = 20.dp)
@@ -56,7 +56,7 @@ fun MealComponent(
 @Composable
 fun MealCard(
     mealDataModel: MealModel
-){
+) {
     val ingredients = mealDataModel.getIngredientsFormatted()
 
     Row(
@@ -77,7 +77,7 @@ fun MealCard(
             .background(White),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
-    ){
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth(),
@@ -88,7 +88,7 @@ fun MealCard(
                     .padding(start = 10.dp)
                     .width(230.dp),
                 verticalArrangement = Arrangement.SpaceEvenly
-            ){
+            ) {
                 Text(
                     text = mealDataModel.title,
                     fontSize = 15.sp,
@@ -120,10 +120,10 @@ fun MealCard(
 @Composable
 fun MealCategory(
     mealDataModel: MealModel
-){
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically
-    ){
+    ) {
         Surface(
             color = Turquoise.copy(alpha = 1f),
             shape = RoundedCornerShape(16.dp),
