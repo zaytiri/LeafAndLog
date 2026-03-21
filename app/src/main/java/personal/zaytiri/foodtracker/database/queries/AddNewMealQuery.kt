@@ -1,6 +1,7 @@
 package personal.zaytiri.foodtracker.database.queries
 
 import android.content.ContentValues
+import personal.zaytiri.foodtracker.database.tables.MealCategoriesTable
 import personal.zaytiri.foodtracker.database.tables.MealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsMealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsTable
@@ -10,6 +11,7 @@ class AddNewMealQuery(
     private var mealsTable: MealsTable,
     private var mealsIngredientsTable: MealsMealIngredientsTable,
     private var ingredientsTable: MealIngredientsTable,
+    private var categoryTable: MealCategoriesTable,
 ) {
     fun addNewMeal(newMeal: MealModel) {
         val storedIngredientsIds = mutableListOf<String>()
@@ -64,7 +66,7 @@ class AddNewMealQuery(
                 MealsTable.COL_DATE,
                 newMeal.timeOfMeal.toString()
             ) // TODO: need to check if i can just do toString()
-            put(MealsTable.COL_CATEGORY_ID, newMeal.category)
+            put(MealsTable.COL_CATEGORY_ID, getCategoryId(newMeal.category))
             put(MealsTable.COL_IS_FAVORITE, newMeal.isFavorite)
             put(MealsTable.COL_SCORE, 0) // TODO: need to incorporate score somehow
             put(MealsTable.COL_TAG_ID, 0) // TODO: need to incorporate tags
@@ -95,12 +97,27 @@ class AddNewMealQuery(
         }
     }
 
+    fun getCategoryId(categoryName: String): String? {
+        val categoryCursor = categoryTable.rawQuery(
+            "SELECT ${MealCategoriesTable.COL_ID} FROM ${categoryTable.tableName()} " +
+                    "WHERE ${MealCategoriesTable.COL_NAME} == ?",
+            arrayOf(categoryName)
+        )
+
+        categoryCursor.use { cursor ->
+            if (cursor.moveToFirst()) {
+                return cursor.getString(cursor.getColumnIndexOrThrow(MealCategoriesTable.COL_ID))
+            }
+            return null
+        }
+    }
+
     fun insertNewIngredient(ingredientId: String, ingredientName: String): Boolean {
         val ingredientsTableValues = ContentValues().apply {
             put(MealIngredientsTable.COL_ID, ingredientId)
             put(MealIngredientsTable.COL_NAME, ingredientName)
         }
 
-        return !ingredientsTable.insert(ingredientsTableValues)
+        return ingredientsTable.insert(ingredientsTableValues)
     }
 }
