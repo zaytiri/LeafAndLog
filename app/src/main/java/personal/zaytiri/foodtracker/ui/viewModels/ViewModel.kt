@@ -8,8 +8,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.domain.models.MealCategoryModel
+import personal.zaytiri.foodtracker.domain.models.MealIngredientModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.repositories.MealCategoryRepository
+import personal.zaytiri.foodtracker.domain.repositories.MealIngredientsRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealRepository
 import java.time.LocalDate
 
@@ -20,10 +22,16 @@ class ViewModel(
     private var mealsCategoryRepository: MealCategoryRepository =
         MealCategoryRepository(application.applicationContext)
 
+    private var mealsIngredientsRepository: MealIngredientsRepository =
+        MealIngredientsRepository(application.applicationContext)
+
     var meals by mutableStateOf(mapOf<LocalDate, List<MealModel>>())
         private set
 
     var categories by mutableStateOf<List<MealCategoryModel>>(emptyList())
+        private set
+
+    var ingredients by mutableStateOf<List<MealIngredientModel>>(emptyList())
         private set
 
     var selectedDate by mutableStateOf(LocalDate.now())
@@ -82,6 +90,12 @@ class ViewModel(
     fun loadCategories() {
         viewModelScope.launch {
             categories = mealsCategoryRepository.getCategories()
+        }
+    }
+
+    fun loadIngredients() {
+        viewModelScope.launch {
+            ingredients = mealsIngredientsRepository.getIngredients()
         }
     }
 }

@@ -50,6 +50,7 @@ fun CalendarPage(
     LaunchedEffect(startOfWeek) {
         viewModel.loadMeals(days[0], days[6])
         viewModel.loadCategories()
+        viewModel.loadIngredients() // i should only load again is there are new ingredients // or i should just update the list when adding a new ingredient
     }
 
     val meals = viewModel.meals
