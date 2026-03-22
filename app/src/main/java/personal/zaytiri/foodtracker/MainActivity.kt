@@ -3,17 +3,26 @@ package personal.zaytiri.foodtracker
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -23,21 +32,35 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.ui.overviewPage.AddMealPage
 import personal.zaytiri.foodtracker.ui.overviewPage.CalendarPage
 import personal.zaytiri.foodtracker.ui.overviewPage.EditMealPage
 import personal.zaytiri.foodtracker.ui.theme.FoodTrackerAppTheme
+import personal.zaytiri.foodtracker.ui.theme.Gray
+import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
+
+            val navController = rememberNavController()
             val snackbarHostState = remember { SnackbarHostState() }
             val scope = rememberCoroutineScope()
+            val viewModel: ViewModel = viewModel()
 
             val showSnackbar: (String) -> Unit = { message ->
                 scope.launch {
@@ -46,49 +69,54 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            val viewModel: ViewModel = viewModel()
-            var currentScreen by remember { mutableStateOf(PageType.CALENDAR_PAGE.label) }
             var selectedMealForEdit by remember { mutableStateOf<MealModel?>(null) }
 
             CompositionLocalProvider(
                 LocalViewModel provides viewModel,
                 LocalShowSnackbar provides showSnackbar,
             ) {
-                MainScaffold(snackbarHostState = snackbarHostState) {
-                    AnimatedContent(
-                        targetState = currentScreen,
-                        transitionSpec = {
-                            slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
+                MainScaffold(
+                    navController = navController,
+                    snackbarHostState = snackbarHostState
+                ) { innerPadding ->
+
+                    NavHost(
+                        navController = navController,
+                        startDestination = PageType.CALENDAR_PAGE.label,
+                        modifier = Modifier.padding(innerPadding),
+                        enterTransition = { slideInHorizontally { it } },
+                        exitTransition = { slideOutHorizontally { -it } }
+                    ) {
+                        composable(PageType.CALENDAR_PAGE.label) {
+                            CalendarPage(
+                                onNavigateToAddMeal = { navController.navigate(PageType.ADD_MEAL_PAGE.label) },
+                                onNavigateToEditMeal = { meal ->
+                                    selectedMealForEdit = meal
+                                    navController.navigate(PageType.EDIT_MEAL_PAGE.label)
+                                }
+                            )
                         }
-                    ) { targetScreen ->
-                        when (targetScreen) {
-                            PageType.CALENDAR_PAGE.label -> {
-                                CalendarPage(
-                                    onNavigateToAddMeal = {
-                                        currentScreen = PageType.ADD_MEAL_PAGE.label
-                                    },
-                                    onNavigateToEditMeal = {
-                                        currentScreen = PageType.EDIT_MEAL_PAGE.label
-                                        selectedMealForEdit = it
-                                    },
-                                )
-                            }
 
-                            PageType.ADD_MEAL_PAGE.label -> {
-                                AddMealPage(
-                                    onNavigateBack = {
-                                        currentScreen = PageType.CALENDAR_PAGE.label
-                                    },
-                                )
-                            }
+                        composable(PageType.STATS_PAGE.label) {
+//                            StatsPage()
+                        }
 
-                            PageType.EDIT_MEAL_PAGE.label -> {
+                        composable(PageType.PROFILE_PAGE.label) {
+//                            SettingsPage()
+                        }
+
+                        composable(PageType.ADD_MEAL_PAGE.label) {
+                            AddMealPage(
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(PageType.EDIT_MEAL_PAGE.label) {
+                            val meal = selectedMealForEdit
+                            if (meal != null) {
                                 EditMealPage(
-                                    selectedMealForEdit!!,
-                                    onNavigateBack = {
-                                        currentScreen = PageType.CALENDAR_PAGE.label
-                                    }
-                                )
+                                    meal,
+                                    onNavigateBack = { navController.popBackStack() })
                             }
                         }
                     }
@@ -100,9 +128,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScaffold(
+    navController: NavHostController,
     snackbarHostState: SnackbarHostState,
-    content: @Composable () -> Unit
+    content: @Composable (PaddingValues) -> Unit
 ) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
     Scaffold(
         snackbarHost = {
             SnackbarHost(
@@ -111,14 +143,79 @@ fun MainScaffold(
                     .imePadding()
                     .navigationBarsPadding()
             )
-        }
+        },
+        bottomBar = {
+            val topLevelScreens = listOf(
+                PageType.CALENDAR_PAGE.label,
+                PageType.STATS_PAGE.label,
+                PageType.PROFILE_PAGE.label
+            )
+            if (currentRoute in topLevelScreens) {
+                NavigationBar(
+                    containerColor = Turquoise.copy(alpha = 0.3f),
+                    tonalElevation = 8.dp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(30.dp, 30.dp))
+
+                ) {
+                    NavBarItem(
+                        "Statistics",
+                        Icons.Default.Close,
+                        PageType.STATS_PAGE.label,
+                        currentRoute,
+                        navController,
+                    )
+                    NavBarItem(
+                        "Home",
+                        Icons.Default.Home,
+                        PageType.CALENDAR_PAGE.label,
+                        currentRoute,
+                        navController,
+                    )
+                    NavBarItem(
+                        "Profile",
+                        Icons.Default.Settings,
+                        PageType.PROFILE_PAGE.label,
+                        currentRoute,
+                        navController,
+                    )
+                }
+            }
+        },
     ) { padding ->
         FoodTrackerAppTheme {
-            Box(modifier = Modifier.padding(padding)) {
-                content()
-            }
+            content(padding)
         }
     }
+}
+
+@Composable
+fun RowScope.NavBarItem(
+    iconText: String,
+    icon: ImageVector,
+    screen: String,
+    currentRoute: String?,
+    navController: NavController
+) {
+    NavigationBarItem(
+        selected = currentRoute == screen,
+        onClick = {
+            if (currentRoute != screen) navController.navigate(
+                screen
+            )
+        },
+        label = { Text(iconText) },
+        icon = { Icon(icon, null) },
+        colors = NavigationBarItemDefaults.colors(
+            indicatorColor = Turquoise.copy(alpha = 0.15f),
+
+            selectedIconColor = Gray,
+            selectedTextColor = Gray,
+
+            unselectedIconColor = Turquoise,
+            unselectedTextColor = Turquoise
+        )
+    )
 }
 
 val LocalViewModel = staticCompositionLocalOf<ViewModel> {
@@ -133,4 +230,6 @@ enum class PageType(val label: String) {
     CALENDAR_PAGE("calendar"),
     ADD_MEAL_PAGE("add_meal"),
     EDIT_MEAL_PAGE("edit_meal"),
+    STATS_PAGE("stats_meal"),
+    PROFILE_PAGE("profile_meal"),
 }
