@@ -10,9 +10,11 @@ import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.domain.models.MealCategoryModel
 import personal.zaytiri.foodtracker.domain.models.MealIngredientModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
+import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.domain.repositories.MealCategoryRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealIngredientsRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealRepository
+import personal.zaytiri.foodtracker.domain.repositories.TagsRepository
 import java.time.LocalDate
 
 class ViewModel(
@@ -21,9 +23,10 @@ class ViewModel(
     private var mealsRepository: MealRepository = MealRepository(application.applicationContext)
     private var mealsCategoryRepository: MealCategoryRepository =
         MealCategoryRepository(application.applicationContext)
-
     private var mealsIngredientsRepository: MealIngredientsRepository =
         MealIngredientsRepository(application.applicationContext)
+    private var tagsRepository: TagsRepository =
+        TagsRepository(application.applicationContext)
 
     var meals by mutableStateOf(mapOf<LocalDate, List<MealModel>>())
         private set
@@ -32,6 +35,9 @@ class ViewModel(
         private set
 
     var ingredients by mutableStateOf<List<MealIngredientModel>>(emptyList())
+        private set
+
+    var tags by mutableStateOf<List<TagModel>>(emptyList())
         private set
 
     var selectedDate by mutableStateOf(LocalDate.now())
@@ -96,6 +102,12 @@ class ViewModel(
     fun loadIngredients() {
         viewModelScope.launch {
             ingredients = mealsIngredientsRepository.getIngredients()
+        }
+    }
+
+    fun loadTags() {
+        viewModelScope.launch {
+            tags = tagsRepository.getTags()
         }
     }
 }

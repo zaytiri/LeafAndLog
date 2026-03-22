@@ -1,5 +1,6 @@
 package personal.zaytiri.foodtracker.database.tables
 
+import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import personal.zaytiri.foodtracker.database.base.AbstractTable
@@ -24,16 +25,18 @@ class TagsTable(context: Context) : AbstractTable(context) {
     }
 
     override fun populateDefaultsIfAny(db: SQLiteDatabase) {
-        val insertSQL = "INSERT INTO " + tableName() + " (" + COL_NAME + ") VALUES (?)"
-        val stmt = db.compileStatement(insertSQL)
+        val valuesToInsert = mutableListOf<ContentValues>()
         listOf(
             "Healthy",
             "Not Healthy",
-            "Moderate Healthy",
-        )
-            .forEach {
-                stmt.bindString(1, it)
-                stmt.executeInsert()
+            "Moderately Healthy",
+        ).forEach {
+            val values = ContentValues().apply {
+                put(COL_ID, generateNewId())
+                put(COL_NAME, it)
             }
+            valuesToInsert.add(values)
+        }
+        insertBulk(db, valuesToInsert)
     }
 }
