@@ -29,6 +29,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
@@ -237,7 +238,18 @@ fun IngredientTagInput(
     onAddIngredient: (String) -> Unit,
     onRemoveIngredient: (String) -> Unit,
 ) {
-    var textFieldValue by remember { mutableStateOf("") }
+    val viewModel = LocalViewModel.current
+
+    //show list of ingredients as a search as typing feature
+    var searchQuery by remember { mutableStateOf("") }
+    val filteredIngredients = remember(searchQuery, viewModel.ingredients) {
+        if (searchQuery.length < 2) {
+            emptyList()
+        } else {
+            viewModel.ingredients.filter { it.name.contains(searchQuery, ignoreCase = true) }
+        }
+    }
+
     val ingredientList =
         remember {
             ingredients.toMutableStateList()
@@ -245,17 +257,17 @@ fun IngredientTagInput(
 
     Column(modifier = Modifier.padding(16.dp)) {
         OutlinedTextField(
-            value = textFieldValue,
-            onValueChange = { textFieldValue = it },
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
             label = { Text("Add Ingredient") },
             modifier = Modifier.fillMaxWidth(),
             trailingIcon = {
                 IconButton(
                     onClick = {
-                        if (textFieldValue.isNotBlank()) {
-                            ingredientList.add(textFieldValue.trim())
-                            onAddIngredient(textFieldValue.trim())
-                            textFieldValue = ""
+                        if (searchQuery.isNotBlank()) {
+                            ingredientList.add(searchQuery.trim())
+                            onAddIngredient(searchQuery.trim())
+                            searchQuery = ""
                         }
                     }
                 ) {
@@ -263,6 +275,34 @@ fun IngredientTagInput(
                 }
             }
         )
+
+        //show list of ingredients as a search as typing feature
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            filteredIngredients.forEach { ingredient ->
+                Text(
+                    text = ingredient.name,
+                    modifier = Modifier
+                        .padding(12.dp)
+                        .fillMaxWidth()
+                        .clickable {
+                            searchQuery = ingredient.name
+                        }
+                )
+                HorizontalDivider(thickness = 0.5.dp, color = Color.LightGray)
+            }
+        }
+
+        if (filteredIngredients.isEmpty() && searchQuery.length > 2) {
+            Text(
+                text = "No ingredients match '${searchQuery}'",
+                modifier = Modifier.padding(16.dp),
+                color = Color.Gray
+            )
+        }
+        ////
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -273,7 +313,7 @@ fun IngredientTagInput(
             ingredientList.forEach { ingredient ->
                 InputChip(
                     selected = false,
-                    onClick = { /* Optional: Edit logic */ },
+                    onClick = { },
                     label = { Text(ingredient) },
                     trailingIcon = {
                         Icon(
