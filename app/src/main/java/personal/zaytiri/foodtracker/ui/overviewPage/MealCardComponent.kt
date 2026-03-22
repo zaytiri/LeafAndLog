@@ -80,7 +80,7 @@ fun MealCardComponent(
                     modifier = Modifier
                         .size(60.dp)
                         .align(Alignment.TopEnd)
-                        .offset(x = (-10).dp, y = (-10).dp)
+                        .offset(x = (-10).dp, y = (-20).dp)
                         .clip(RoundedCornerShape(12.dp)),
                     contentScale = ContentScale.Crop
                 )
