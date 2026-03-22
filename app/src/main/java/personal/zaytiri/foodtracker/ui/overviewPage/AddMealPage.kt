@@ -58,7 +58,6 @@ import java.time.LocalTime
 @Composable
 fun AddMealPage(
     onNavigateBack: () -> Unit,
-    onShowMessage: (String) -> Unit
 ) {
     val viewModel = LocalViewModel.current
 
@@ -70,7 +69,6 @@ fun AddMealPage(
         },
         viewModel.selectedDate,
         onNavigateBack,
-        onShowMessage
     )
 }
 
@@ -80,8 +78,9 @@ fun MealEntryForm(
     onSave: (MealModel) -> Unit,
     selectedDate: LocalDate,
     onNavigateBack: () -> Unit,
-    onShowMessage: (String) -> Unit
 ) {
+    val onShowMessage = LocalShowSnackbar.current
+
     var title by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("Breakfast") }
     val ingredients = remember { mutableStateListOf<String>() }
@@ -148,7 +147,7 @@ fun MealEntryForm(
             onClick = onClick@{
 
                 if (ingredients.isEmpty()) {
-                    onShowMessage("Meal have have at least one ingredient.")
+                    onShowMessage("Meal must have at least one ingredient.")
                     return@onClick
                 }
 

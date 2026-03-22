@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
 
             CompositionLocalProvider(
                 LocalViewModel provides viewModel,
+                LocalShowSnackbar provides showSnackbar,
             ) {
                 MainScaffold(snackbarHostState = snackbarHostState) {
                     AnimatedContent(
@@ -106,6 +107,10 @@ fun MainScaffold(
 
 val LocalViewModel = staticCompositionLocalOf<ViewModel> {
     error("No ViewModel provided")
+}
+
+val LocalShowSnackbar = staticCompositionLocalOf<(String) -> Unit> {
+    { _ -> }
 }
 
 enum class MealCategory(val label: String) {
