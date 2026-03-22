@@ -13,14 +13,14 @@ class GetCategoriesQuery(
             arrayOf()
         )
 
-        val meals = mutableListOf<MealCategoriesRow>()
+        val categories = mutableListOf<MealCategoriesRow>()
 
         mealsCursor.use { cursor ->
             val catId = cursor.getColumnIndexOrThrow(MealCategoriesTable.COL_ID)
             val catName = cursor.getColumnIndexOrThrow(MealCategoriesTable.COL_NAME)
 
             while (cursor.moveToNext()) {
-                meals.add(
+                categories.add(
                     MealCategoriesRow(
                         categoryId = cursor.getString(catId),
                         categoryName = cursor.getString(catName),
@@ -29,7 +29,7 @@ class GetCategoriesQuery(
             }
         }
 
-        return meals
+        return categories
     }
 }
 
