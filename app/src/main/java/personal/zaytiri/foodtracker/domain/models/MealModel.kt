@@ -10,7 +10,7 @@ import java.time.LocalTime
 import java.util.UUID
 
 data class MealModel(
-    val id: String,
+    var id: String,
     val category: String,
     val title: String,
     val ingredients: List<String>,
@@ -136,6 +136,23 @@ data class MealModel(
             } catch (e: Exception) {
                 e.printStackTrace()
                 null
+            }
+        }
+
+        fun deletePhotoFile(path: String?) {
+            if (path.isNullOrBlank()) return
+            if (!path.contains("personal.zaytiri.foodtracker")) return
+
+            try {
+                val file = File(path)
+                if (file.exists()) {
+                    val deleted = file.delete()
+                    if (deleted) {
+                        println("DEBUG: Photo deleted successfully: $path")
+                    }
+                }
+            } catch (e: Exception) {
+                println("DEBUG: Failed to delete photo: ${e.message}")
             }
         }
     }

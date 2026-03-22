@@ -18,7 +18,7 @@ fun EditMealPage(
         mealModel = mealModel,
         formText = "Edit Meal",
         onSave = { newMeal ->
-//            viewModel.editMeal(newMeal)
+            viewModel.editMeal(newMeal)
         },
         viewModel.selectedDate,
         onNavigateBack,

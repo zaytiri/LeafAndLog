@@ -62,4 +62,12 @@ class ViewModel(
             }
         }
     }
+
+    fun editMeal(
+        meal: MealModel,
+    ) {
+        deleteMeal(meal)
+        meal.id = MealModel.generateNewId()
+        addMeal(meal)
+    }
 }
