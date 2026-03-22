@@ -46,6 +46,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import personal.zaytiri.foodtracker.LocalShowSnackbar
+import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
@@ -55,18 +57,18 @@ import java.time.LocalTime
 
 @Composable
 fun AddMealPage(
-    selectedDate: LocalDate,
-    onUpdateMeals: (MealModel) -> Unit,
     onNavigateBack: () -> Unit,
     onShowMessage: (String) -> Unit
 ) {
+    val viewModel = LocalViewModel.current
+
     BackHandler { onNavigateBack() }
 
     MealEntryForm(
         onSave = { newMeal ->
-            onUpdateMeals(newMeal)
+            viewModel.addMeal(newMeal)
         },
-        selectedDate,
+        viewModel.selectedDate,
         onNavigateBack,
         onShowMessage
     )

@@ -28,16 +28,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.yield
+import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.ui.theme.LightGray
-import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 import java.time.DayOfWeek
 
 @SuppressLint("MutableCollectionMutableState")
 @Composable
 fun CalendarPage(
-    viewModel: ViewModel,
     onNavigateToAddMeal: () -> Unit
 ) {
+    val viewModel = LocalViewModel.current
+
     var selectedDateOffset by remember { mutableStateOf(Offset.Zero) }
     val pathProgress = remember { Animatable(0f) }
 

@@ -15,11 +15,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
@@ -45,33 +47,32 @@ class MainActivity : ComponentActivity() {
             val viewModel: ViewModel = viewModel()
             var currentScreen by remember { mutableStateOf(MealCategory.CALENDAR_PAGE.label) }
 
-            MainScaffold(snackbarHostState = snackbarHostState) {
-                AnimatedContent(
-                    targetState = currentScreen,
-                    transitionSpec = {
-                        slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
-                    }
-                ) { targetScreen ->
-                    when (targetScreen) {
-                        MealCategory.CALENDAR_PAGE.label -> {
-                            CalendarPage(
-                                viewModel,
-                                onNavigateToAddMeal = {
-                                    currentScreen = MealCategory.ADD_MEAL_PAGE.label
-                                })
+            CompositionLocalProvider(
+                LocalViewModel provides viewModel,
+            ) {
+                MainScaffold(snackbarHostState = snackbarHostState) {
+                    AnimatedContent(
+                        targetState = currentScreen,
+                        transitionSpec = {
+                            slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
                         }
+                    ) { targetScreen ->
+                        when (targetScreen) {
+                            MealCategory.CALENDAR_PAGE.label -> {
+                                CalendarPage(
+                                    onNavigateToAddMeal = {
+                                        currentScreen = MealCategory.ADD_MEAL_PAGE.label
+                                    },
+                                )
+                            }
 
-                        MealCategory.ADD_MEAL_PAGE.label -> {
-                            AddMealPage(
-                                selectedDate = viewModel.selectedDate,
-                                onUpdateMeals = { newMeal ->
-                                    viewModel.addMeal(newMeal)
-                                },
-                                onNavigateBack = {
-                                    currentScreen = MealCategory.CALENDAR_PAGE.label
-                                },
-                                onShowMessage = showSnackbar
-                            )
+                            MealCategory.ADD_MEAL_PAGE.label -> {
+                                AddMealPage(
+                                    onNavigateBack = {
+                                        currentScreen = MealCategory.CALENDAR_PAGE.label
+                                    },
+                                )
+                            }
                         }
                     }
                 }
@@ -101,6 +102,10 @@ fun MainScaffold(
             }
         }
     }
+}
+
+val LocalViewModel = staticCompositionLocalOf<ViewModel> {
+    error("No ViewModel provided")
 }
 
 enum class MealCategory(val label: String) {
