@@ -2,6 +2,7 @@ package personal.zaytiri.foodtracker.domain.repositories
 
 import android.content.Context
 import personal.zaytiri.foodtracker.database.queries.AddNewMealQuery
+import personal.zaytiri.foodtracker.database.queries.DeleteMealQuery
 import personal.zaytiri.foodtracker.database.queries.GetMealsFromRange
 import personal.zaytiri.foodtracker.database.tables.MealCategoriesTable
 import personal.zaytiri.foodtracker.database.tables.MealIngredientsTable
@@ -46,5 +47,12 @@ class MealRepository(context: Context) {
         query.addNewMeal(newMeal)
     }
 
+    fun delete(mealId: String) {
+        val query = DeleteMealQuery(
+            mealsTable,
+            mealsIngredientsTable
+        )
 
+        query.deleteMeal(mealId)
+    }
 }

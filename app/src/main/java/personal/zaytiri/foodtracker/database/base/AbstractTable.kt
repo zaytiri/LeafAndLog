@@ -46,6 +46,7 @@ abstract class AbstractTable(context: Context) {
     fun insert(values: ContentValues): Boolean {
         val db = databaseConnection.writableDatabase
         val newRowId = db.insert(tableName(), null, values)
+        db.close()
         return newRowId != -1L
     }
 
@@ -53,6 +54,12 @@ abstract class AbstractTable(context: Context) {
         values.forEach { values ->
             db.insert(tableName(), null, values)
         }
+    }
+
+    fun delete(columnValue: String, columnName: String) {
+        val db = databaseConnection.writableDatabase
+        db.delete(tableName(), "$columnName = ?", arrayOf(columnValue))
+        db.close()
     }
 
     fun generateNewId(): String {

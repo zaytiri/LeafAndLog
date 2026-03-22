@@ -45,4 +45,21 @@ class ViewModel(
             meals = meals + (timeOfMeal to (currentList + meal).sortedBy { it.timeOfMeal })
         }
     }
+
+    fun deleteMeal(meal: MealModel) {
+        viewModelScope.launch {
+            mealsRepository.delete(meal.id)
+
+            val timeOfMeal = meal.timeOfMeal.toLocalDate()
+            val currentList = meals[timeOfMeal] ?: emptyList()
+
+            val updatedList = currentList.filter { it.id != meal.id }
+
+            meals = if (updatedList.isEmpty()) {
+                meals - timeOfMeal
+            } else {
+                meals + (timeOfMeal to updatedList)
+            }
+        }
+    }
 }
