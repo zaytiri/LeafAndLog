@@ -1,6 +1,6 @@
 package personal.zaytiri.foodtracker.ui.overviewPage
 
-import android.content.Context
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -42,14 +43,18 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import personal.zaytiri.foodtracker.LocalShowSnackbar
+import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
+import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -65,6 +70,7 @@ fun MealEntryForm(
     onNavigateBack: () -> Unit,
 ) {
     val onShowMessage = LocalShowSnackbar.current
+    val context = LocalContext.current
 
     val categories = listOf(
         "Breakfast",
@@ -73,13 +79,19 @@ fun MealEntryForm(
         "Snack"
     ) // TODO get from database instead of being hardcoded
 
+    var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
     var category by remember { mutableStateOf(mealModel?.category ?: "Breakfast") }
     val ingredients =
         remember {
             mealModel?.ingredients?.toMutableStateList() ?: mutableStateListOf()
         }
-    var photoPath by remember { mutableStateOf(mealModel?.photoPath.orEmpty()) }
+    var photoUri by remember {
+        mutableStateOf(
+            if (mealModel?.photoPath == null || mealModel.photoPath.isEmpty()) Uri.EMPTY
+            else Uri.fromFile(File(mealModel.photoPath))
+        )
+    }
     var checked by remember { mutableStateOf(mealModel?.isFavorite ?: false) }
 
     Column(
@@ -92,7 +104,7 @@ fun MealEntryForm(
     ) {
         Text(formText, style = MaterialTheme.typography.headlineSmall)
 
-        Column() {
+        Column {
             Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
             Switch(
                 checked = checked,
@@ -133,8 +145,8 @@ fun MealEntryForm(
         )
 
         ImageUploadScreen(
-            photoPath,
-            onPickImage = { photoPath = it }
+            photoUri,
+            onPickImage = { photoUri = it }
         )
 
         Button(
@@ -145,8 +157,15 @@ fun MealEntryForm(
                     return@onClick
                 }
 
+                MealModel.deletePhotoFile(mealModel?.photoPath ?: "")
+
+                var photoPath = ""
+                if (photoUri != Uri.EMPTY) {
+                    photoPath = MealModel.saveImageToInternalStorage(context, photoUri)!!
+                }
+
                 val newMeal = MealModel(
-                    id = generateNewId(),
+                    id = id,
                     title = title,
                     category = category,
                     ingredients = ingredients,
@@ -229,20 +248,20 @@ fun IngredientTagInput(
 
 @Composable
 fun ImageUploadScreen(
-    photoPath: String,
-    context: Context = LocalContext.current,
-    onPickImage: (String) -> Unit
+    photoUri: Uri,
+    onPickImage: (Uri) -> Unit
 ) {
-    var savedImagePath by remember { mutableStateOf<String?>(photoPath) }
+    var savedImagePath by remember { mutableStateOf(photoUri) }
 
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri ->
-        uri?.let {
-            savedImagePath = MealModel.saveImageToInternalStorage(context, it)
-
-            savedImagePath?.let { onPickImage(savedImagePath!!) }
+        var tempUri = uri
+        if (tempUri == null) {
+            tempUri = Uri.EMPTY
         }
+        savedImagePath = tempUri
+        onPickImage(tempUri)
     }
 
     Column(
@@ -251,17 +270,35 @@ fun ImageUploadScreen(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Button(onClick = {
-            launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        }) {
-            Text("Upload Photo")
+        Row {
+            IconButton(onClick = {
+                launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.upload_image),
+                    contentDescription = "Upload Image",
+                    modifier = Modifier.size(24.dp),
+                    tint = Turquoise
+                )
+            }
+
+            IconButton(onClick = {
+                savedImagePath = Uri.EMPTY
+                onPickImage(savedImagePath)
+            }) {
+                Icon(
+                    Icons.Default.Delete,
+                    contentDescription = "Remove Image",
+                    tint = Color.Red
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        savedImagePath?.let { path ->
+        if (savedImagePath != Uri.EMPTY && savedImagePath.path != "") {
             AsyncImage(
-                model = path,
+                model = savedImagePath,
                 contentDescription = "Saved Image",
                 modifier = Modifier
                     .size(200.dp)
@@ -271,4 +308,3 @@ fun ImageUploadScreen(
         }
     }
 }
-
