@@ -36,6 +36,7 @@ class GetMealsFromRange(
             val ingId = cursor.getColumnIndexOrThrow(MealIngredientsTable.COL_ID)
             val ingName = cursor.getColumnIndexOrThrow(MealIngredientsTable.COL_NAME)
             val photoPath = cursor.getColumnIndexOrThrow(MealsTable.COL_PHOTO_PATH)
+            val isFavorite = cursor.getColumnIndexOrThrow(MealsTable.COL_IS_FAVORITE)
 
             while (cursor.moveToNext()) {
                 meals.add(
@@ -47,7 +48,8 @@ class GetMealsFromRange(
                         categoryName = cursor.getString(catName),
                         ingredientId = cursor.getInt(ingId),
                         ingredientName = cursor.getString(ingName),
-                        photoPath = cursor.getString(photoPath)
+                        photoPath = cursor.getString(photoPath),
+                        isFavorite = cursor.getInt(isFavorite)
                     )
                 )
             }
@@ -66,4 +68,5 @@ data class MealsCategoriesIngredientsJoinedRow(
     var ingredientId: Int,
     var ingredientName: String,
     var photoPath: String,
+    var isFavorite: Int,
 )

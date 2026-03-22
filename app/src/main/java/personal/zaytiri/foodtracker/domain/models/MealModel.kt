@@ -16,7 +16,7 @@ data class MealModel(
     val ingredients: List<String>,
     val timeOfMeal: LocalDateTime,
     val photoPath: String,
-    val isFavorite: Boolean? = null
+    val isFavorite: Boolean = false
 ) {
     companion object {
         fun getPreviewData(): List<MealModel> {

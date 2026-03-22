@@ -15,6 +15,7 @@ fun List<MealsCategoriesIngredientsJoinedRow>.toMealModels(): List<MealModel> {
                     category = element.categoryName,
                     ingredients = mutableListOf(element.ingredientName),
                     photoPath = element.photoPath,
+                    isFavorite = element.isFavorite != 0,
                 )
             } else {
                 accumulator?.apply {
