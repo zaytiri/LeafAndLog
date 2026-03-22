@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -29,6 +30,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,7 +38,9 @@ import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
@@ -84,7 +88,8 @@ fun MealEntryForm(
 
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
-    var category by remember { mutableStateOf(mealModel?.category ?: "Breakfast") }
+    var category by remember { mutableStateOf(mealModel?.category ?: viewModel.categories[0].name) }
+    var tag by remember { mutableStateOf(mealModel?.tag ?: viewModel.tags[0].name) }
     val ingredients =
         remember {
             mealModel?.ingredients?.toMutableStateList() ?: mutableStateListOf()
@@ -110,31 +115,42 @@ fun MealEntryForm(
             .padding(24.dp)
             .navigationBarsPadding()
             .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(formText, style = MaterialTheme.typography.headlineSmall)
 
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+                .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.Center
         ) {
             Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
+            Spacer(modifier = Modifier.width(10.dp))
             Switch(
                 checked = checked,
                 onCheckedChange = {
                     checked = it
-                }
+                },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = Color.White,
+                    checkedTrackColor = Turquoise,
+                    checkedBorderColor = Turquoise,
+
+                    uncheckedThumbColor = Turquoise,
+                    uncheckedTrackColor = Turquoise.copy(alpha = 0.5f),
+                    uncheckedBorderColor = Turquoise
+                )
             )
         }
 
         OutlinedButton(onClick = { showTimePicker = true }) {
             Text(
-                "Select Time: ${timePickerState.hour}:${
+                text = "Select Time: ${timePickerState.hour}:${
                     timePickerState.minute.toString().padStart(2, '0')
-                }"
+                }",
+                color = Turquoise
             )
         }
 
@@ -161,7 +177,44 @@ fun MealEntryForm(
                 FilterChip(
                     selected = category == cat.name,
                     onClick = { category = cat.name },
-                    label = { Text(cat.name) }
+                    label = {
+                        Text(cat.name)
+                    },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = Turquoise.copy(alpha = 0.6f),
+                        selectedLabelColor = Turquoise,
+                    )
+                )
+            }
+        }
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            viewModel.tags.forEach { tg ->
+                // TODO: when adding tags dynamicaly, need to input colrs in the db as well.
+                val color =
+                    if (tg.name == "Healthy") Color.Green else if (tg.name == "Not Healthy") Color.Red else Color.Yellow
+
+                FilterChip(
+                    selected = tag == tg.name,
+                    onClick = { tag = tg.name },
+                    label = {
+                        Text(tg.name)
+                    },
+                    border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = (tag == tg.name),
+                        borderColor = color.copy(alpha = 0.1f),
+                        selectedBorderColor = color.copy(alpha = 0.1f),
+                    ),
+                    colors = FilterChipDefaults.filterChipColors(
+                        containerColor = color.copy(alpha = 0.3f),
+                        labelColor = Color.Gray,
+
+                        selectedContainerColor = color,
+                        selectedLabelColor = Color.Black,
+                    )
                 )
             }
         }
@@ -171,7 +224,11 @@ fun MealEntryForm(
             onValueChange = { title = it },
             label = { Text("Name") },
             placeholder = { Text("e.g. Morning Power Bowl") },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = Color.Black,
+                unfocusedTextColor = Color.Black,
+            )
         )
 
         IngredientTagInput(
@@ -219,7 +276,8 @@ fun MealEntryForm(
                     ingredients = ingredients,
                     timeOfMeal = LocalDateTime.of(selectedDate, selectedTime),
                     isFavorite = checked,
-                    photoPath = photoPath
+                    photoPath = photoPath,
+                    tag = tag,
                 )
                 onSave(newMeal)
                 onNavigateBack()
@@ -273,7 +331,11 @@ fun IngredientTagInput(
                 ) {
                     Icon(Icons.Default.AddCircle, contentDescription = "Add", tint = Turquoise)
                 }
-            }
+            },
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = Color.Black,
+                unfocusedTextColor = Color.Black,
+            )
         )
 
         //show list of ingredients as a search as typing feature
