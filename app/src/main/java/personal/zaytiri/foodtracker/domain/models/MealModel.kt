@@ -19,86 +19,86 @@ data class MealModel(
     val tag: String,
 ) {
     companion object {
-        fun getPreviewData(): List<MealModel> {
-            return listOf(
-                MealModel(
-                    id = generateNewId(),
-                    title = "Morning Power Bowl",
-                    category = "Breakfast",
-                    ingredients = listOf("oats", "milk", "walnuts", "banana", "chia seeds"),
-                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(10, 30)),
-                    photoPath = ""
-                ),
-                MealModel(
-                    id = generateNewId(),
-                    title = "Mediterranean Salad",
-                    category = "Lunch",
-                    ingredients = listOf("quinoa", "chickpeas", "cucumber", "feta", "olives"),
-                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(13, 30)),
-                    photoPath = ""
-                ),
-                MealModel(
-                    id = generateNewId(),
-                    title = "Grilled Salmon",
-                    category = "Dinner",
-                    ingredients = listOf("salmon", "asparagus", "lemon", "garlic", "herbs"),
-                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(19, 30)),
-                    photoPath = ""
-                ),
-                MealModel(
-                    id = generateNewId(),
-                    title = "Berry Smoothie",
-                    category = "Snack",
-                    ingredients = listOf("blueberries", "yogurt", "honey", "spinach"),
-                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(15, 30)),
-                    photoPath = ""
-                ),
-                MealModel(
-                    id = generateNewId(),
-                    title = "Morning Power Bowl",
-                    category = "Breakfast",
-                    ingredients = listOf("oats", "milk", "walnuts", "banana", "chia seeds"),
-                    timeOfMeal = LocalDateTime.of(
-                        LocalDate.now().minusDays(1),
-                        LocalTime.of(10, 30)
-                    ),
-                    photoPath = ""
-                ),
-                MealModel(
-                    id = generateNewId(),
-                    title = "Mediterranean Salad",
-                    category = "Lunch",
-                    ingredients = listOf("quinoa", "chickpeas", "cucumber", "feta", "olives"),
-                    timeOfMeal = LocalDateTime.of(
-                        LocalDate.now().minusDays(1),
-                        LocalTime.of(13, 30)
-                    ),
-                    photoPath = ""
-                ),
-                MealModel(
-                    id = generateNewId(),
-                    title = "Grilled Salmon",
-                    category = "Dinner",
-                    ingredients = listOf("salmon", "asparagus", "lemon", "garlic", "herbs"),
-                    timeOfMeal = LocalDateTime.of(
-                        LocalDate.now().minusDays(1),
-                        LocalTime.of(19, 30)
-                    ),
-                    photoPath = ""
-                ),
-                MealModel(
-                    id = generateNewId(),
-                    title = "Berry Smoothie",
-                    category = "Snack",
-                    ingredients = listOf("blueberries", "yogurt", "honey", "spinach"),
-                    timeOfMeal = LocalDateTime.of(
-                        LocalDate.now().minusDays(1),
-                        LocalTime.of(15, 30)
-                    ),
-                    photoPath = ""
-                ),
-            )
-        }
+//        fun getPreviewData(): List<MealModel> {
+//            return listOf(
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Morning Power Bowl",
+//                    category = "Breakfast",
+//                    ingredients = listOf("oats", "milk", "walnuts", "banana", "chia seeds"),
+//                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(10, 30)),
+//                    photoPath = ""
+//                ),
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Mediterranean Salad",
+//                    category = "Lunch",
+//                    ingredients = listOf("quinoa", "chickpeas", "cucumber", "feta", "olives"),
+//                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(13, 30)),
+//                    photoPath = ""
+//                ),
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Grilled Salmon",
+//                    category = "Dinner",
+//                    ingredients = listOf("salmon", "asparagus", "lemon", "garlic", "herbs"),
+//                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(19, 30)),
+//                    photoPath = ""
+//                ),
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Berry Smoothie",
+//                    category = "Snack",
+//                    ingredients = listOf("blueberries", "yogurt", "honey", "spinach"),
+//                    timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(15, 30)),
+//                    photoPath = ""
+//                ),
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Morning Power Bowl",
+//                    category = "Breakfast",
+//                    ingredients = listOf("oats", "milk", "walnuts", "banana", "chia seeds"),
+//                    timeOfMeal = LocalDateTime.of(
+//                        LocalDate.now().minusDays(1),
+//                        LocalTime.of(10, 30)
+//                    ),
+//                    photoPath = ""
+//                ),
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Mediterranean Salad",
+//                    category = "Lunch",
+//                    ingredients = listOf("quinoa", "chickpeas", "cucumber", "feta", "olives"),
+//                    timeOfMeal = LocalDateTime.of(
+//                        LocalDate.now().minusDays(1),
+//                        LocalTime.of(13, 30)
+//                    ),
+//                    photoPath = ""
+//                ),
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Grilled Salmon",
+//                    category = "Dinner",
+//                    ingredients = listOf("salmon", "asparagus", "lemon", "garlic", "herbs"),
+//                    timeOfMeal = LocalDateTime.of(
+//                        LocalDate.now().minusDays(1),
+//                        LocalTime.of(19, 30)
+//                    ),
+//                    photoPath = ""
+//                ),
+//                MealModel(
+//                    id = generateNewId(),
+//                    title = "Berry Smoothie",
+//                    category = "Snack",
+//                    ingredients = listOf("blueberries", "yogurt", "honey", "spinach"),
+//                    timeOfMeal = LocalDateTime.of(
+//                        LocalDate.now().minusDays(1),
+//                        LocalTime.of(15, 30)
+//                    ),
+//                    photoPath = ""
+//                ),
+//            )
+//        }
 
         fun getOrderedMealsGroupedByDate(meals: List<MealModel>): Map<LocalDate, List<MealModel>> {
             val mutableMappedMeals = mutableMapOf<LocalDate, MutableList<MealModel>>()

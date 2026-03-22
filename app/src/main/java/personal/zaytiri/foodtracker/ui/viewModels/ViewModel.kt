@@ -44,12 +44,7 @@ class ViewModel(
 
     var isLoading by mutableStateOf(false)
 
-    fun loadMeals(fromDate: LocalDate, toDate: LocalDate, isPreview: Boolean = false) {
-        if (isPreview) {
-            meals = MealModel.getOrderedMealsGroupedByDate(MealModel.getPreviewData())
-            return
-        }
-
+    fun loadMeals(fromDate: LocalDate, toDate: LocalDate) {
         viewModelScope.launch {
             isLoading = true
             meals = MealModel.getOrderedMealsGroupedByDate(mealsRepository.get(fromDate, toDate))
