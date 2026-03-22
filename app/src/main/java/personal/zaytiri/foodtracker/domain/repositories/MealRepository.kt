@@ -8,6 +8,7 @@ import personal.zaytiri.foodtracker.database.tables.MealCategoriesTable
 import personal.zaytiri.foodtracker.database.tables.MealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsMealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsTable
+import personal.zaytiri.foodtracker.database.tables.TagsTable
 import personal.zaytiri.foodtracker.domain.mappers.toMealModels
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import java.time.LocalDate
@@ -18,6 +19,7 @@ class MealRepository(context: Context) {
         MealsMealIngredientsTable(context)
     private val ingredientsTable: MealIngredientsTable = MealIngredientsTable(context)
     private val categoriesTable: MealCategoriesTable = MealCategoriesTable(context)
+    private val tagsTable: TagsTable = TagsTable(context)
 
     fun get(
         fromDate: LocalDate,
@@ -29,6 +31,7 @@ class MealRepository(context: Context) {
             mealsIngredientsTable,
             ingredientsTable,
             categoriesTable,
+            tagsTable
         )
 
         val result = query.getMealsFromRange(fromDate, toDate)

@@ -4,6 +4,7 @@ import personal.zaytiri.foodtracker.database.tables.MealCategoriesTable
 import personal.zaytiri.foodtracker.database.tables.MealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsMealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsTable
+import personal.zaytiri.foodtracker.database.tables.TagsTable
 import java.time.LocalDate
 
 class GetMealsFromRange(
@@ -11,6 +12,7 @@ class GetMealsFromRange(
     private var mealsIngredientsTable: MealsMealIngredientsTable,
     private var ingredientsTable: MealIngredientsTable,
     private var categoriesTable: MealCategoriesTable,
+    private var tagsTable: TagsTable,
 ) {
     fun getMealsFromRange(
         from: LocalDate,
@@ -19,6 +21,7 @@ class GetMealsFromRange(
         val mealsCursor = mealsTable.rawQuery(
             "SELECT * FROM ${mealsTable.tableName()} m " +
                     "INNER JOIN ${categoriesTable.tableName()} c ON c.${MealCategoriesTable.COL_ID} = m.${MealsTable.COL_CATEGORY_ID} " +
+                    "INNER JOIN ${tagsTable.tableName()} t ON t.${TagsTable.COL_ID} = m.${MealsTable.COL_TAG_ID} " +
                     "LEFT JOIN ${mealsIngredientsTable.tableName()} mi ON mi.${MealsMealIngredientsTable.COL_MEAL_ID} = m.${MealsTable.COL_ID} " +
                     "LEFT JOIN ${ingredientsTable.tableName()} i ON i.${MealIngredientsTable.COL_ID} = mi.${MealsMealIngredientsTable.COL_INGREDIENT_ID} " +
                     "WHERE date(m.${MealsTable.COL_DATE}) BETWEEN date(?) AND date(?)",
@@ -37,6 +40,8 @@ class GetMealsFromRange(
             val ingName = cursor.getColumnIndexOrThrow(MealIngredientsTable.COL_NAME)
             val photoPath = cursor.getColumnIndexOrThrow(MealsTable.COL_PHOTO_PATH)
             val isFavorite = cursor.getColumnIndexOrThrow(MealsTable.COL_IS_FAVORITE)
+            val tagId = cursor.getColumnIndexOrThrow(TagsTable.COL_ID)
+            val tagName = cursor.getColumnIndexOrThrow(TagsTable.COL_NAME)
 
             while (cursor.moveToNext()) {
                 meals.add(
@@ -49,7 +54,9 @@ class GetMealsFromRange(
                         ingredientId = cursor.getInt(ingId),
                         ingredientName = cursor.getString(ingName),
                         photoPath = cursor.getString(photoPath),
-                        isFavorite = cursor.getInt(isFavorite)
+                        isFavorite = cursor.getInt(isFavorite),
+                        tagId = cursor.getString(tagId),
+                        tagName = cursor.getString(tagName),
                     )
                 )
             }
@@ -69,4 +76,6 @@ data class MealsCategoriesIngredientsJoinedRow(
     var ingredientName: String,
     var photoPath: String,
     var isFavorite: Int,
+    var tagId: String,
+    var tagName: String,
 )

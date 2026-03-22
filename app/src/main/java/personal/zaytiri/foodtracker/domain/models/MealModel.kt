@@ -6,7 +6,6 @@ import java.io.File
 import java.io.FileOutputStream
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.LocalTime
 import java.util.UUID
 
 data class MealModel(
@@ -16,7 +15,8 @@ data class MealModel(
     val ingredients: List<String>,
     val timeOfMeal: LocalDateTime,
     val photoPath: String,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val tag: String,
 ) {
     companion object {
         fun getPreviewData(): List<MealModel> {
