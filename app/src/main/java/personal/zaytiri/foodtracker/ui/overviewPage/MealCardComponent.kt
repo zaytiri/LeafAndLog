@@ -3,18 +3,17 @@ package personal.zaytiri.foodtracker.ui.overviewPage
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,10 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.ui.theme.ShadowColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
@@ -45,9 +46,24 @@ fun MealCardComponent(
             mealDataModel
         )
         Spacer(modifier = Modifier.height(10.dp))
-        MealCard(
-            mealDataModel
-        )
+
+        Box(modifier = Modifier.fillMaxWidth()) {
+
+            MealCard(mealDataModel)
+
+            if (mealDataModel.isPhotoPathValid()) {
+                AsyncImage(
+                    model = mealDataModel.photoPath,
+                    contentDescription = "Meal Image",
+                    modifier = Modifier
+                        .size(60.dp)
+                        .align(Alignment.TopEnd)
+                        .offset(x = (-10).dp, y = (-10).dp)
+                        .clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Crop
+                )
+            }
+        }
     }
 }
 
@@ -97,17 +113,7 @@ fun MealCard(
                     fontSize = 13.sp,
                 )
             }
-
-            Column {
-
-                IconButton(onClick = {}) {
-                    Icon(Icons.Default.KeyboardArrowRight, contentDescription = null)
-                }
-            }
-
         }
-
-
     }
 }
 

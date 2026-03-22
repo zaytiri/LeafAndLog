@@ -72,8 +72,8 @@ class AddNewMealQuery(
             put(MealsTable.COL_TAG_ID, 0) // TODO: need to incorporate tags
             put(
                 MealsTable.COL_PHOTO_PATH,
-                ""
-            ) // TODO: implement uploading a photo at the moment of meal creation
+                newMeal.photoPath
+            )
         }
 
         if (!mealsTable.insert(mealsTableValues)) {

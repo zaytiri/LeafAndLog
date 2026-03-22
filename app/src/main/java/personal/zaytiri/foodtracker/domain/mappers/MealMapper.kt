@@ -13,7 +13,8 @@ fun List<MealsCategoriesIngredientsJoinedRow>.toMealModels(): List<MealModel> {
                     title = element.mealName,
                     timeOfMeal = LocalDateTime.parse(element.mealDate),
                     category = element.categoryName,
-                    ingredients = mutableListOf(element.ingredientName)
+                    ingredients = mutableListOf(element.ingredientName),
+                    photoPath = element.photoPath,
                 )
             } else {
                 accumulator?.apply {

@@ -1,5 +1,9 @@
 package personal.zaytiri.foodtracker.domain.models
 
+import android.content.Context
+import android.net.Uri
+import java.io.File
+import java.io.FileOutputStream
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -11,6 +15,7 @@ data class MealModel(
     val title: String,
     val ingredients: List<String>,
     val timeOfMeal: LocalDateTime,
+    val photoPath: String,
     val isFavorite: Boolean? = null
 ) {
     companion object {
@@ -22,7 +27,7 @@ data class MealModel(
                     category = "Breakfast",
                     ingredients = listOf("oats", "milk", "walnuts", "banana", "chia seeds"),
                     timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(10, 30)),
-                    isFavorite = false
+                    photoPath = ""
                 ),
                 MealModel(
                     id = generateNewId(),
@@ -30,7 +35,7 @@ data class MealModel(
                     category = "Lunch",
                     ingredients = listOf("quinoa", "chickpeas", "cucumber", "feta", "olives"),
                     timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(13, 30)),
-                    isFavorite = false
+                    photoPath = ""
                 ),
                 MealModel(
                     id = generateNewId(),
@@ -38,7 +43,7 @@ data class MealModel(
                     category = "Dinner",
                     ingredients = listOf("salmon", "asparagus", "lemon", "garlic", "herbs"),
                     timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(19, 30)),
-                    isFavorite = false
+                    photoPath = ""
                 ),
                 MealModel(
                     id = generateNewId(),
@@ -46,7 +51,7 @@ data class MealModel(
                     category = "Snack",
                     ingredients = listOf("blueberries", "yogurt", "honey", "spinach"),
                     timeOfMeal = LocalDateTime.of(LocalDate.now(), LocalTime.of(15, 30)),
-                    isFavorite = false
+                    photoPath = ""
                 ),
                 MealModel(
                     id = generateNewId(),
@@ -57,7 +62,7 @@ data class MealModel(
                         LocalDate.now().minusDays(1),
                         LocalTime.of(10, 30)
                     ),
-                    isFavorite = false
+                    photoPath = ""
                 ),
                 MealModel(
                     id = generateNewId(),
@@ -68,7 +73,7 @@ data class MealModel(
                         LocalDate.now().minusDays(1),
                         LocalTime.of(13, 30)
                     ),
-                    isFavorite = false
+                    photoPath = ""
                 ),
                 MealModel(
                     id = generateNewId(),
@@ -79,7 +84,7 @@ data class MealModel(
                         LocalDate.now().minusDays(1),
                         LocalTime.of(19, 30)
                     ),
-                    isFavorite = false
+                    photoPath = ""
                 ),
                 MealModel(
                     id = generateNewId(),
@@ -90,7 +95,7 @@ data class MealModel(
                         LocalDate.now().minusDays(1),
                         LocalTime.of(15, 30)
                     ),
-                    isFavorite = false
+                    photoPath = ""
                 ),
             )
         }
@@ -116,6 +121,23 @@ data class MealModel(
         fun generateNewId(): String {
             return UUID.randomUUID().toString()
         }
+
+        fun saveImageToInternalStorage(context: Context, uri: Uri): String? {
+            val fileName = "meal_${System.currentTimeMillis()}.jpg"
+            val file = File(context.filesDir, fileName)
+
+            return try {
+                context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                    FileOutputStream(file).use { outputStream ->
+                        inputStream.copyTo(outputStream)
+                    }
+                }
+                file.absolutePath
+            } catch (e: Exception) {
+                e.printStackTrace()
+                null
+            }
+        }
     }
 
     fun getMealKey(): LocalDate {
@@ -131,5 +153,9 @@ data class MealModel(
         val minute = timeOfMeal.minute.toString().padStart(2, '0')
 
         return "$hour:$minute"
+    }
+
+    fun isPhotoPathValid(): Boolean {
+        return photoPath != ""
     }
 }
