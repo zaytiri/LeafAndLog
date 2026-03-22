@@ -6,6 +6,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -25,14 +26,20 @@ import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -61,7 +68,7 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MealEntryForm(
     mealModel: MealModel?,
@@ -89,6 +96,13 @@ fun MealEntryForm(
     }
     var checked by remember { mutableStateOf(mealModel?.isFavorite ?: false) }
 
+    val timePickerState = rememberTimePickerState(
+        initialHour = 12,
+        initialMinute = 0,
+        is24Hour = false
+    )
+    var showTimePicker by remember { mutableStateOf(false) }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -99,7 +113,13 @@ fun MealEntryForm(
     ) {
         Text(formText, style = MaterialTheme.typography.headlineSmall)
 
-        Column {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
             Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
             Switch(
                 checked = checked,
@@ -107,6 +127,30 @@ fun MealEntryForm(
                     checked = it
                 }
             )
+        }
+
+        OutlinedButton(onClick = { showTimePicker = true }) {
+            Text(
+                "Select Time: ${timePickerState.hour}:${
+                    timePickerState.minute.toString().padStart(2, '0')
+                }"
+            )
+        }
+
+        if (showTimePicker) {
+            DatePickerDialog(
+                onDismissRequest = { showTimePicker = false },
+                confirmButton = {
+                    TextButton(onClick = { showTimePicker = false }) { Text("OK") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showTimePicker = false }) { Text("Cancel") }
+                }
+            ) {
+                Box(modifier = Modifier.padding(24.dp)) {
+                    TimePicker(state = timePickerState)
+                }
+            }
         }
 
         Row(
@@ -159,12 +203,14 @@ fun MealEntryForm(
                     photoPath = MealModel.saveImageToInternalStorage(context, photoUri)!!
                 }
 
+                val selectedTime = LocalTime.of(timePickerState.hour, timePickerState.minute)
+
                 val newMeal = MealModel(
                     id = id,
                     title = title,
                     category = category,
                     ingredients = ingredients,
-                    timeOfMeal = LocalDateTime.of(selectedDate, LocalTime.now()),
+                    timeOfMeal = LocalDateTime.of(selectedDate, selectedTime),
                     isFavorite = checked,
                     photoPath = photoPath
                 )
