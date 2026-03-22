@@ -53,7 +53,8 @@ import personal.zaytiri.foodtracker.ui.theme.White
 
 @Composable
 fun MealCardComponent(
-    mealDataModel: MealModel
+    mealDataModel: MealModel,
+    onNavigateToEditMeal: (MealModel) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -66,7 +67,10 @@ fun MealCardComponent(
 
         Box(modifier = Modifier.fillMaxWidth()) {
 
-            MealCard(mealDataModel)
+            MealCard(
+                mealDataModel,
+                onNavigateToEditMeal
+            )
 
             if (mealDataModel.isPhotoPathValid()) {
                 AsyncImage(
@@ -86,7 +90,8 @@ fun MealCardComponent(
 
 @Composable
 fun MealCard(
-    mealDataModel: MealModel
+    mealDataModel: MealModel,
+    onNavigateToEditMeal: (MealModel) -> Unit,
 ) {
     val viewModel = LocalViewModel.current
 
@@ -163,6 +168,7 @@ fun MealCard(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     IconButton(onClick = {
+                        onNavigateToEditMeal(mealDataModel)
                         showMenu = false
                     }) {
                         Icon(Icons.Default.Edit, contentDescription = "Edit", tint = Turquoise)

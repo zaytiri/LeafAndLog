@@ -32,7 +32,8 @@ import java.time.LocalDate
 @Composable
 fun ShowMealCardsAnimation(
     selectedDate: LocalDate,
-    currentMeals: List<MealModel>
+    currentMeals: List<MealModel>,
+    onNavigateToEditMeal: (MealModel) -> Unit,
 ) {
     val scrollState = rememberScrollState()
 
@@ -49,7 +50,10 @@ fun ShowMealCardsAnimation(
 
         currentMeals.forEachIndexed { index, meal ->
             StaggeredCardWrapper(index = index, trigger = selectedDate) {
-                MealCardComponent(meal)
+                MealCardComponent(
+                    meal,
+                    onNavigateToEditMeal,
+                )
             }
             Spacer(modifier = Modifier.height(12.dp))
         }

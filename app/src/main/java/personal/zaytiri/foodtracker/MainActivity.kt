@@ -25,8 +25,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
+import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.ui.overviewPage.AddMealPage
 import personal.zaytiri.foodtracker.ui.overviewPage.CalendarPage
+import personal.zaytiri.foodtracker.ui.overviewPage.EditMealPage
 import personal.zaytiri.foodtracker.ui.theme.FoodTrackerAppTheme
 import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 
@@ -46,6 +48,7 @@ class MainActivity : ComponentActivity() {
 
             val viewModel: ViewModel = viewModel()
             var currentScreen by remember { mutableStateOf(MealCategory.CALENDAR_PAGE.label) }
+            var selectedMealForEdit by remember { mutableStateOf<MealModel?>(null) }
 
             CompositionLocalProvider(
                 LocalViewModel provides viewModel,
@@ -64,6 +67,10 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToAddMeal = {
                                         currentScreen = MealCategory.ADD_MEAL_PAGE.label
                                     },
+                                    onNavigateToEditMeal = {
+                                        currentScreen = MealCategory.EDIT_MEAL_PAGE.label
+                                        selectedMealForEdit = it
+                                    },
                                 )
                             }
 
@@ -72,6 +79,15 @@ class MainActivity : ComponentActivity() {
                                     onNavigateBack = {
                                         currentScreen = MealCategory.CALENDAR_PAGE.label
                                     },
+                                )
+                            }
+
+                            MealCategory.EDIT_MEAL_PAGE.label -> {
+                                EditMealPage(
+                                    selectedMealForEdit!!,
+                                    onNavigateBack = {
+                                        currentScreen = MealCategory.CALENDAR_PAGE.label
+                                    }
                                 )
                             }
                         }
@@ -116,4 +132,5 @@ val LocalShowSnackbar = staticCompositionLocalOf<(String) -> Unit> {
 enum class MealCategory(val label: String) {
     CALENDAR_PAGE("calendar"),
     ADD_MEAL_PAGE("add_meal"),
+    EDIT_MEAL_PAGE("edit_meal"),
 }

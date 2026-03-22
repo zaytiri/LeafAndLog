@@ -29,13 +29,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
+import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.DayOfWeek
 
 @SuppressLint("MutableCollectionMutableState")
 @Composable
 fun CalendarPage(
-    onNavigateToAddMeal: () -> Unit
+    onNavigateToAddMeal: () -> Unit,
+    onNavigateToEditMeal: (MealModel) -> Unit,
 ) {
     val viewModel = LocalViewModel.current
 
@@ -93,7 +95,8 @@ fun CalendarPage(
         } else {
             ShowMealCardsAnimation(
                 viewModel.selectedDate,
-                currentMeals
+                currentMeals,
+                onNavigateToEditMeal,
             )
         }
     }
