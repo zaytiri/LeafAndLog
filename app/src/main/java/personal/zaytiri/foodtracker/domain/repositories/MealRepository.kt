@@ -45,6 +45,7 @@ class MealRepository(context: Context) {
             mealsIngredientsTable,
             ingredientsTable,
             categoriesTable,
+            tagsTable
         )
 
         query.addNewMeal(newMeal)
