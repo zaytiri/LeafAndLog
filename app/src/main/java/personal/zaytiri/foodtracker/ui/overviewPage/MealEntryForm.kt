@@ -200,7 +200,13 @@ fun MealEntryForm(
 
                 var photoPath = ""
                 if (photoUri != Uri.EMPTY) {
-                    photoPath = MealModel.saveImageToInternalStorage(context, photoUri)!!
+                    val savedPath = MealModel.saveImageToInternalStorage(context, photoUri)
+
+                    if (savedPath != null) {
+                        photoPath = savedPath
+                    } else {
+                        onShowMessage("Something went wrong with the image upload. Try again")
+                    }
                 }
 
                 val selectedTime = LocalTime.of(timePickerState.hour, timePickerState.minute)
