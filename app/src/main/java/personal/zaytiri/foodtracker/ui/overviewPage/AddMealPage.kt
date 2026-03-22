@@ -97,7 +97,7 @@ fun MealEntryForm(
 
         val categories = listOf("Breakfast", "Lunch", "Dinner", "Snack")
 
-        var checked by remember { mutableStateOf(true) }
+        var checked by remember { mutableStateOf(false) }
 
         Column() {
             Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
