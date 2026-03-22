@@ -49,6 +49,7 @@ fun CalendarPage(
 
     LaunchedEffect(startOfWeek) {
         viewModel.loadMeals(days[0], days[6])
+        viewModel.loadCategories()
     }
 
     val meals = viewModel.meals

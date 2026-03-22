@@ -50,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import personal.zaytiri.foodtracker.LocalShowSnackbar
+import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
@@ -69,15 +70,9 @@ fun MealEntryForm(
     selectedDate: LocalDate,
     onNavigateBack: () -> Unit,
 ) {
+    val viewModel = LocalViewModel.current
     val onShowMessage = LocalShowSnackbar.current
     val context = LocalContext.current
-
-    val categories = listOf(
-        "Breakfast",
-        "Lunch",
-        "Dinner",
-        "Snack"
-    ) // TODO get from database instead of being hardcoded
 
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
@@ -117,11 +112,11 @@ fun MealEntryForm(
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            categories.forEach { cat ->
+            viewModel.categories.forEach { cat ->
                 FilterChip(
-                    selected = category == cat,
-                    onClick = { category = cat },
-                    label = { Text(cat) }
+                    selected = category == cat.name,
+                    onClick = { category = cat.name },
+                    label = { Text(cat.name) }
                 )
             }
         }
