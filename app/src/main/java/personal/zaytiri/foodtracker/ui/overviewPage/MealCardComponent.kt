@@ -88,6 +88,8 @@ fun MealCardComponent(
 fun MealCard(
     mealDataModel: MealModel
 ) {
+    val viewModel = LocalViewModel.current
+
     var showMenu by remember { mutableStateOf(false) }
     var touchPoint by remember { mutableStateOf(Offset.Zero) }
 
@@ -166,6 +168,7 @@ fun MealCard(
                         Icon(Icons.Default.Edit, contentDescription = "Edit", tint = Turquoise)
                     }
                     IconButton(onClick = {
+                        viewModel.deleteMeal(mealDataModel)
                         showMenu = false
                     }) {
                         Icon(
