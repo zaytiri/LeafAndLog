@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
             }
 
             val viewModel: ViewModel = viewModel()
-            var currentScreen by remember { mutableStateOf(MealCategory.CALENDAR_PAGE.label) }
+            var currentScreen by remember { mutableStateOf(PageType.CALENDAR_PAGE.label) }
             var selectedMealForEdit by remember { mutableStateOf<MealModel?>(null) }
 
             CompositionLocalProvider(
@@ -62,31 +62,31 @@ class MainActivity : ComponentActivity() {
                         }
                     ) { targetScreen ->
                         when (targetScreen) {
-                            MealCategory.CALENDAR_PAGE.label -> {
+                            PageType.CALENDAR_PAGE.label -> {
                                 CalendarPage(
                                     onNavigateToAddMeal = {
-                                        currentScreen = MealCategory.ADD_MEAL_PAGE.label
+                                        currentScreen = PageType.ADD_MEAL_PAGE.label
                                     },
                                     onNavigateToEditMeal = {
-                                        currentScreen = MealCategory.EDIT_MEAL_PAGE.label
+                                        currentScreen = PageType.EDIT_MEAL_PAGE.label
                                         selectedMealForEdit = it
                                     },
                                 )
                             }
 
-                            MealCategory.ADD_MEAL_PAGE.label -> {
+                            PageType.ADD_MEAL_PAGE.label -> {
                                 AddMealPage(
                                     onNavigateBack = {
-                                        currentScreen = MealCategory.CALENDAR_PAGE.label
+                                        currentScreen = PageType.CALENDAR_PAGE.label
                                     },
                                 )
                             }
 
-                            MealCategory.EDIT_MEAL_PAGE.label -> {
+                            PageType.EDIT_MEAL_PAGE.label -> {
                                 EditMealPage(
                                     selectedMealForEdit!!,
                                     onNavigateBack = {
-                                        currentScreen = MealCategory.CALENDAR_PAGE.label
+                                        currentScreen = PageType.CALENDAR_PAGE.label
                                     }
                                 )
                             }
@@ -129,7 +129,7 @@ val LocalShowSnackbar = staticCompositionLocalOf<(String) -> Unit> {
     { _ -> }
 }
 
-enum class MealCategory(val label: String) {
+enum class PageType(val label: String) {
     CALENDAR_PAGE("calendar"),
     ADD_MEAL_PAGE("add_meal"),
     EDIT_MEAL_PAGE("edit_meal"),
