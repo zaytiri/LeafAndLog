@@ -1,0 +1,35 @@
+package personal.zaytiri.foodtracker.ui.overviewPage
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import personal.zaytiri.foodtracker.ui.theme.Turquoise
+
+@Composable
+fun ShowFilterChipsRow(
+    filterChips: List<String>,
+    onSelected: (String) -> Boolean,
+    onClick: (String) -> Unit,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        filterChips.forEach { text ->
+            FilterChip(
+                selected = onSelected(text),
+                onClick = { onClick(text) },
+                label = {
+                    Text(text)
+                },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = Turquoise.copy(alpha = 0.6f),
+                    selectedLabelColor = Turquoise,
+                )
+            )
+        }
+    }
+}
