@@ -364,15 +364,6 @@ fun StackedBarChart(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
-//            Dropdown(
-//                "Select Time Period",
-//                listOf(
-//                    StatisticsTimePeriod.LAST_WEEK.label,
-//                    StatisticsTimePeriod.LAST_MONTH.label,
-//                    StatisticsTimePeriod.LAST_YEAR.label
-//                ),
-//                { timePeriodToSearch = it }
-//            )
         }
 
         Spacer(modifier = Modifier.height(10.dp))
