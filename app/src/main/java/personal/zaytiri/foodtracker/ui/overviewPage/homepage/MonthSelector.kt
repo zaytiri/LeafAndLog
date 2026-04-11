@@ -22,10 +22,11 @@ import androidx.compose.ui.unit.sp
 import personal.zaytiri.foodtracker.ui.theme.Gray
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import java.time.LocalDate
+import java.time.Month
 
 @Composable
-fun MonthHeader(
-    currentMonth: LocalDate,
+fun MonthSelector(
+    currentMonth: Month,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onToday: (LocalDate) -> Unit,
@@ -52,12 +53,13 @@ fun MonthHeader(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = currentMonth.month.name.lowercase()
+                    text = currentMonth.name.lowercase()
                         .replaceFirstChar { it.uppercase() },
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = Turquoise
                 )
+
                 TextButton(
                     onClick = { onToday(LocalDate.now()) },
                     contentPadding = PaddingValues(0.dp),

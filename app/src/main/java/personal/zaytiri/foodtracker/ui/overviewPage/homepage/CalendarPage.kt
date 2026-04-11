@@ -72,10 +72,16 @@ fun CalendarPage(
             "Hello Catarina"
         )
 
-        MonthHeader(
-            currentMonth = viewModel.selectedDate,
-            onPrevious = { viewModel.selectedDate = viewModel.selectedDate.minusDays(7) },
-            onNext = { viewModel.selectedDate = viewModel.selectedDate.plusDays(7) },
+        MonthSelector(
+            currentMonth = viewModel.selectedDate.month,
+            onPrevious = {
+                viewModel.selectedDate =
+                    viewModel.selectedDate.minusDays(7)
+            },
+            onNext = {
+                viewModel.selectedDate =
+                    viewModel.selectedDate.plusDays(7)
+            },
             onToday = { viewModel.selectedDate = it }
         )
 
