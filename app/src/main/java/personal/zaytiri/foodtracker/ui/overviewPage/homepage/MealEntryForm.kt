@@ -104,10 +104,11 @@ fun MealEntryForm(
     var checked by remember { mutableStateOf(mealModel?.isFavorite ?: false) }
 
     val timePickerState = rememberTimePickerState(
-        initialHour = 12,
-        initialMinute = 0,
-        is24Hour = false
-    )
+        initialHour = LocalDateTime.now().hour,
+        initialMinute = LocalDateTime.now().minute,
+        is24Hour = false,
+
+        )
     var showTimePicker by remember { mutableStateOf(false) }
 
     Column(
