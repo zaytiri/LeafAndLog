@@ -48,8 +48,10 @@ class ViewModel(
     var statistics by mutableStateOf(StatisticsModel())
         private set
 
-    var selectedDate by mutableStateOf(LocalDate.now())
+    var lastWeekStatistics by mutableStateOf<Map<LocalDate, StatisticsModel>>(emptyMap())
+        private set
 
+    var selectedDate by mutableStateOf(LocalDate.now())
     var isLoading by mutableStateOf(false)
 
     fun loadMeals(fromDate: LocalDate, toDate: LocalDate) {
@@ -114,10 +116,19 @@ class ViewModel(
         }
     }
 
-    fun loadStatistics() {
+    fun loadAllTimeStatistics() {
         viewModelScope.launch {
             statistics = statisticsRepository.getStatistics()
         }
     }
 
+    fun loadStatisticsForTimePeriod(timePeriod: List<LocalDate>) {
+        viewModelScope.launch {
+            timePeriod.reversed().forEach { day ->
+                val dayStats = statisticsRepository.getStatistics(day)
+
+                lastWeekStatistics = lastWeekStatistics + (day to dayStats)
+            }
+        }
+    }
 }

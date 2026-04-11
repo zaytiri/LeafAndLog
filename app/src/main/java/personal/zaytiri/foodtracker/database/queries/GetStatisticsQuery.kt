@@ -2,6 +2,7 @@ package personal.zaytiri.foodtracker.database.queries
 
 import personal.zaytiri.foodtracker.database.tables.MealsTable
 import personal.zaytiri.foodtracker.database.tables.TagsTable
+import java.time.LocalDate
 
 class GetStatisticsQuery(
     private var mealsTable: MealsTable,
@@ -10,15 +11,24 @@ class GetStatisticsQuery(
     private val totalScore: String = "totalScore"
     private val totalMeals: String = "totalMeals"
 
-    fun getStatistics(): List<StatisticsPerTagRow> {
+    fun getStatistics(
+        date: LocalDate? = null
+    ): List<StatisticsPerTagRow> {
 
-        val statisticsCursor = mealsTable.rawQuery(
+        var selectQuery =
             "SELECT t.${TagsTable.COL_NAME}, SUM(m.${MealsTable.COL_SCORE}) AS $totalScore, COUNT(*) as $totalMeals " +
                     "FROM ${mealsTable.tableName()} AS m " +
-                    "INNER JOIN ${tagTable.tableName()} AS t ON m.${MealsTable.COL_TAG_ID} = t.${TagsTable.COL_ID} " +
-                    "GROUP BY t.${TagsTable.COL_NAME}",
-            arrayOf()
-        )
+                    "INNER JOIN ${tagTable.tableName()} AS t ON m.${MealsTable.COL_TAG_ID} = t.${TagsTable.COL_ID} "
+
+        var values = emptyArray<String>()
+        if (date != null) {
+            selectQuery += "WHERE date(m.${MealsTable.COL_DATE}) = date(?)"
+            values = arrayOf(date.toString())
+        }
+
+        selectQuery += "GROUP BY t.${TagsTable.COL_NAME}"
+
+        val statisticsCursor = mealsTable.rawQuery(selectQuery, values)
 
         val statistics = mutableListOf<StatisticsPerTagRow>()
 
