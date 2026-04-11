@@ -44,9 +44,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.domain.models.MealModel
-import personal.zaytiri.foodtracker.ui.overviewPage.AddMealPage
-import personal.zaytiri.foodtracker.ui.overviewPage.CalendarPage
-import personal.zaytiri.foodtracker.ui.overviewPage.EditMealPage
+import personal.zaytiri.foodtracker.ui.overviewPage.homepage.AddMealPage
+import personal.zaytiri.foodtracker.ui.overviewPage.homepage.CalendarPage
+import personal.zaytiri.foodtracker.ui.overviewPage.homepage.EditMealPage
+import personal.zaytiri.foodtracker.ui.overviewPage.statistics.StatisticsPage
 import personal.zaytiri.foodtracker.ui.theme.FoodTrackerAppTheme
 import personal.zaytiri.foodtracker.ui.theme.Gray
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
@@ -98,7 +99,9 @@ class MainActivity : ComponentActivity() {
                         }
 
                         composable(PageType.STATS_PAGE.label) {
-//                            StatsPage()
+                            StatisticsPage(
+                                onNavigateBack = { navController.popBackStack() }
+                            )
                         }
 
                         composable(PageType.PROFILE_PAGE.label) {
