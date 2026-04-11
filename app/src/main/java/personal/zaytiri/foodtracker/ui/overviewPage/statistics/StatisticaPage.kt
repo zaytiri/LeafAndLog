@@ -69,7 +69,7 @@ fun StatisticsPage(
             .padding(top = 20.dp)
     ) {
         PageTitle(
-            "Statistics"
+            "Statistics",
         )
 
         StatisticsComponent()
@@ -88,7 +88,7 @@ fun StatisticsComponent(
         animationTriggered = 1f
     }
 
-    var animationTime = 1000
+    val animationTime = 1000
 
     val growthScale by animateFloatAsState(
         targetValue = animationTriggered,
@@ -96,10 +96,23 @@ fun StatisticsComponent(
         label = "growingAnimation"
     )
 
+    Row(
+        modifier = Modifier
+            .padding(start = 12.dp, top = 0.dp),
+        horizontalArrangement = Arrangement.Start
+    ) {
+        Text(
+            text = "All Time Overview",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(12.dp),
+            .padding(12.dp)
+            .padding(top = 0.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         ShowHealthScoreCircle(
@@ -138,6 +151,7 @@ fun ShowHealthScoreCircle(
     Box(
         modifier = Modifier
             .padding(12.dp)
+            .padding(top = 0.dp)
             .size(175.dp),
         contentAlignment = Alignment.Center,
     ) {
