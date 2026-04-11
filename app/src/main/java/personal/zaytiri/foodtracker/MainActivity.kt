@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
@@ -34,6 +34,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -163,7 +164,7 @@ fun MainScaffold(
                 ) {
                     NavBarItem(
                         "Statistics",
-                        Icons.Default.Close,
+                        ImageVector.vectorResource(id = R.drawable.evolution),
                         PageType.STATS_PAGE.label,
                         currentRoute,
                         navController,
@@ -208,7 +209,7 @@ fun RowScope.NavBarItem(
             )
         },
         label = { Text(iconText) },
-        icon = { Icon(icon, null) },
+        icon = { Icon(icon, null, modifier = Modifier.size(24.dp)) },
         colors = NavigationBarItemDefaults.colors(
             indicatorColor = Turquoise.copy(alpha = 0.15f),
 

@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
+import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.ui.overviewPage.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.LightGray
@@ -69,7 +70,9 @@ fun CalendarPage(
             .padding(top = 20.dp)
     ) {
         PageTitle(
-            "Hello Catarina"
+            "Hello Catarina",
+            R.drawable.wave,
+            "hello icon"
         )
 
         MonthSelector(
