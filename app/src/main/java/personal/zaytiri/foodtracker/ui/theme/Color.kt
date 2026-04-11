@@ -13,6 +13,7 @@ val Black = Color.Black
 
 val ShadowColor = Color(0x40000000)
 
-val HealthyColor = Color.Green
-val NotHealthyColor = Color.Red
-val ModeratelyHealthyColor = Color.Yellow
+val HealthyColor = Color(0xFF27AE60)
+val ModeratelyHealthyColor = Color(0xFFF39C12)
+val NotHealthyColor = Color(0xFFE74C3C)
+val NoDataColor = Color(0xFF95A5A6)

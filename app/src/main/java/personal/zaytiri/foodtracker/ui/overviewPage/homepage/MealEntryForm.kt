@@ -66,10 +66,6 @@ import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
-import personal.zaytiri.foodtracker.domain.models.Tag
-import personal.zaytiri.foodtracker.ui.theme.HealthyColor
-import personal.zaytiri.foodtracker.ui.theme.ModeratelyHealthyColor
-import personal.zaytiri.foodtracker.ui.theme.NotHealthyColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import java.io.File
 import java.time.LocalDate
@@ -196,9 +192,7 @@ fun MealEntryForm(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             viewModel.tags.forEach { tg ->
-                // TODO: when adding tags dynamicaly, need to input colrs in the db as well.
-                val color =
-                    if (tg.name == Tag.HEALTHY.label) HealthyColor else if (tg.name == Tag.NOT_HEALTHY.label) NotHealthyColor else ModeratelyHealthyColor
+                val color = tg.getTagColor()
 
                 FilterChip(
                     selected = tag.name == tg.name,
