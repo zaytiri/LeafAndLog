@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.overviewPage.homepage
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,7 +16,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,9 +48,9 @@ fun MonthHeader(
                 Icon(Icons.Default.KeyboardArrowLeft, contentDescription = null)
             }
 
-            Column (
+            Column(
                 horizontalAlignment = Alignment.CenterHorizontally
-            ){
+            ) {
                 Text(
                     text = currentMonth.month.name.lowercase()
                         .replaceFirstChar { it.uppercase() },
@@ -59,9 +58,10 @@ fun MonthHeader(
                     fontWeight = FontWeight.Bold,
                     color = Turquoise
                 )
-                TextButton (
+                TextButton(
                     onClick = { onToday(LocalDate.now()) },
-                    contentPadding = PaddingValues(0.dp),){
+                    contentPadding = PaddingValues(0.dp),
+                ) {
                     Text(
                         text = "Today",
                         fontSize = 10.sp,

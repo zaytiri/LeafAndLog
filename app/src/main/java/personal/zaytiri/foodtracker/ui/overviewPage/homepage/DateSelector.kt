@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.overviewPage.homepage
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background

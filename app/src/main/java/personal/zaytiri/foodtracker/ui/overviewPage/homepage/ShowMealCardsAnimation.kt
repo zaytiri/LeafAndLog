@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.overviewPage.homepage
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing

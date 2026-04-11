@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.overviewPage.homepage
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.Animatable

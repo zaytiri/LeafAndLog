@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.overviewPage.homepage
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
