@@ -29,7 +29,7 @@ class MealsTable(context: Context) : AbstractTable(context) {
                 $COL_DATE TEXT,
                 $COL_CATEGORY_ID INTEGER,
                 $COL_IS_FAVORITE BOOLEAN,
-                $COL_SCORE INTEGER,
+                $COL_SCORE REAL,
                 $COL_TAG_ID INTEGER,
                 $COL_PHOTO_PATH TEXT
             )

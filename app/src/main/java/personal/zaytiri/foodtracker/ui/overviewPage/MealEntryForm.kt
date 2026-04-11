@@ -66,6 +66,7 @@ import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
+import personal.zaytiri.foodtracker.domain.models.Tag
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import java.io.File
 import java.time.LocalDate
@@ -89,7 +90,7 @@ fun MealEntryForm(
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
     var category by remember { mutableStateOf(mealModel?.category ?: viewModel.categories[0].name) }
-    var tag by remember { mutableStateOf(mealModel?.tag ?: viewModel.tags[0].name) }
+    var tag by remember { mutableStateOf(mealModel?.tag ?: viewModel.tags[0]) }
     val ingredients =
         remember {
             mealModel?.ingredients?.toMutableStateList() ?: mutableStateListOf()
@@ -194,17 +195,17 @@ fun MealEntryForm(
             viewModel.tags.forEach { tg ->
                 // TODO: when adding tags dynamicaly, need to input colrs in the db as well.
                 val color =
-                    if (tg.name == "Healthy") Color.Green else if (tg.name == "Not Healthy") Color.Red else Color.Yellow
+                    if (tg.name == Tag.HEALTHY.label) Color.Green else if (tg.name == Tag.NOT_HEALTHY.label) Color.Red else Color.Yellow
 
                 FilterChip(
-                    selected = tag == tg.name,
-                    onClick = { tag = tg.name },
+                    selected = tag.name == tg.name,
+                    onClick = { tag = tg },
                     label = {
                         Text(tg.name)
                     },
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
-                        selected = (tag == tg.name),
+                        selected = (tag.name == tg.name),
                         borderColor = color.copy(alpha = 0.1f),
                         selectedBorderColor = color.copy(alpha = 0.1f),
                     ),

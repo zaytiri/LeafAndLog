@@ -16,8 +16,27 @@ data class MealModel(
     val timeOfMeal: LocalDateTime,
     val photoPath: String,
     val isFavorite: Boolean = false,
-    val tag: String,
+    val tag: TagModel,
 ) {
+    fun getMealKey(): LocalDate {
+        return LocalDate.of(timeOfMeal.year, timeOfMeal.month, timeOfMeal.dayOfMonth)
+    }
+
+    fun getIngredientsFormatted(): String {
+        return ingredients.joinToString(separator = ", ")
+    }
+
+    fun getTimeOfMealFormatted(): String {
+        val hour = timeOfMeal.hour.toString().padStart(2, '0')
+        val minute = timeOfMeal.minute.toString().padStart(2, '0')
+
+        return "$hour:$minute"
+    }
+
+    fun isPhotoPathValid(): Boolean {
+        return photoPath != ""
+    }
+
     companion object {
 //        fun getPreviewData(): List<MealModel> {
 //            return listOf(
@@ -155,24 +174,5 @@ data class MealModel(
                 println("DEBUG: Failed to delete photo: ${e.message}")
             }
         }
-    }
-
-    fun getMealKey(): LocalDate {
-        return LocalDate.of(timeOfMeal.year, timeOfMeal.month, timeOfMeal.dayOfMonth)
-    }
-
-    fun getIngredientsFormatted(): String {
-        return ingredients.joinToString(separator = ", ")
-    }
-
-    fun getTimeOfMealFormatted(): String {
-        val hour = timeOfMeal.hour.toString().padStart(2, '0')
-        val minute = timeOfMeal.minute.toString().padStart(2, '0')
-
-        return "$hour:$minute"
-    }
-
-    fun isPhotoPathValid(): Boolean {
-        return photoPath != ""
     }
 }

@@ -5,7 +5,6 @@ import personal.zaytiri.foodtracker.database.tables.MealCategoriesTable
 import personal.zaytiri.foodtracker.database.tables.MealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsMealIngredientsTable
 import personal.zaytiri.foodtracker.database.tables.MealsTable
-import personal.zaytiri.foodtracker.database.tables.TagsTable
 import personal.zaytiri.foodtracker.domain.models.MealModel
 
 class AddNewMealQuery(
@@ -13,7 +12,7 @@ class AddNewMealQuery(
     private var mealsIngredientsTable: MealsMealIngredientsTable,
     private var ingredientsTable: MealIngredientsTable,
     private var categoryTable: MealCategoriesTable,
-    private var tagsTable: TagsTable,
+//    private var tagsTable: TagsTable,
 ) {
     fun addNewMeal(newMeal: MealModel) {
         val storedIngredientsIds = mutableListOf<String>()
@@ -70,8 +69,8 @@ class AddNewMealQuery(
             )
             put(MealsTable.COL_CATEGORY_ID, getCategoryId(newMeal.category))
             put(MealsTable.COL_IS_FAVORITE, newMeal.isFavorite)
-            put(MealsTable.COL_SCORE, 0) // TODO: need to incorporate score somehow
-            put(MealsTable.COL_TAG_ID, getTagId(newMeal.tag))
+            put(MealsTable.COL_SCORE, newMeal.tag.score)
+            put(MealsTable.COL_TAG_ID, newMeal.tag.id)
             put(
                 MealsTable.COL_PHOTO_PATH,
                 newMeal.photoPath
@@ -99,20 +98,21 @@ class AddNewMealQuery(
         }
     }
 
-    fun getTagId(tagName: String): String? {
-        val tagsCursor = tagsTable.rawQuery(
-            "SELECT ${TagsTable.COL_ID} FROM ${tagsTable.tableName()} " +
-                    "WHERE ${TagsTable.COL_NAME} == ?",
-            arrayOf(tagName)
-        )
-
-        tagsCursor.use { cursor ->
-            if (cursor.moveToFirst()) {
-                return cursor.getString(cursor.getColumnIndexOrThrow(TagsTable.COL_ID))
-            }
-            return null
-        }
-    }
+    // commented for now but could be useful if I ever add a feature to add more tags
+//    fun getTagId(tagName: String): String? {
+//        val tagsCursor = tagsTable.rawQuery(
+//            "SELECT ${TagsTable.COL_ID} FROM ${tagsTable.tableName()} " +
+//                    "WHERE ${TagsTable.COL_NAME} == ?",
+//            arrayOf(tagName)
+//        )
+//
+//        tagsCursor.use { cursor ->
+//            if (cursor.moveToFirst()) {
+//                return cursor.getString(cursor.getColumnIndexOrThrow(TagsTable.COL_ID))
+//            }
+//            return null
+//        }
+//    }
 
     fun getCategoryId(categoryName: String): String? {
         val categoryCursor = categoryTable.rawQuery(

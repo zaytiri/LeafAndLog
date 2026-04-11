@@ -42,6 +42,7 @@ class GetMealsFromRange(
             val isFavorite = cursor.getColumnIndexOrThrow(MealsTable.COL_IS_FAVORITE)
             val tagId = cursor.getColumnIndexOrThrow(TagsTable.COL_ID)
             val tagName = cursor.getColumnIndexOrThrow(TagsTable.COL_NAME)
+            val score = cursor.getColumnIndexOrThrow(MealsTable.COL_SCORE)
 
             while (cursor.moveToNext()) {
                 meals.add(
@@ -57,6 +58,7 @@ class GetMealsFromRange(
                         isFavorite = cursor.getInt(isFavorite),
                         tagId = cursor.getString(tagId),
                         tagName = cursor.getString(tagName),
+                        score = cursor.getDouble(score),
                     )
                 )
             }
@@ -78,4 +80,5 @@ data class MealsCategoriesIngredientsJoinedRow(
     var isFavorite: Int,
     var tagId: String,
     var tagName: String,
+    var score: Double,
 )

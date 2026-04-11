@@ -2,6 +2,7 @@ package personal.zaytiri.foodtracker.domain.mappers
 
 import personal.zaytiri.foodtracker.database.queries.MealsCategoriesIngredientsJoinedRow
 import personal.zaytiri.foodtracker.domain.models.MealModel
+import personal.zaytiri.foodtracker.domain.models.TagModel
 import java.time.LocalDateTime
 
 fun List<MealsCategoriesIngredientsJoinedRow>.toMealModels(): List<MealModel> {
@@ -16,7 +17,7 @@ fun List<MealsCategoriesIngredientsJoinedRow>.toMealModels(): List<MealModel> {
                     ingredients = mutableListOf(element.ingredientName),
                     photoPath = element.photoPath,
                     isFavorite = element.isFavorite != 0,
-                    tag = element.tagName
+                    tag = TagModel(element.tagId, element.tagName, element.score)
                 )
             } else {
                 accumulator?.apply {
