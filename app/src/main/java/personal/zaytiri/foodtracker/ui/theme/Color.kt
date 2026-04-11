@@ -12,3 +12,7 @@ val White = Color.White
 val Black = Color.Black
 
 val ShadowColor = Color(0x40000000)
+
+val HealthyColor = Color.Green
+val NotHealthyColor = Color.Red
+val ModeratelyHealthyColor = Color.Yellow
