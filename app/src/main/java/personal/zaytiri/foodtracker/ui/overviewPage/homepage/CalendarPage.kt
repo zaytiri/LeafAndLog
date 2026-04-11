@@ -6,15 +6,12 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,12 +21,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
+import personal.zaytiri.foodtracker.ui.overviewPage.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.DayOfWeek
 
@@ -72,8 +68,8 @@ fun CalendarPage(
             .background(LightGray)
             .padding(top = 20.dp)
     ) {
-        WelcomeSection(
-            "catarina"
+        PageTitle(
+            "Hello Catarina"
         )
 
         MonthHeader(
@@ -114,25 +110,6 @@ fun CalendarPage(
     AddMealFloatingButtonComponent(
         onNavigateTo = { onNavigateToAddMeal() }
     )
-}
-
-
-@Composable
-fun WelcomeSection(
-    userName: String
-) {
-    Row(
-        Modifier
-            .padding(top = 5.dp, start = 20.dp, bottom = 20.dp),
-    ) {
-
-        Text(
-            text = "Hello $userName",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 20.sp,
-        )
-    }
 }
 
 @Composable
