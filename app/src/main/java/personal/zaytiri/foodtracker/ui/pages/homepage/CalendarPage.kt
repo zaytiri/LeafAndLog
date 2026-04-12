@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
+import personal.zaytiri.foodtracker.domain.models.UserModel.Companion.DEFAULT_USER_NAME
+import personal.zaytiri.foodtracker.ui.pages.profile.FirstTimePopUp
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.DayOfWeek
@@ -69,8 +71,16 @@ fun CalendarPage(
             .padding(top = 20.dp)
     ) {
         PageTitle(
-            "Hello Catarina",
+            "Hello ${viewModel.user.userName}",
         )
+
+        if (viewModel.user.userName == DEFAULT_USER_NAME) {
+            FirstTimePopUp(
+                onNameSubmitted = { name ->
+                    viewModel.addUser(name)
+                }
+            )
+        }
 
         MonthSelector(
             currentMonth = viewModel.selectedDate.month,
