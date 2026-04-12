@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.pages
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenuItem

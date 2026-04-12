@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage.homepage
+package personal.zaytiri.foodtracker.ui.pages.homepage
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.Animatable
@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
-import personal.zaytiri.foodtracker.ui.overviewPage.PageTitle
+import personal.zaytiri.foodtracker.ui.pages.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.DayOfWeek
 

@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage.homepage
+package personal.zaytiri.foodtracker.ui.pages.homepage
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

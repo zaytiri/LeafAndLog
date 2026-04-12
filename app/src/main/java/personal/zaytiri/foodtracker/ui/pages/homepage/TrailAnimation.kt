@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage.homepage
+package personal.zaytiri.foodtracker.ui.pages.homepage
 
 import android.graphics.PathMeasure
 import androidx.compose.animation.core.Animatable

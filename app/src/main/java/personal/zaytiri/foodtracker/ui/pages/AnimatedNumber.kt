@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.pages
 
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateIntAsState

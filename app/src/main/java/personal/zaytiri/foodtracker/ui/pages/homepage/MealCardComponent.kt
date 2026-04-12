@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage.homepage
+package personal.zaytiri.foodtracker.ui.pages.homepage
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background

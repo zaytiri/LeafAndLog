@@ -1,22 +1,24 @@
-package personal.zaytiri.foodtracker.ui.overviewPage.homepage
+package personal.zaytiri.foodtracker.ui.pages.homepage
 
 import androidx.compose.runtime.Composable
 import personal.zaytiri.foodtracker.LocalViewModel
+import personal.zaytiri.foodtracker.domain.models.MealModel
 
 @Composable
-fun AddMealPage(
-
+fun EditMealPage(
+    mealModel: MealModel,
     onNavigateBack: () -> Unit,
 ) {
     val viewModel = LocalViewModel.current
 
     MealEntryForm(
-        mealModel = null,
-        formText = "Add New Meal",
+        mealModel = mealModel,
+        formText = "Edit Meal",
         onSave = { newMeal ->
-            viewModel.addMeal(newMeal)
+            viewModel.editMeal(newMeal)
         },
         viewModel.selectedDate,
         onNavigateBack,
     )
 }
+

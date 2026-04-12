@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage.statistics
+package personal.zaytiri.foodtracker.ui.pages.statistics
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -47,8 +47,8 @@ import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsTimePeriod
 import personal.zaytiri.foodtracker.domain.models.Tag
-import personal.zaytiri.foodtracker.ui.overviewPage.AnimatedNumber
-import personal.zaytiri.foodtracker.ui.overviewPage.PageTitle
+import personal.zaytiri.foodtracker.ui.pages.AnimatedNumber
+import personal.zaytiri.foodtracker.ui.pages.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.HealthyColor
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import personal.zaytiri.foodtracker.ui.theme.ModeratelyHealthyColor

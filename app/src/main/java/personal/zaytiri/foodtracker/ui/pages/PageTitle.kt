@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.overviewPage
+package personal.zaytiri.foodtracker.ui.pages
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
