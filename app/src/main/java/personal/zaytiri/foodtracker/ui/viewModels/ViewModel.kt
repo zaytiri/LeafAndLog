@@ -12,11 +12,13 @@ import personal.zaytiri.foodtracker.domain.models.MealIngredientModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsModel
 import personal.zaytiri.foodtracker.domain.models.TagModel
+import personal.zaytiri.foodtracker.domain.models.UserModel
 import personal.zaytiri.foodtracker.domain.repositories.MealCategoryRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealIngredientsRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealRepository
 import personal.zaytiri.foodtracker.domain.repositories.StatisticsRepository
 import personal.zaytiri.foodtracker.domain.repositories.TagsRepository
+import personal.zaytiri.foodtracker.domain.repositories.UserRepository
 import java.time.LocalDate
 
 class ViewModel(
@@ -33,6 +35,9 @@ class ViewModel(
     private var statisticsRepository: StatisticsRepository =
         StatisticsRepository(application.applicationContext)
 
+    private var userRepository: UserRepository =
+        UserRepository(application.applicationContext)
+
     var meals by mutableStateOf(mapOf<LocalDate, List<MealModel>>())
         private set
 
@@ -46,6 +51,9 @@ class ViewModel(
         private set
 
     var statistics by mutableStateOf(StatisticsModel())
+        private set
+
+    var user by mutableStateOf(UserModel())
         private set
 
     var lastWeekStatistics by mutableStateOf<Map<LocalDate, StatisticsModel>>(emptyMap())
@@ -98,6 +106,14 @@ class ViewModel(
         addMeal(meal)
     }
 
+    fun addUser(name: String) {
+        viewModelScope.launch {
+            userRepository.addUser(name)
+
+            loadUser()
+        }
+    }
+
     fun loadCategories() {
         viewModelScope.launch {
             categories = mealsCategoryRepository.getCategories()
@@ -129,6 +145,13 @@ class ViewModel(
 
                 lastWeekStatistics = lastWeekStatistics + (day to dayStats)
             }
+        }
+    }
+
+    fun loadUser() {
+        viewModelScope.launch {
+            val retrievedUser = userRepository.addUser() ?: return@launch
+            user = retrievedUser
         }
     }
 }
