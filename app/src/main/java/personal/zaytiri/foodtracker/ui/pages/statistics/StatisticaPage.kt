@@ -66,7 +66,6 @@ fun StatisticsPage(
         modifier = Modifier
             .fillMaxSize()
             .background(LightGray)
-            .padding(top = 20.dp)
     ) {
         PageTitle(
             "Statistics",
@@ -96,25 +95,22 @@ fun StatisticsComponent(
         label = "growingAnimation"
     )
 
-    Row(
-        modifier = Modifier
-            .padding(start = 12.dp, top = 0.dp),
-        horizontalArrangement = Arrangement.Start
-    ) {
-        Text(
-            text = "All Time Overview",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
-        )
-    }
-
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(12.dp)
-            .padding(top = 0.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .padding(start = 18.dp, end = 18.dp, bottom = 18.dp)
     ) {
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "All Time Overview",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = Turquoise
+            )
+        }
+
         ShowHealthScoreCircle(
             viewModel.statistics,
             growthScale,
@@ -148,74 +144,79 @@ fun ShowHealthScoreCircle(
     val scorePercentage =
         if (totalMeals > 0) ((statisticsModel.totalMealsScore / totalMeals) * 100) else 0f
 
-    Box(
+    Column(
         modifier = Modifier
-            .padding(12.dp)
-            .padding(top = 0.dp)
-            .size(175.dp),
-        contentAlignment = Alignment.Center,
+            .fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Canvas(
-            modifier = Modifier.fillMaxSize(),
+        Box(
+            modifier = Modifier
+                .padding(12.dp)
+                .size(175.dp),
+            contentAlignment = Alignment.Center,
         ) {
-            if (totalMeals == 0) {
-                showEmptyDataCircle()
-            } else {
-                var startAngle = 90f
+            Canvas(
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                if (totalMeals == 0) {
+                    showEmptyDataCircle()
+                } else {
+                    var startAngle = 90f
 
-                val moderatelyHealthyArcLength =
-                    ((moderatelyHealthyMealsCount.toFloat() / totalMeals) * 360f) * growthScale
-                if (moderatelyHealthyMealsCount > 0) {
-                    showDataCircle(
-                        ModeratelyHealthyColor,
-                        startAngle,
-                        moderatelyHealthyArcLength,
-                    )
-                }
-                startAngle += moderatelyHealthyArcLength
+                    val moderatelyHealthyArcLength =
+                        ((moderatelyHealthyMealsCount.toFloat() / totalMeals) * 360f) * growthScale
+                    if (moderatelyHealthyMealsCount > 0) {
+                        showDataCircle(
+                            ModeratelyHealthyColor,
+                            startAngle,
+                            moderatelyHealthyArcLength,
+                        )
+                    }
+                    startAngle += moderatelyHealthyArcLength
 
-                val healthyArcLength =
-                    ((healthyMealsCount.toFloat() / totalMeals) * 360f) * growthScale
-                if (healthyMealsCount > 0) {
-                    showDataCircle(
-                        HealthyColor,
-                        startAngle,
-                        healthyArcLength
-                    )
-                }
-                startAngle += healthyArcLength
+                    val healthyArcLength =
+                        ((healthyMealsCount.toFloat() / totalMeals) * 360f) * growthScale
+                    if (healthyMealsCount > 0) {
+                        showDataCircle(
+                            HealthyColor,
+                            startAngle,
+                            healthyArcLength
+                        )
+                    }
+                    startAngle += healthyArcLength
 
-                val notHealthyArcLength =
-                    ((notHealthyMealsCount.toFloat() / totalMeals) * 360f) * growthScale
-                if (notHealthyMealsCount > 0) {
-                    showDataCircle(
-                        NotHealthyColor,
-                        startAngle,
-                        notHealthyArcLength,
-                    )
+                    val notHealthyArcLength =
+                        ((notHealthyMealsCount.toFloat() / totalMeals) * 360f) * growthScale
+                    if (notHealthyMealsCount > 0) {
+                        showDataCircle(
+                            NotHealthyColor,
+                            startAngle,
+                            notHealthyArcLength,
+                        )
+                    }
                 }
             }
-        }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Row {
-                AnimatedNumber(
-                    targetValue = scorePercentage.toInt(),
-                    style = MaterialTheme.typography.displayLarge,
-                    animationTime = animationTime
-                )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Row {
+                    AnimatedNumber(
+                        targetValue = scorePercentage.toInt(),
+                        style = MaterialTheme.typography.displayLarge,
+                        animationTime = animationTime
+                    )
+                    Text(
+                        text = "%",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Black
+                    )
+                }
                 Text(
-                    text = "%",
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    text = "Health Score",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.Gray
                 )
             }
-            Text(
-                text = "Health Score",
-                style = MaterialTheme.typography.labelMedium,
-                color = Color.Gray
-            )
         }
     }
 }
@@ -368,7 +369,6 @@ fun StackedBarChart(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(12.dp)
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween
@@ -376,7 +376,8 @@ fun StackedBarChart(
             Text(
                 text = "Daily Overview",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = Turquoise
             )
         }
 

@@ -68,7 +68,6 @@ fun CalendarPage(
         modifier = Modifier
             .fillMaxSize()
             .background(LightGray)
-            .padding(top = 20.dp)
     ) {
         PageTitle(
             "Hello ${viewModel.user.userName}",

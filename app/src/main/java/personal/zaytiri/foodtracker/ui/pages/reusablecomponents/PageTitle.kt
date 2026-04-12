@@ -18,7 +18,7 @@ fun PageTitle(
 ) {
     Row(
         Modifier
-            .padding(top = 5.dp, start = 20.dp, bottom = 20.dp),
+            .padding(top = 20.dp, start = 18.dp, bottom = 10.dp),
     ) {
 
         Spacer(modifier = Modifier.width(10.dp))
