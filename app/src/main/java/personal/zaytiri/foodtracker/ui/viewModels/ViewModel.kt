@@ -114,6 +114,16 @@ class ViewModel(
         }
     }
 
+    fun editUser(
+        id: String,
+        name: String,
+    ) {
+        viewModelScope.launch {
+            userRepository.editUser(id, name)
+            loadUser()
+        }
+    }
+
     fun loadCategories() {
         viewModelScope.launch {
             categories = mealsCategoryRepository.getCategories()
@@ -150,7 +160,7 @@ class ViewModel(
 
     fun loadUser() {
         viewModelScope.launch {
-            val retrievedUser = userRepository.addUser() ?: return@launch
+            val retrievedUser = userRepository.getUser() ?: return@launch
             user = retrievedUser
         }
     }
