@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -164,21 +161,21 @@ fun MainScaffold(
                 ) {
                     NavBarItem(
                         "Statistics",
-                        ImageVector.vectorResource(id = R.drawable.evolution),
+                        ImageVector.vectorResource(id = R.drawable.statistics),
                         PageType.STATS_PAGE.label,
                         currentRoute,
                         navController,
                     )
                     NavBarItem(
                         "Home",
-                        Icons.Default.Home,
+                        ImageVector.vectorResource(id = R.drawable.home),
                         PageType.CALENDAR_PAGE.label,
                         currentRoute,
                         navController,
                     )
                     NavBarItem(
                         "Profile",
-                        Icons.Default.Settings,
+                        ImageVector.vectorResource(id = R.drawable.user),
                         PageType.PROFILE_PAGE.label,
                         currentRoute,
                         navController,

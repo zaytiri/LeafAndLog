@@ -24,7 +24,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
-import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.ui.overviewPage.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.LightGray
@@ -47,7 +46,7 @@ fun CalendarPage(
     LaunchedEffect(startOfWeek) {
         viewModel.loadMeals(days[0], days[6])
         viewModel.loadCategories()
-        viewModel.loadIngredients() // i should only load again is there are new ingredients // or i should just update the list when adding a new ingredient
+        viewModel.loadIngredients() // TODO: i should only load again is there are new ingredients // or i should just update the list when adding a new ingredient
         viewModel.loadTags()
     }
 
@@ -71,8 +70,6 @@ fun CalendarPage(
     ) {
         PageTitle(
             "Hello Catarina",
-            R.drawable.wave,
-            "hello icon"
         )
 
         MonthSelector(
