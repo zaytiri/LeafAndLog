@@ -5,11 +5,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,15 +33,16 @@ fun FirstTimePopUp(
         AlertDialog(
             onDismissRequest = { },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
                         if (nameInput.isNotBlank()) {
                             onNameSubmitted(nameInput)
                             showDialog = false
                         }
-                    }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = Turquoise)
                 ) {
-                    Text("Confirm", color = Turquoise)
+                    Text("Confirm")
                 }
             },
             title = {
