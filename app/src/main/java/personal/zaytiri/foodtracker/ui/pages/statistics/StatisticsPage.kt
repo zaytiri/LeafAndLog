@@ -596,8 +596,7 @@ fun AiAnalysis() {
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "Here you can learn about your eating patterns and what to improve." +
-                                "\n You can view this again in your profile page.",
+                        text = "Here you can learn about your eating patterns and what to improve.",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(bottom = 8.dp),
                         color = Black
@@ -629,12 +628,13 @@ fun AiAnalysis() {
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Black
                                     )
+                                    Spacer(modifier = Modifier.height(8.dp))
                                 }
                             }
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "AI analysis is based on your logged entries and should not replace professional medical advice.",
                         style = MaterialTheme.typography.labelSmall,
