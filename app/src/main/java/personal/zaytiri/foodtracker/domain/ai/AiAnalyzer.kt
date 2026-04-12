@@ -19,7 +19,7 @@ suspend fun analyzeMealTag(ingredients: String, notes: String): String {
         
         Possible relevant notes about the meal: $notes.
         Ingredients: $ingredients.
-        Return a string that looks like: <category name>,<explain in a small sentence why>.
+        Return a string that looks like: <category name>|<explain in a small sentence why>.
     """.trimIndent()
 
     return try {

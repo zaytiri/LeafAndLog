@@ -223,8 +223,8 @@ fun MealEntryForm(
                         val response = analyzeMealTag(ingredients.joinToString(","), notes)
 
                         if (response.contains(",")) {
-                            val tagName = response.split(",")[0]
-                            val reason = response.split(",")[1]
+                            val tagName = response.split("|")[0]
+                            val reason = response.split("|")[1]
                             val matchedTag =
                                 viewModel.tags.find { it.name.equals(tagName, ignoreCase = true) }
                             if (matchedTag != null) {
