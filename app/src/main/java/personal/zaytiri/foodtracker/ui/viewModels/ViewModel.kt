@@ -127,6 +127,10 @@ class ViewModel(
         name: String,
     ) {
         viewModelScope.launch {
+            if (name == user.userName) {
+                return@launch
+            }
+
             userRepository.editUser(id, name)
             loadUser()
         }
