@@ -13,12 +13,14 @@ import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsModel
 import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.domain.models.UserModel
+import personal.zaytiri.foodtracker.domain.models.WeightModel
 import personal.zaytiri.foodtracker.domain.repositories.MealCategoryRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealIngredientsRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealRepository
 import personal.zaytiri.foodtracker.domain.repositories.StatisticsRepository
 import personal.zaytiri.foodtracker.domain.repositories.TagsRepository
 import personal.zaytiri.foodtracker.domain.repositories.UserRepository
+import personal.zaytiri.foodtracker.domain.repositories.WeightsRepository
 import java.time.LocalDate
 
 class ViewModel(
@@ -37,6 +39,9 @@ class ViewModel(
 
     private var userRepository: UserRepository =
         UserRepository(application.applicationContext)
+
+    private var weightsRepository: WeightsRepository =
+        WeightsRepository(application.applicationContext)
 
     var meals by mutableStateOf(mapOf<LocalDate, List<MealModel>>())
         private set
@@ -57,6 +62,9 @@ class ViewModel(
         private set
 
     var lastWeekStatistics by mutableStateOf<Map<LocalDate, StatisticsModel>>(emptyMap())
+        private set
+
+    var lastMonthWeights by mutableStateOf<Map<LocalDate, WeightModel>>(emptyMap())
         private set
 
     var selectedDate by mutableStateOf(LocalDate.now())
@@ -124,6 +132,22 @@ class ViewModel(
         }
     }
 
+    fun addWeight(newWeight: WeightModel) {
+        viewModelScope.launch {
+
+            val existentWeight = lastMonthWeights[newWeight.date]
+
+            if (existentWeight != null && !existentWeight.id.isEmpty()) {
+                weightsRepository.editWeight(existentWeight.id, newWeight.weight.toString())
+            } else {
+                weightsRepository.addWeight(newWeight)
+
+            }
+
+            loadUser()
+        }
+    }
+
     fun loadCategories() {
         viewModelScope.launch {
             categories = mealsCategoryRepository.getCategories()
@@ -162,6 +186,12 @@ class ViewModel(
         viewModelScope.launch {
             val retrievedUser = userRepository.getUser() ?: return@launch
             user = retrievedUser
+        }
+    }
+
+    fun loadUserWeights() {
+        viewModelScope.launch {
+            lastMonthWeights = weightsRepository.getWeights()
         }
     }
 }
