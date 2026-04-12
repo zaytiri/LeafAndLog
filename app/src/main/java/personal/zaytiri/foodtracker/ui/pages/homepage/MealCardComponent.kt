@@ -48,6 +48,7 @@ import coil3.compose.AsyncImage
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.deletePhotoFile
+import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.ui.theme.ShadowColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
@@ -199,7 +200,7 @@ fun MealCategory(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            color = Turquoise.copy(alpha = 1f),
+            color = TagModel.getTagColor(mealDataModel.tag.name).copy(alpha = 0.5f),
             shape = RoundedCornerShape(16.dp),
             border = BorderStroke(1.dp, Turquoise)
         ) {

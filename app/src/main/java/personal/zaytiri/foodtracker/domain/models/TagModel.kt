@@ -21,12 +21,17 @@ class TagModel(
     }
 
     fun getTagColor(): Color {
+        return getTagColor(name)
+    }
 
-        return when (name) {
-            Tag.HEALTHY.label -> HealthyColor
-            Tag.NOT_HEALTHY.label -> NotHealthyColor
-            Tag.MODERATELY_HEALTHY.label -> ModeratelyHealthyColor
-            else -> NoDataColor
+    companion object {
+        fun getTagColor(name: String): Color {
+            return when (name) {
+                Tag.HEALTHY.label -> HealthyColor
+                Tag.NOT_HEALTHY.label -> NotHealthyColor
+                Tag.MODERATELY_HEALTHY.label -> ModeratelyHealthyColor
+                else -> NoDataColor
+            }
         }
     }
 }
