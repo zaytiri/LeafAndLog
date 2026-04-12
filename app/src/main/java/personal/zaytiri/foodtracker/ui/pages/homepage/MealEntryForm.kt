@@ -51,21 +51,26 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.LocalShowSnackbar
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
+import personal.zaytiri.foodtracker.domain.ai.analyzeMealTag
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.ShowFilterChipsRow
@@ -91,6 +96,7 @@ fun MealEntryForm(
     val viewModel = LocalViewModel.current
     val onShowMessage = LocalShowSnackbar.current
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
@@ -209,6 +215,31 @@ fun MealEntryForm(
                         selectedContainerColor = color,
                         selectedLabelColor = Black,
                     )
+                )
+            }
+            IconButton(onClick = {
+                if (ingredients.isNotEmpty()) {
+                    scope.launch {
+                        val response = analyzeMealTag(ingredients.joinToString(","), notes)
+
+                        if (response.contains(",")) {
+                            val tagName = response.split(",")[0]
+                            val reason = response.split(",")[1]
+                            val matchedTag =
+                                viewModel.tags.find { it.name.equals(tagName, ignoreCase = true) }
+                            if (matchedTag != null) {
+                                tag = matchedTag
+                                onShowMessage("$tagName: $reason")
+                            } else {
+                                onShowMessage("Analyzing the tag of the meal didn't work. Try again later.")
+                            }
+                        }
+                    }
+                }
+            }) {
+                Icon(
+                    ImageVector.vectorResource(id = R.drawable.generative),
+                    contentDescription = null
                 )
             }
         }
