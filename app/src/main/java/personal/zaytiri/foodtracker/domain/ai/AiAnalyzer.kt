@@ -33,21 +33,21 @@ suspend fun analyzeMealTag(ingredients: String, notes: String): String {
 suspend fun analyzeLastSixMonthsPatterns(meals: String): String {
     val prompt = """
         You are an expert nutrition coach. I will provide a list of my meals from the last 3 months. 
-    Each entry includes the date, what I ate, and its initial health category.
+    Each entry includes the date, the ingredients, and the initial health category.
 
     Data: $meals
-
-    Please provide a report structured with the following categories:
-    - Pattern: Identify my most common eating habit.
-    - Negative Trend: Look for recurring ingredients in 'Not Healthy' meals.
-    - Top 3 Wins: Three specific things I did well.
-    - The Next 6 Months: One actionable, small change to improve my average score.
     
+    CATEGORIES:
+    - PATTERN: Good and Bad eating patterns throughout the time period.
+    - NEGATIVE TREND: Recurring bad ingredients in 'Not Healthy' meals.
+    - TOP 3 WINS: 3 specific positive habits (combined into one sentence).
+    - THE NEXT 6 MONTHS: One actionable change.
+    
+    CONSTRAINTS:
+        1. Use exactly this format: <PATTERN:text|NEGATIVE TREND:text|TOP 3 WINS:text|THE NEXT 6 MONTHS:text>
+        2. For 'TOP 3 WINS', combine all three wins into one continuous sentence separated by semicolons.
+        
     Keep the tone encouraging, professional, and concise. Avoid medical jargon.
-    
-    Return a string that contains the following structure:
-    <category>:<explain in a small sentence, max 2 lines.>|<category>:<explain in a small sentence, max 2 lines.>|
-    <category>:<explain in a small sentence, max 2 lines.>|<category>:<explain in a small sentence, max 2 lines.>
     """.trimIndent()
 
     return try {

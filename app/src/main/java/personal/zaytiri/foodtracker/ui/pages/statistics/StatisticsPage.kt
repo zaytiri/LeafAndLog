@@ -626,7 +626,7 @@ fun AiAnalysis() {
                                     Text(
                                         text = explanation,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = Black
+                                        color = Black.copy(alpha = 0.8f)
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
                                 }
