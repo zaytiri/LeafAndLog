@@ -216,6 +216,8 @@ fun MealEntryForm(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = Color.Black,
                 unfocusedTextColor = Color.Black,
+                focusedBorderColor = Turquoise,
+                focusedLabelColor = Turquoise
             )
         )
 
@@ -323,6 +325,8 @@ fun IngredientTagInput(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = Color.Black,
                 unfocusedTextColor = Color.Black,
+                focusedBorderColor = Turquoise,
+                focusedLabelColor = Turquoise,
             )
         )
 
