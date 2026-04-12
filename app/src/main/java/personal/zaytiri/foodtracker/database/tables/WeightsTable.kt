@@ -6,7 +6,7 @@ import personal.zaytiri.foodtracker.database.base.AbstractTable
 class WeightsTable(context: Context) : AbstractTable(context) {
     companion object {
         const val COL_ID = "weight_id"
-        const val COL_NAME = "weight_name"
+        const val COL_VALUE = "weight_value"
         const val COL_USER_ID = "user_id"
         const val COL_DATE = "weight_date"
     }
@@ -20,7 +20,7 @@ class WeightsTable(context: Context) : AbstractTable(context) {
             CREATE TABLE """ + tableName() + """ (
                 $COL_ID TEXT PRIMARY KEY,
                 $COL_USER_ID INTEGER,
-                $COL_NAME TEXT,
+                $COL_VALUE TEXT,
                 $COL_DATE TEXT                
             )
         """.trimIndent()
