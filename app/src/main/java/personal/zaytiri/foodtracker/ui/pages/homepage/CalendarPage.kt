@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
-import personal.zaytiri.foodtracker.ui.pages.PageTitle
+import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import java.time.DayOfWeek
 

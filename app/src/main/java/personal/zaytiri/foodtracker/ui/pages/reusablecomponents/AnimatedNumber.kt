@@ -1,4 +1,4 @@
-package personal.zaytiri.foodtracker.ui.pages
+package personal.zaytiri.foodtracker.ui.pages.reusablecomponents
 
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateIntAsState
@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 
 
@@ -20,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 fun AnimatedNumber(
     targetValue: Int,
     modifier: Modifier = Modifier,
-    style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.displayMedium,
+    style: TextStyle = MaterialTheme.typography.displayMedium,
     color: Color = Color.Black,
     fontWeight: FontWeight = FontWeight.Bold,
     animationTime: Int

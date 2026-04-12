@@ -66,7 +66,7 @@ import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
-import personal.zaytiri.foodtracker.ui.pages.ShowFilterChipsRow
+import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.ShowFilterChipsRow
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import java.io.File
 import java.time.LocalDate
