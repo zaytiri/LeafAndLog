@@ -35,6 +35,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -59,6 +60,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import personal.zaytiri.foodtracker.LocalShowSnackbar
@@ -67,7 +69,10 @@ import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.ShowFilterChipsRow
+import personal.zaytiri.foodtracker.ui.theme.Black
+import personal.zaytiri.foodtracker.ui.theme.Gray
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
+import personal.zaytiri.foodtracker.ui.theme.White
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -89,6 +94,7 @@ fun MealEntryForm(
 
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
+    var notes by remember { mutableStateOf(mealModel?.notes.orEmpty()) }
     var category by remember { mutableStateOf(mealModel?.category ?: viewModel.categories[0].name) }
     var tag by remember { mutableStateOf(mealModel?.tag ?: viewModel.tags[0]) }
     val ingredients =
@@ -136,7 +142,7 @@ fun MealEntryForm(
                     checked = it
                 },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
+                    checkedThumbColor = White,
                     checkedTrackColor = Turquoise,
                     checkedBorderColor = Turquoise,
 
@@ -198,10 +204,10 @@ fun MealEntryForm(
                     ),
                     colors = FilterChipDefaults.filterChipColors(
                         containerColor = color.copy(alpha = 0.3f),
-                        labelColor = Color.Gray,
+                        labelColor = Gray,
 
                         selectedContainerColor = color,
-                        selectedLabelColor = Color.Black,
+                        selectedLabelColor = Black,
                     )
                 )
             }
@@ -214,8 +220,8 @@ fun MealEntryForm(
             placeholder = { Text("e.g. Morning Power Bowl") },
             modifier = Modifier.fillMaxWidth(),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Color.Black,
-                unfocusedTextColor = Color.Black,
+                focusedTextColor = Black,
+                unfocusedTextColor = Black,
                 focusedBorderColor = Turquoise,
                 focusedLabelColor = Turquoise
             )
@@ -229,6 +235,23 @@ fun MealEntryForm(
             onRemoveIngredient = {
                 ingredients.remove(it)
             }
+        )
+
+        OutlinedTextField(
+            value = notes,
+            onValueChange = { notes = it },
+            label = { Text("Notes") },
+            modifier = Modifier
+                .fillMaxWidth(),
+            minLines = 3,
+            maxLines = 5,
+            textStyle = LocalTextStyle.current.copy(textAlign = TextAlign.Start),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = Black,
+                unfocusedTextColor = Black,
+                focusedBorderColor = Turquoise,
+                focusedLabelColor = Turquoise
+            )
         )
 
         ImageUploadScreen(
@@ -268,6 +291,7 @@ fun MealEntryForm(
                     isFavorite = checked,
                     photoPath = photoPath,
                     tag = tag,
+                    notes = notes
                 )
                 onSave(newMeal)
                 onNavigateBack()

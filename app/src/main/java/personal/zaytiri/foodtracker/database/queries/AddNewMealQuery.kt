@@ -71,6 +71,7 @@ class AddNewMealQuery(
             put(MealsTable.COL_IS_FAVORITE, newMeal.isFavorite)
             put(MealsTable.COL_SCORE, newMeal.tag.score)
             put(MealsTable.COL_TAG_ID, newMeal.tag.id)
+            put(MealsTable.COL_NOTES, newMeal.notes)
             put(
                 MealsTable.COL_PHOTO_PATH,
                 newMeal.photoPath

@@ -17,6 +17,7 @@ data class MealModel(
     val photoPath: String,
     val isFavorite: Boolean = false,
     val tag: TagModel,
+    val notes: String,
 ) {
     fun getMealKey(): LocalDate {
         return LocalDate.of(timeOfMeal.year, timeOfMeal.month, timeOfMeal.dayOfMonth)

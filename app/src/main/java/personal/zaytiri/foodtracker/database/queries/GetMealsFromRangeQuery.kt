@@ -28,12 +28,13 @@ class GetMealsFromRange(
             arrayOf(from.toString(), to.toString())
         )
 
-        var meals = mutableListOf<MealsCategoriesIngredientsJoinedRow>()
+        val meals = mutableListOf<MealsCategoriesIngredientsJoinedRow>()
 
         mealsCursor.use { cursor ->
             val mealId = cursor.getColumnIndexOrThrow(MealsTable.COL_ID)
             val mealName = cursor.getColumnIndexOrThrow(MealsTable.COL_NAME)
             val mealDate = cursor.getColumnIndexOrThrow(MealsTable.COL_DATE)
+            val mealNotes = cursor.getColumnIndexOrThrow(MealsTable.COL_NOTES)
             val catId = cursor.getColumnIndexOrThrow(MealCategoriesTable.COL_ID)
             val catName = cursor.getColumnIndexOrThrow(MealCategoriesTable.COL_NAME)
             val ingId = cursor.getColumnIndexOrThrow(MealIngredientsTable.COL_ID)
@@ -50,6 +51,7 @@ class GetMealsFromRange(
                         mealId = cursor.getString(mealId),
                         mealName = cursor.getString(mealName),
                         mealDate = cursor.getString(mealDate),
+                        mealNotes = cursor.getString(mealNotes),
                         categoryId = cursor.getInt(catId),
                         categoryName = cursor.getString(catName),
                         ingredientId = cursor.getInt(ingId),
@@ -72,6 +74,7 @@ data class MealsCategoriesIngredientsJoinedRow(
     var mealId: String,
     var mealName: String,
     var mealDate: String,
+    var mealNotes: String,
     var categoryId: Int,
     var categoryName: String,
     var ingredientId: Int,

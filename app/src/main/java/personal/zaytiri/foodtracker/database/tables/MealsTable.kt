@@ -14,6 +14,7 @@ class MealsTable(context: Context) : AbstractTable(context) {
         const val COL_SCORE = "meal_score"
         const val COL_TAG_ID = "meal_tag_id"
         const val COL_PHOTO_PATH = "meal_photo_path"
+        const val COL_NOTES = "meal_notes"
     }
 
     override fun tableName(): String {
@@ -31,7 +32,8 @@ class MealsTable(context: Context) : AbstractTable(context) {
                 $COL_IS_FAVORITE BOOLEAN,
                 $COL_SCORE REAL,
                 $COL_TAG_ID INTEGER,
-                $COL_PHOTO_PATH TEXT
+                $COL_PHOTO_PATH TEXT,
+                $COL_NOTES TEXT
             )
         """.trimIndent()
     }
