@@ -50,6 +50,12 @@ abstract class AbstractTable(context: Context) {
         return newRowId != -1L
     }
 
+    fun update(values: ContentValues, where: String, whereArgs: Array<String>) {
+        val db = databaseConnection.writableDatabase
+        db.update(tableName(), values, where, whereArgs)
+        db.close()
+    }
+
     fun insertBulk(db: SQLiteDatabase, values: List<ContentValues>) {
         values.forEach { values ->
             db.insert(tableName(), null, values)
