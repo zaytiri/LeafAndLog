@@ -145,10 +145,9 @@ class ViewModel(
                 weightsRepository.editWeight(existentWeight.id, newWeight.weight.toString())
             } else {
                 weightsRepository.addWeight(newWeight)
-
             }
 
-            loadUser()
+            loadUserWeights()
         }
     }
 
