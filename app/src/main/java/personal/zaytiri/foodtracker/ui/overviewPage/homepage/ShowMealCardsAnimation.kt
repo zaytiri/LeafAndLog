@@ -91,10 +91,10 @@ fun StaggeredCardWrapper(
 
     LaunchedEffect(trigger) {
         animatable.snapTo(0f)
-        delay(index * 500L)
+        delay(index * 250L)
         animatable.animateTo(
             targetValue = 1f,
-            animationSpec = tween(durationMillis = 500, easing = LinearEasing)
+            animationSpec = tween(durationMillis = 250, easing = LinearEasing)
         )
     }
 
