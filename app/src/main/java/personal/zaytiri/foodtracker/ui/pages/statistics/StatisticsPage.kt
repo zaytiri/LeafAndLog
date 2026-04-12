@@ -19,17 +19,25 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,21 +48,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.LocalViewModel
+import personal.zaytiri.foodtracker.R
+import personal.zaytiri.foodtracker.domain.ai.analyzeLastSixMonthsPatterns
+import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatAnalysisResult
+import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatMeals
 import personal.zaytiri.foodtracker.domain.models.StatisticsModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsTimePeriod
 import personal.zaytiri.foodtracker.domain.models.Tag
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.AnimatedNumber
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.PageTitle
+import personal.zaytiri.foodtracker.ui.theme.Black
 import personal.zaytiri.foodtracker.ui.theme.HealthyColor
 import personal.zaytiri.foodtracker.ui.theme.LightGray
 import personal.zaytiri.foodtracker.ui.theme.ModeratelyHealthyColor
 import personal.zaytiri.foodtracker.ui.theme.NoDataColor
 import personal.zaytiri.foodtracker.ui.theme.NotHealthyColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
+import personal.zaytiri.foodtracker.ui.theme.White
+import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -71,6 +89,8 @@ fun StatisticsPage(
             "Statistics",
         )
 
+        AiAnalysis()
+
         StatisticsComponent()
     }
 }
@@ -84,6 +104,7 @@ fun StatisticsComponent(
 
     LaunchedEffect(Unit) {
         viewModel.loadAllTimeStatistics()
+        viewModel.loadLastThreeMonthsMeals(LocalDate.now())
         animationTriggered = 1f
     }
 
@@ -485,5 +506,150 @@ fun StackedBar(
                 cornerRadius = CornerRadius(4f, 4f)
             )
         }
+    }
+}
+
+@Composable
+fun AiAnalysis() {
+    val viewModel = LocalViewModel.current
+
+    val scope = rememberCoroutineScope()
+
+    var showAnalysisDialog by remember { mutableStateOf(false) }
+    var showWarningDialog by remember { mutableStateOf(false) }
+    var isAnalyzing by remember { mutableStateOf(false) }
+    var analysisResult = remember { mutableStateMapOf<String, String>() }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.End
+    ) {
+        IconButton(
+            onClick = {
+                showWarningDialog = true
+            },
+        ) {
+            Icon(
+                ImageVector.vectorResource(id = R.drawable.generative),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp)
+            )
+        }
+    }
+
+    if (showWarningDialog) {
+        AlertDialog(
+            onDismissRequest = { showWarningDialog = false },
+            text = {
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "This app uses an AI model to analyze all your meal entries made in the last 3 months." +
+                                "\nIf you are NOT OK with this, simply 'Dismiss' this warning.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                        color = Black
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showWarningDialog = false }) {
+                    Text("Dismiss", color = Color.Gray)
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showWarningDialog = false
+                        showAnalysisDialog = true
+                        isAnalyzing = true
+                        scope.launch {
+                            val formattedMeals = formatMeals(viewModel.lastThreeMonthsMeals)
+                            analysisResult.putAll(
+                                formatAnalysisResult(analyzeLastSixMonthsPatterns(formattedMeals))
+                            )
+                            isAnalyzing = false
+                        }
+                    },
+                    enabled = !isAnalyzing
+                ) { Text("Continue") }
+            },
+            shape = RoundedCornerShape(16.dp),
+            containerColor = White
+        )
+    }
+
+    if (showAnalysisDialog) {
+        AlertDialog(
+            onDismissRequest = { if (!isAnalyzing) showAnalysisDialog = false },
+            title = {
+                Text(
+                    text = "Analysis (last 3 months)",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Turquoise
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Here you can learn about your eating patterns and what to improve." +
+                                "\n You can view this again in your profile page.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                        color = Black
+                    )
+
+                    if (isAnalyzing) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            CircularProgressIndicator(color = Turquoise)
+                            Text(
+                                "Analyzing your meal entries...",
+                                modifier = Modifier.padding(top = 8.dp),
+                                color = Black
+                            )
+                        }
+                    } else {
+                        SelectionContainer {
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                analysisResult.forEach { (category, explanation) ->
+                                    Text(
+                                        text = category,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = Turquoise
+                                    )
+                                    Text(
+                                        text = explanation,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = Black
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = "AI analysis is based on your logged entries and should not replace professional medical advice.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Turquoise
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { showAnalysisDialog = false },
+                    enabled = !isAnalyzing
+                ) { Text("Ok") }
+            },
+            shape = RoundedCornerShape(16.dp),
+            containerColor = White
+        )
     }
 }
