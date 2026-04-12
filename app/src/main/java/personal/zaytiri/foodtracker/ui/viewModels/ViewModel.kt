@@ -67,6 +67,9 @@ class ViewModel(
     var lastMonthWeights by mutableStateOf<Map<LocalDate, WeightModel>>(emptyMap())
         private set
 
+    var lastThreeMonthsMeals by mutableStateOf<List<MealModel>>(emptyList())
+        private set
+
     var selectedDate by mutableStateOf(LocalDate.now())
     var isLoading by mutableStateOf(false)
 
@@ -195,6 +198,12 @@ class ViewModel(
     fun loadUserWeights() {
         viewModelScope.launch {
             lastMonthWeights = weightsRepository.getWeights()
+        }
+    }
+
+    fun loadLastThreeMonthsMeals(date: LocalDate) {
+        viewModelScope.launch {
+            lastThreeMonthsMeals = mealsRepository.get(date.minusMonths(3), date)
         }
     }
 }

@@ -175,5 +175,33 @@ data class MealModel(
                 println("DEBUG: Failed to delete photo: ${e.message}")
             }
         }
+
+        fun formatMeals(meals: List<MealModel>): String {
+            var formattedMeals = mutableListOf<String>()
+
+            meals.forEach {
+                formattedMeals.add(
+                    "${it.timeOfMeal.toLocalDate()}" +
+                            "(${it.tag.name}):" +
+                            " ${it.ingredients.joinToString(",")}"
+                )
+            }
+
+            return formattedMeals.joinToString("|")
+        }
+
+        fun formatAnalysisResult(analysisResult: String): Map<String, String> {
+            var formattedResult = mutableMapOf<String, String>()
+
+            val result = analysisResult.split("|")
+
+            result.forEach {
+                val splitResult = it.split(":")
+
+                formattedResult[splitResult[0]] = splitResult[1]
+            }
+
+            return formattedResult
+        }
     }
 }
