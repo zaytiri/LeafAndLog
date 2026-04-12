@@ -46,6 +46,7 @@ import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.ui.pages.homepage.AddMealPage
 import personal.zaytiri.foodtracker.ui.pages.homepage.CalendarPage
 import personal.zaytiri.foodtracker.ui.pages.homepage.EditMealPage
+import personal.zaytiri.foodtracker.ui.pages.profile.ProfilePage
 import personal.zaytiri.foodtracker.ui.pages.statistics.StatisticsPage
 import personal.zaytiri.foodtracker.ui.theme.FoodTrackerAppTheme
 import personal.zaytiri.foodtracker.ui.theme.Gray
@@ -108,7 +109,9 @@ class MainActivity : ComponentActivity() {
                         }
 
                         composable(PageType.PROFILE_PAGE.label) {
-//                            SettingsPage()
+                            ProfilePage(
+                                onNavigateBack = { navController.popBackStack() }
+                            )
                         }
 
                         composable(PageType.ADD_MEAL_PAGE.label) {
