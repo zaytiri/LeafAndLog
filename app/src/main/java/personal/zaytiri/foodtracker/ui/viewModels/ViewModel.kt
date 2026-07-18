@@ -60,6 +60,12 @@ class ViewModel(
     var tags by mutableStateOf<List<TagModel>>(emptyList())
         private set
 
+    var lastAiAnalysis by mutableStateOf(AiAnalysisModel())
+        private set
+
+    var aiAnalysis by mutableStateOf<List<AiAnalysisModel>>(emptyList())
+        private set
+
     var statistics by mutableStateOf(StatisticsModel())
         private set
 
@@ -76,6 +82,7 @@ class ViewModel(
         private set
 
     var selectedDate by mutableStateOf(LocalDate.now())
+
     var isLoading by mutableStateOf(false)
 
     fun loadMeals(fromDate: LocalDate, toDate: LocalDate) {
@@ -211,6 +218,22 @@ class ViewModel(
             lastThreeMonthsMeals = mealsRepository.get(date.minusMonths(3), date)
         }
     }
+
+    fun loadLastAiAnalysis() {
+        viewModelScope.launch {
+            val aiAnalysis = aiAnalysisRepository.getAiAnalysis()
+            if (!aiAnalysis.isEmpty()) {
+                lastAiAnalysis = aiAnalysis[0]
+            }
+        }
+    }
+
+    fun loadAiAnalysis() {
+        viewModelScope.launch {
+            aiAnalysis = aiAnalysisRepository.getAiAnalysis()
+        }
+    }
+
     fun addAiAnalysis(newAiAnalysis: AiAnalysisModel) {
         viewModelScope.launch {
             aiAnalysisRepository.addAiAnalysis(newAiAnalysis)
