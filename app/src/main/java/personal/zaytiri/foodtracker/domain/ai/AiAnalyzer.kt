@@ -51,9 +51,9 @@ suspend fun analyzeLastMonthsPatterns(meals: String): String {
     """.trimIndent()
 
     return try {
-        "Pattern:Your most common eating habit appears to be enjoying pasta dishes with meat and vegetables. It's great that you have a go-to meal that you clearly enjoy!|Negative Trend:The \"Not Healthy\" meal data points to fast food items like burgers and fries as a recurring unhealthy choice. Focusing on home-cooked meals could be a great starting point.|Top 3 Wins:1. You're incorporating fruits and whole grains like apples, bananas, and oats into your diet. 2. You've had several meals featuring lean protein sources like chicken and eggs. 3. You're also including vegetables in some of your meals, which is fantastic for nutrient intake.|The Next 6 Months:Aim to add one extra serving of non-starchy vegetables to your meals 3 times a week. This small addition can boost your fiber and nutrient intake significantly without feeling like a drastic change."
-//        val response = generativeModel.generateContent(prompt)
-//        response.text?.trim() ?: "Unknown"
+//        "Pattern:Your most common eating habit appears to be enjoying pasta dishes with meat and vegetables. It's great that you have a go-to meal that you clearly enjoy!|Negative Trend:The \"Not Healthy\" meal data points to fast food items like burgers and fries as a recurring unhealthy choice. Focusing on home-cooked meals could be a great starting point.|Top 3 Wins:1. You're incorporating fruits and whole grains like apples, bananas, and oats into your diet. 2. You've had several meals featuring lean protein sources like chicken and eggs. 3. You're also including vegetables in some of your meals, which is fantastic for nutrient intake.|The Next 6 Months:Aim to add one extra serving of non-starchy vegetables to your meals 3 times a week. This small addition can boost your fiber and nutrient intake significantly without feeling like a drastic change."
+        val response = generativeModel.generateContent(prompt)
+        response.text?.trim() ?: "Unknown"
     } catch (e: Exception) {
         "Error: ${e.localizedMessage}"
     }
