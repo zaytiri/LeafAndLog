@@ -30,7 +30,7 @@ suspend fun analyzeMealTag(ingredients: String, notes: String): String {
     }
 }
 
-suspend fun analyzeLastSixMonthsPatterns(meals: String): String {
+suspend fun analyzeLastMonthsPatterns(meals: String): String {
     val prompt = """
         You are an expert nutrition coach. I will provide a list of my meals from the last 3 months. 
     Each entry includes the date, the ingredients, and the initial health category.

@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
-import personal.zaytiri.foodtracker.domain.ai.analyzeLastSixMonthsPatterns
+import personal.zaytiri.foodtracker.domain.ai.analyzeLastMonthsPatterns
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatAnalysisResult
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatMeals
 import personal.zaytiri.foodtracker.ui.theme.Black
@@ -99,7 +99,7 @@ fun AiAnalysis() {
                         scope.launch {
                             val formattedMeals = formatMeals(viewModel.lastThreeMonthsMeals)
                             analysisResult.putAll(
-                                formatAnalysisResult(analyzeLastSixMonthsPatterns(formattedMeals))
+                                formatAnalysisResult(analyzeLastMonthsPatterns(formattedMeals))
                             )
                             isAnalyzing = false
                         }
