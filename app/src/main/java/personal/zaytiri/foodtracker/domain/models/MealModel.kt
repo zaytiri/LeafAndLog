@@ -177,7 +177,7 @@ data class MealModel(
         }
 
         fun formatMeals(meals: List<MealModel>): String {
-            var formattedMeals = mutableListOf<String>()
+            val formattedMeals = mutableListOf<String>()
 
             meals.forEach {
                 formattedMeals.add(
@@ -190,10 +190,14 @@ data class MealModel(
             return formattedMeals.joinToString("|")
         }
 
-        fun formatAnalysisResult(analysisResult: String): Map<String, String> {
-            var formattedResult = mutableMapOf<String, String>()
+        fun formatAnalysisResult(analysisResult: String): Map<String, String>? {
+            val formattedResult = mutableMapOf<String, String>()
 
             val result = analysisResult.split("|")
+
+            if (result.size <= 1) {
+                return null
+            }
 
             result.forEach {
                 val splitResult = it.split(":")
