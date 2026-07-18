@@ -7,4 +7,9 @@ class AiAnalysisModel(
     val analysisDescription: String = "",
     val generatedDate: LocalDate = LocalDate.MAX,
 ) {
+    fun isValid(): Boolean {
+        return analysisId != "" &&
+                !generatedDate.isBefore(LocalDate.now().minusMonths(3)) &&
+                !generatedDate.isAfter(LocalDate.now())
+    }
 }
