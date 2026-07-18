@@ -31,18 +31,22 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import personal.zaytiri.foodtracker.LocalShowSnackbar
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.ai.analyzeLastMonthsPatterns
+import personal.zaytiri.foodtracker.domain.models.AiAnalysisModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatAnalysisResult
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatMeals
 import personal.zaytiri.foodtracker.ui.theme.Black
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
+import java.time.LocalDate
 
 @Composable
 fun AiAnalysis() {
     val viewModel = LocalViewModel.current
+    val onShowMessage = LocalShowSnackbar.current
 
     val scope = rememberCoroutineScope()
 
@@ -50,6 +54,12 @@ fun AiAnalysis() {
     var showWarningDialog by remember { mutableStateOf(false) }
     var isAnalyzing by remember { mutableStateOf(false) }
     var analysisResult = remember { mutableStateMapOf<String, String>() }
+
+    fun abortAnalysis(message: String) {
+        onShowMessage(message)
+        isAnalyzing = false
+        showAnalysisDialog = false
+    }
 
     Row(
         modifier = Modifier
@@ -59,6 +69,7 @@ fun AiAnalysis() {
         IconButton(
             onClick = {
                 showWarningDialog = true
+                viewModel.loadLastAiAnalysis()
             },
         ) {
             Icon(
@@ -98,9 +109,40 @@ fun AiAnalysis() {
                         isAnalyzing = true
                         scope.launch {
                             val formattedMeals = formatMeals(viewModel.lastThreeMonthsMeals)
-                            analysisResult.putAll(
-                                formatAnalysisResult(analyzeLastMonthsPatterns(formattedMeals))
+                            if (formattedMeals == "") {
+                                abortAnalysis("No meals to analyze. Try adding more meals.")
+                                return@launch
+                            }
+
+                            if (viewModel.lastAiAnalysis.isValid()) {
+                                val formattedResult =
+                                    formatAnalysisResult(viewModel.lastAiAnalysis.analysisDescription)
+
+                                if (formattedResult == null) {
+                                    abortAnalysis("Something went wrong while analyzing. Please try again.")
+                                    return@launch
+                                }
+
+                                analysisResult.putAll(formattedResult)
+                                onShowMessage("The analysis was generated on " + viewModel.lastAiAnalysis.generatedDate.toString() + ".")
+                                isAnalyzing = false
+                                return@launch
+                            }
+
+                            val analysis = analyzeLastMonthsPatterns(formattedMeals)
+                            val formattedResult = formatAnalysisResult(analysis)
+
+                            if (formattedResult == null) {
+                                abortAnalysis("Something went wrong while analyzing. Please try again.")
+                                return@launch
+                            }
+                            viewModel.addAiAnalysis(
+                                AiAnalysisModel(
+                                    analysisDescription = analysis,
+                                    generatedDate = LocalDate.now()
+                                )
                             )
+                            analysisResult.putAll(formattedResult)
                             isAnalyzing = false
                         }
                     },
@@ -184,3 +226,4 @@ fun AiAnalysis() {
         )
     }
 }
+
