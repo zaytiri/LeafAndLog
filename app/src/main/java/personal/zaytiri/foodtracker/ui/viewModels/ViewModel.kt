@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+import personal.zaytiri.foodtracker.domain.models.AiAnalysisModel
 import personal.zaytiri.foodtracker.domain.models.MealCategoryModel
 import personal.zaytiri.foodtracker.domain.models.MealIngredientModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
@@ -14,6 +15,7 @@ import personal.zaytiri.foodtracker.domain.models.StatisticsModel
 import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.domain.models.UserModel
 import personal.zaytiri.foodtracker.domain.models.WeightModel
+import personal.zaytiri.foodtracker.domain.repositories.AiAnalysisRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealCategoryRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealIngredientsRepository
 import personal.zaytiri.foodtracker.domain.repositories.MealRepository
@@ -42,6 +44,9 @@ class ViewModel(
 
     private var weightsRepository: WeightsRepository =
         WeightsRepository(application.applicationContext)
+
+    private var aiAnalysisRepository: AiAnalysisRepository =
+        AiAnalysisRepository(application.applicationContext)
 
     var meals by mutableStateOf(mapOf<LocalDate, List<MealModel>>())
         private set
@@ -204,6 +209,13 @@ class ViewModel(
     fun loadLastThreeMonthsMeals(date: LocalDate) {
         viewModelScope.launch {
             lastThreeMonthsMeals = mealsRepository.get(date.minusMonths(3), date)
+        }
+    }
+    fun addAiAnalysis(newAiAnalysis: AiAnalysisModel) {
+        viewModelScope.launch {
+            aiAnalysisRepository.addAiAnalysis(newAiAnalysis)
+            loadAiAnalysis()
+            loadLastAiAnalysis()
         }
     }
 }
