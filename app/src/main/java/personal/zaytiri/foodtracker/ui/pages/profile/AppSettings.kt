@@ -1,0 +1,118 @@
+package personal.zaytiri.foodtracker.ui.pages.profile
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import personal.zaytiri.foodtracker.R
+import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.PageTitle
+import personal.zaytiri.foodtracker.ui.theme.Gray
+import personal.zaytiri.foodtracker.ui.theme.LightGray
+import personal.zaytiri.foodtracker.ui.theme.Turquoise
+import personal.zaytiri.foodtracker.ui.theme.White
+
+@Composable
+fun SettingsPage(
+    onNavigateToHowTo: () -> Unit,
+    onNavigateToNotificationsSettings: () -> Unit,
+) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 8.dp, start = 18.dp, end = 18.dp, bottom = 18.dp)
+            .background(LightGray)
+    ) {
+
+        PageTitle(
+            "Settings",
+        )
+
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = White),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column {
+
+                SettingsRow(
+                    icon = painterResource(id = R.drawable.user_guide),
+                    title = "How-To Guide",
+                    iconColor = Turquoise,
+                    textColor = Gray,
+                    arrowColor = Turquoise,
+                    onClick = onNavigateToHowTo
+                )
+
+            }
+        }
+    }
+}
+
+@Composable
+fun SettingsRow(
+    icon: Painter,
+    title: String,
+    iconColor: Color,
+    textColor: Color,
+    arrowColor: Color,
+    isBold: Boolean = false,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = icon,
+            contentDescription = null,
+            tint = iconColor,
+            modifier = Modifier.size(24.dp)
+        )
+
+        Text(
+            text = title,
+            fontSize = 16.sp,
+            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
+            color = textColor,
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 16.dp)
+        )
+
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = "Navigate",
+            tint = arrowColor,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}

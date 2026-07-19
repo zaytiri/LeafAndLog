@@ -2,9 +2,11 @@ package personal.zaytiri.foodtracker.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+
+val DarkTurquoise = Color(0xFF2C3E50)
 val Turquoise = Color(63, 154, 174)
 val LightTurquoise = Turquoise.copy(alpha = 0.3f)
-
+val TextColor = Color(0xFF555555)
 val Gray = Color.DarkGray
 val LightGray = Color(0xAFF7F9FC)
 
