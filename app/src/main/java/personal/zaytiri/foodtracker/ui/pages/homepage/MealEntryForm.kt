@@ -284,6 +284,9 @@ fun MealEntryForm(
         )
 
         Button(
+            modifier = Modifier
+                .fillMaxWidth(),
+            enabled = title.isNotBlank(),
             onClick = onClick@{
 
                 if (ingredients.isEmpty()) {
@@ -319,9 +322,7 @@ fun MealEntryForm(
                 )
                 onSave(newMeal)
                 onNavigateBack()
-            },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = title.isNotBlank()
+            }
         ) {
             Text("Save Meal")
         }
@@ -456,7 +457,7 @@ fun ImageUploadScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row {
