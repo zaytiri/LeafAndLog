@@ -49,9 +49,66 @@ import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.deletePhotoFile
 import personal.zaytiri.foodtracker.domain.models.TagModel
+import personal.zaytiri.foodtracker.ui.theme.LightTurquoise
 import personal.zaytiri.foodtracker.ui.theme.ShadowColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
+
+@Composable
+fun MealCardGroupComponent(
+    meals: List<MealModel>,
+    onNavigateToEditMeal: (MealModel) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .padding(start = 25.dp, end = 20.dp)
+    ) {
+        MealCategory(
+            meals.first()
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 10.dp)
+                .background(
+                    color = LightTurquoise,
+                    shape = RoundedCornerShape(16.dp)
+                )
+        ) {
+            meals.forEachIndexed { _, mealDataModel ->
+                Spacer(modifier = Modifier.height(5.dp))
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(5.dp)
+                ) {
+                    MealCard(
+                        mealDataModel,
+                        onNavigateToEditMeal
+                    )
+
+                    if (mealDataModel.isPhotoPathValid()) {
+                        AsyncImage(
+                            model = mealDataModel.photoPath,
+                            contentDescription = "Meal Image",
+                            modifier = Modifier
+                                .size(60.dp)
+                                .align(Alignment.TopEnd)
+                                .offset(x = (-10).dp, y = (-20).dp)
+                                .clip(RoundedCornerShape(12.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(5.dp))
+        }
+    }
+}
+
 
 @Composable
 fun MealCardComponent(

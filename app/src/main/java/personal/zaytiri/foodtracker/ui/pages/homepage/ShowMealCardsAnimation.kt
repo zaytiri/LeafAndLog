@@ -48,12 +48,23 @@ fun ShowMealCardsAnimation(
             return
         }
 
-        currentMeals.forEachIndexed { index, meal ->
+        val groupedCurrentMeals = currentMeals.groupBy { it.timeOfMeal }
+
+        groupedCurrentMeals.entries.forEachIndexed { index, entry ->
+            val meals = entry.value
+
             StaggeredCardWrapper(index = index, trigger = selectedDate) {
-                MealCardComponent(
-                    meal,
-                    onNavigateToEditMeal,
-                )
+                if (meals.size > 1) {
+                    MealCardGroupComponent(
+                        meals = meals,
+                        onNavigateToEditMeal = onNavigateToEditMeal
+                    )
+                } else {
+                    MealCardComponent(
+                        mealDataModel = meals.first(),
+                        onNavigateToEditMeal = onNavigateToEditMeal
+                    )
+                }
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
