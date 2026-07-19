@@ -133,9 +133,15 @@ class MainActivity : ComponentActivity() {
                             )
                         }
 
+                        composable(PageType.SETTINGS_PAGE.label) {
+                            SettingsPage(
+                                onNavigateToHowTo = { navController.navigate(PageType.HOW_TO_PAGE.label) },
+                                onNavigateToNotificationsSettings = { },
                             )
                         }
 
+                        composable(PageType.HOW_TO_PAGE.label) {
+                            HowToGuidePage()
                         }
                     }
                 }
@@ -254,4 +260,6 @@ enum class PageType(val label: String) {
     EDIT_MEAL_PAGE("edit_meal"),
     STATS_PAGE("stats_meal"),
     PROFILE_PAGE("profile_meal"),
+    HOW_TO_PAGE("how_to"),
+    SETTINGS_PAGE("settings"),
 }
