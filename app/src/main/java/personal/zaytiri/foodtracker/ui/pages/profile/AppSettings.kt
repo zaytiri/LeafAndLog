@@ -58,6 +58,14 @@ fun SettingsPage(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column {
+                SettingsRow(
+                    icon = rememberVectorPainter(image = Icons.Default.Notifications),
+                    title = "Notifications",
+                    iconColor = Turquoise,
+                    textColor = Gray,
+                    arrowColor = Turquoise,
+                    onClick = onNavigateToNotificationsSettings
+                )
 
                 SettingsRow(
                     icon = painterResource(id = R.drawable.user_guide),
