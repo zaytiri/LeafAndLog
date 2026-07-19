@@ -73,11 +73,13 @@ import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.domain.ai.analyzeMealTag
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
+import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.ShowFilterChipsRow
 import personal.zaytiri.foodtracker.ui.theme.Black
 import personal.zaytiri.foodtracker.ui.theme.Gray
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
+import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -113,7 +115,9 @@ fun MealEntryForm(
             else Uri.fromFile(File(mealModel.photoPath))
         )
     }
+
     var checked by remember { mutableStateOf(mealModel?.isFavorite ?: false) }
+
 
     val timePickerState = rememberTimePickerState(
         initialHour = LocalDateTime.now().hour,
@@ -130,35 +134,36 @@ fun MealEntryForm(
             .navigationBarsPadding()
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.Start,
     ) {
         Text(formText, style = MaterialTheme.typography.headlineSmall)
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
-            Spacer(modifier = Modifier.width(10.dp))
-            Switch(
-                checked = checked,
-                onCheckedChange = {
-                    checked = it
-                },
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = White,
-                    checkedTrackColor = Turquoise,
-                    checkedBorderColor = Turquoise,
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Start
+            ) {
+                Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
+                Spacer(modifier = Modifier.width(10.dp))
+                Switch(
+                    checked = checked,
+                    onCheckedChange = {
+                        checked = it
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = White,
+                        checkedTrackColor = Turquoise,
+                        checkedBorderColor = Turquoise,
 
-                    uncheckedThumbColor = Turquoise,
-                    uncheckedTrackColor = Turquoise.copy(alpha = 0.5f),
-                    uncheckedBorderColor = Turquoise
+                        uncheckedThumbColor = Turquoise,
+                        uncheckedTrackColor = Turquoise.copy(alpha = 0.5f),
+                        uncheckedBorderColor = Turquoise
+                    )
                 )
-            )
         }
 
+        // time select
         OutlinedButton(onClick = { showTimePicker = true }) {
             Text(
                 text = "Select Time: ${timePickerState.hour}:${
@@ -183,6 +188,7 @@ fun MealEntryForm(
                 }
             }
         }
+        //// time select
 
         ShowFilterChipsRow(
             viewModel.categories.map { it.name },
@@ -191,7 +197,9 @@ fun MealEntryForm(
         )
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             viewModel.tags.forEach { tg ->
                 val color = tg.getTagColor()
@@ -343,7 +351,6 @@ fun IngredientTagInput(
 ) {
     val viewModel = LocalViewModel.current
 
-    //show list of ingredients as a search as typing feature
     var searchQuery by remember { mutableStateOf("") }
     val filteredIngredients = remember(searchQuery, viewModel.ingredients) {
         if (searchQuery.length < 2) {
@@ -358,7 +365,8 @@ fun IngredientTagInput(
             ingredients.toMutableStateList()
         }
 
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column()
+    {
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
