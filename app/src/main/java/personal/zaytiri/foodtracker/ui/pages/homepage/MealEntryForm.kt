@@ -67,6 +67,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
+import personal.zaytiri.foodtracker.LocalFeatureFlagProvider
 import personal.zaytiri.foodtracker.LocalShowSnackbar
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
@@ -98,6 +99,7 @@ fun MealEntryForm(
     val viewModel = LocalViewModel.current
     val onShowMessage = LocalShowSnackbar.current
     val context = LocalContext.current
+    val featureFlagProvider = LocalFeatureFlagProvider.current
 
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
@@ -137,6 +139,7 @@ fun MealEntryForm(
     ) {
         Text(formText, style = MaterialTheme.typography.headlineSmall)
 
+        if (featureFlagProvider.isFavoriteMealEnabled()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth(),
@@ -160,6 +163,7 @@ fun MealEntryForm(
                         uncheckedBorderColor = Turquoise
                     )
                 )
+            }
         }
 
         // time select
