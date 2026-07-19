@@ -295,10 +295,12 @@ fun MealEntryForm(
                     return@onClick
                 }
 
-                MealModel.deletePhotoFile(mealModel?.photoPath ?: "")
-
                 var photoPath = ""
-                if (photoUri != Uri.EMPTY) {
+                if (
+                    photoUri != Uri.EMPTY &&
+                    mealModel?.photoPath != photoUri.path
+                ) {
+                    MealModel.deletePhotoFile(mealModel?.photoPath ?: "")
                     val savedPath = MealModel.saveImageToInternalStorage(context, photoUri)
 
                     if (savedPath != null) {
@@ -306,6 +308,8 @@ fun MealEntryForm(
                     } else {
                         onShowMessage("Something went wrong with the image upload. Try again")
                     }
+                } else {
+                    photoPath = mealModel?.photoPath ?: ""
                 }
 
                 val selectedTime = LocalTime.of(timePickerState.hour, timePickerState.minute)
