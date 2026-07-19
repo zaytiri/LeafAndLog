@@ -106,6 +106,7 @@ fun MealEntryForm(
     var notes by remember { mutableStateOf(mealModel?.notes.orEmpty()) }
     var category by remember { mutableStateOf(mealModel?.category ?: viewModel.categories[0].name) }
     var tag by remember { mutableStateOf(mealModel?.tag ?: viewModel.tags[0]) }
+    var timeOfMeal by remember { mutableStateOf(mealModel?.timeOfMeal ?: LocalDateTime.now()) }
     val ingredients =
         remember {
             mealModel?.ingredients?.toMutableStateList() ?: mutableStateListOf()
@@ -121,8 +122,8 @@ fun MealEntryForm(
 
 
     val timePickerState = rememberTimePickerState(
-        initialHour = LocalDateTime.now().hour,
-        initialMinute = LocalDateTime.now().minute,
+        initialHour = timeOfMeal.hour,
+        initialMinute = timeOfMeal.minute,
         is24Hour = false,
 
         )
