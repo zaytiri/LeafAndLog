@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -47,7 +49,9 @@ import personal.zaytiri.foodtracker.ui.configurations.FeatureFlagProvider
 import personal.zaytiri.foodtracker.ui.pages.homepage.AddMealPage
 import personal.zaytiri.foodtracker.ui.pages.homepage.CalendarPage
 import personal.zaytiri.foodtracker.ui.pages.homepage.EditMealPage
+import personal.zaytiri.foodtracker.ui.pages.profile.HowToGuidePage
 import personal.zaytiri.foodtracker.ui.pages.profile.ProfilePage
+import personal.zaytiri.foodtracker.ui.pages.profile.SettingsPage
 import personal.zaytiri.foodtracker.ui.pages.statistics.StatisticsPage
 import personal.zaytiri.foodtracker.ui.theme.FoodTrackerAppTheme
 import personal.zaytiri.foodtracker.ui.theme.Gray
@@ -172,7 +176,8 @@ fun MainScaffold(
             val topLevelScreens = listOf(
                 PageType.CALENDAR_PAGE.label,
                 PageType.STATS_PAGE.label,
-                PageType.PROFILE_PAGE.label
+                PageType.PROFILE_PAGE.label,
+                PageType.SETTINGS_PAGE.label
             )
             if (currentRoute in topLevelScreens) {
                 NavigationBar(
@@ -200,6 +205,13 @@ fun MainScaffold(
                         "Profile",
                         ImageVector.vectorResource(id = R.drawable.user),
                         PageType.PROFILE_PAGE.label,
+                        currentRoute,
+                        navController,
+                    )
+                    NavBarItem(
+                        "Settings",
+                        Icons.Default.Settings,
+                        PageType.SETTINGS_PAGE.label,
                         currentRoute,
                         navController,
                     )
