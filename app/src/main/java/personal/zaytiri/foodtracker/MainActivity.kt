@@ -106,18 +106,6 @@ class MainActivity : ComponentActivity() {
                             )
                         }
 
-                        composable(PageType.STATS_PAGE.label) {
-                            StatisticsPage(
-                                onNavigateBack = { navController.popBackStack() }
-                            )
-                        }
-
-                        composable(PageType.PROFILE_PAGE.label) {
-                            ProfilePage(
-                                onNavigateBack = { navController.popBackStack() }
-                            )
-                        }
-
                         composable(PageType.ADD_MEAL_PAGE.label) {
                             AddMealPage(
                                 onNavigateBack = { navController.popBackStack() }
@@ -131,6 +119,23 @@ class MainActivity : ComponentActivity() {
                                     meal,
                                     onNavigateBack = { navController.popBackStack() })
                             }
+                        }
+
+                        composable(PageType.STATS_PAGE.label) {
+                            StatisticsPage(
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(PageType.PROFILE_PAGE.label) {
+                            ProfilePage(
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
+
+                            )
+                        }
+
                         }
                     }
                 }
