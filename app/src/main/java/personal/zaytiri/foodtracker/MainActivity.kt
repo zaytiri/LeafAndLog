@@ -43,6 +43,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.domain.models.MealModel
+import personal.zaytiri.foodtracker.ui.configurations.FeatureFlagProvider
 import personal.zaytiri.foodtracker.ui.pages.homepage.AddMealPage
 import personal.zaytiri.foodtracker.ui.pages.homepage.CalendarPage
 import personal.zaytiri.foodtracker.ui.pages.homepage.EditMealPage
@@ -62,6 +63,7 @@ class MainActivity : ComponentActivity() {
             val snackbarHostState = remember { SnackbarHostState() }
             val scope = rememberCoroutineScope()
             val viewModel: ViewModel = viewModel()
+            val featureFlagProvider = FeatureFlagProvider()
 
             val showSnackbar: (String) -> Unit = { message ->
                 scope.launch {
@@ -79,6 +81,7 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(
                 LocalViewModel provides viewModel,
                 LocalShowSnackbar provides showSnackbar,
+                LocalFeatureFlagProvider provides featureFlagProvider,
             ) {
                 MainScaffold(
                     navController = navController,
@@ -233,6 +236,10 @@ val LocalViewModel = staticCompositionLocalOf<ViewModel> {
 
 val LocalShowSnackbar = staticCompositionLocalOf<(String) -> Unit> {
     { _ -> }
+}
+
+val LocalFeatureFlagProvider = staticCompositionLocalOf<FeatureFlagProvider> {
+    error("No FeatureFlagProvider provided")
 }
 
 enum class PageType(val label: String) {
