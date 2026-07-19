@@ -98,7 +98,6 @@ fun MealEntryForm(
     val viewModel = LocalViewModel.current
     val onShowMessage = LocalShowSnackbar.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
 
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
@@ -225,31 +224,13 @@ fun MealEntryForm(
                     )
                 )
             }
-            IconButton(onClick = {
-                if (ingredients.isNotEmpty()) {
-                    scope.launch {
-                        val response = analyzeMealTag(ingredients.joinToString(","), notes)
-
-                        if (response.contains(",")) {
-                            val tagName = response.split("|")[0]
-                            val reason = response.split("|")[1]
-                            val matchedTag =
-                                viewModel.tags.find { it.name.equals(tagName, ignoreCase = true) }
-                            if (matchedTag != null) {
-                                tag = matchedTag
-                                onShowMessage("$tagName: $reason")
-                            } else {
-                                onShowMessage("Analyzing the tag of the meal didn't work. Try again later.")
-                            }
-                        }
-                    }
-                }
-            }) {
-                Icon(
-                    ImageVector.vectorResource(id = R.drawable.generative),
-                    contentDescription = null
-                )
-            }
+            MealTagAiAnalysis(
+                ingredients,
+                notes,
+                viewModel,
+                { tag = it },
+                onShowMessage
+            )
         }
 
         OutlinedTextField(
@@ -508,6 +489,53 @@ fun ImageUploadScreen(
                     .size(200.dp)
                     .clip(RoundedCornerShape(8.dp)),
                 contentScale = ContentScale.Crop
+            )
+        }
+    }
+}
+
+@Composable
+fun MealTagAiAnalysis(
+    ingredients: List<String>,
+    notes: String,
+    viewModel: ViewModel,
+    onSetTag: (TagModel) -> Unit,
+    onShowMessage: (String) -> Unit
+) {
+
+    val featureFlagProvider = LocalFeatureFlagProvider.current
+    val scope = rememberCoroutineScope()
+
+    //need to test it after refactoring
+    if (featureFlagProvider.isAiAnalysisEnabled()) {
+        IconButton(onClick = {
+            if (ingredients.isNotEmpty()) {
+                scope.launch {
+                    val response = analyzeMealTag(ingredients.joinToString(","), notes)
+
+                    if (response.contains(",")) {
+                        val tagName = response.split("|")[0]
+                        val reason = response.split("|")[1]
+                        val matchedTag =
+                            viewModel.tags.find {
+                                it.name.equals(
+                                    tagName,
+                                    ignoreCase = true
+                                )
+                            }
+                        if (matchedTag != null) {
+                            onSetTag(matchedTag)
+                            onShowMessage("$tagName: $reason")
+                        } else {
+                            onShowMessage("Analyzing the tag of the meal didn't work. Try again later.")
+                        }
+                    }
+                }
+            }
+        }) {
+            Icon(
+                ImageVector.vectorResource(id = R.drawable.generative),
+                contentDescription = null
             )
         }
     }
