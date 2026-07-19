@@ -51,6 +51,7 @@ import personal.zaytiri.foodtracker.ui.pages.profile.ProfilePage
 import personal.zaytiri.foodtracker.ui.pages.statistics.StatisticsPage
 import personal.zaytiri.foodtracker.ui.theme.FoodTrackerAppTheme
 import personal.zaytiri.foodtracker.ui.theme.Gray
+import personal.zaytiri.foodtracker.ui.theme.LightTurquoise
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
 
@@ -164,7 +165,7 @@ fun MainScaffold(
             )
             if (currentRoute in topLevelScreens) {
                 NavigationBar(
-                    containerColor = Turquoise.copy(alpha = 0.3f),
+                    containerColor = LightTurquoise,
                     tonalElevation = 8.dp,
                     modifier = Modifier
                         .clip(RoundedCornerShape(30.dp, 30.dp))
@@ -219,7 +220,7 @@ fun RowScope.NavBarItem(
         label = { Text(iconText) },
         icon = { Icon(icon, null, modifier = Modifier.size(24.dp)) },
         colors = NavigationBarItemDefaults.colors(
-            indicatorColor = Turquoise.copy(alpha = 0.15f),
+            indicatorColor = LightTurquoise,
 
             selectedIconColor = Gray,
             selectedTextColor = Gray,
