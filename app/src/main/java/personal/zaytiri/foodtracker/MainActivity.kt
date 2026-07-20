@@ -1,5 +1,6 @@
 package personal.zaytiri.foodtracker
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -63,7 +64,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-
             val navController = rememberNavController()
             val snackbarHostState = remember { SnackbarHostState() }
             val scope = rememberCoroutineScope()
@@ -92,6 +92,11 @@ class MainActivity : ComponentActivity() {
                     navController = navController,
                     snackbarHostState = snackbarHostState
                 ) { innerPadding ->
+
+                    ListenForNotifications(
+                        navController,
+                        intent
+                    )
 
                     NavHost(
                         navController = navController,
@@ -149,6 +154,24 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun ListenForNotifications(navController: NavHostController, intent: Intent) {
+    LaunchedEffect(intent) {
+        intent.getStringExtra("NAVIGATE_TO")?.let { destination ->
+            if (destination == PageType.ADD_MEAL_PAGE.label) {
+                navController.navigate(PageType.ADD_MEAL_PAGE.label) {
+                    popUpTo(navController.graph.startDestinationId) {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+                intent.removeExtra("NAVIGATE_TO")
             }
         }
     }
