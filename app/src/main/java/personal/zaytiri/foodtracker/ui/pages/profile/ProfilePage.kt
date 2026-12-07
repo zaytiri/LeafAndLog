@@ -1,5 +1,6 @@
 package personal.zaytiri.foodtracker.ui.pages.profile
 
+import android.content.Intent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -52,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -61,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.WeightModel
+import personal.zaytiri.foodtracker.ui.notifications.NotificationReceiver
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.Black
 import personal.zaytiri.foodtracker.ui.theme.Gray
@@ -84,6 +87,17 @@ fun ProfilePage(
         PageTitle(
             "Profile",
         )
+        val context = LocalContext.current
+
+        Button(onClick = {
+            val testIntent = Intent(context, NotificationReceiver::class.java).apply {
+                `package` = context.packageName
+                action = "ADD_MEAL"
+            }
+            context.sendBroadcast(testIntent)
+        }) {
+            Text("Test Notification Instantly")
+        }
 
         UserCardComponent()
 
