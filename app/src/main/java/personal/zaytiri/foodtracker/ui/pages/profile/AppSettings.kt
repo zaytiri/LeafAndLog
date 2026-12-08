@@ -27,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import personal.zaytiri.foodtracker.LocalFeatureFlagProvider
 import personal.zaytiri.foodtracker.R
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.PageTitle
 import personal.zaytiri.foodtracker.ui.theme.Gray
@@ -57,15 +58,19 @@ fun SettingsPage(
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
+            val featureFlagProvider = LocalFeatureFlagProvider.current
+
             Column {
-                SettingsRow(
-                    icon = rememberVectorPainter(image = Icons.Default.Notifications),
-                    title = "Notifications",
-                    iconColor = Turquoise,
-                    textColor = Gray,
-                    arrowColor = Turquoise,
-                    onClick = onNavigateToNotificationsSettings
-                )
+                if (featureFlagProvider.areNotificationsEnabled()) {
+                    SettingsRow(
+                        icon = rememberVectorPainter(image = Icons.Default.Notifications),
+                        title = "Notifications",
+                        iconColor = Turquoise,
+                        textColor = Gray,
+                        arrowColor = Turquoise,
+                        onClick = onNavigateToNotificationsSettings
+                    )
+                }
 
                 SettingsRow(
                     icon = painterResource(id = R.drawable.user_guide),

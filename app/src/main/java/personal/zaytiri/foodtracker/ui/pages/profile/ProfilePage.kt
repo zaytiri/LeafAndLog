@@ -61,6 +61,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import personal.zaytiri.foodtracker.LocalFeatureFlagProvider
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.WeightModel
 import personal.zaytiri.foodtracker.ui.notifications.NotificationReceiver
@@ -87,8 +88,21 @@ fun ProfilePage(
         PageTitle(
             "Profile",
         )
-        val context = LocalContext.current
 
+        TestNotification()
+
+        UserCardComponent()
+
+        MonthlyWeightChartWithAdd()
+    }
+}
+
+@Composable
+fun TestNotification() {
+    val context = LocalContext.current
+    val featureFlagProvider = LocalFeatureFlagProvider.current
+
+    if (featureFlagProvider.areNotificationsEnabled()) {
         Button(onClick = {
             val testIntent = Intent(context, NotificationReceiver::class.java).apply {
                 `package` = context.packageName
@@ -98,10 +112,6 @@ fun ProfilePage(
         }) {
             Text("Test Notification Instantly")
         }
-
-        UserCardComponent()
-
-        MonthlyWeightChartWithAdd()
     }
 }
 

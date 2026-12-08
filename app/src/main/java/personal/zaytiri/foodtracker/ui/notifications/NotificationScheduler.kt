@@ -9,11 +9,11 @@ import java.util.Calendar
 
 class NotificationScheduler {
     @SuppressLint("ScheduleExactAlarm")
-    fun scheduleMealReminder(context: Context, hour: Int, minute: Int, categoryName: String) {
+    fun scheduleMealReminder(context: Context, hour: Int, minute: Int) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, NotificationReceiver::class.java).apply {
             action = "ADD_MEAL"
-            putExtra("categoryName", categoryName)
+//            putExtra("categoryName", categoryName)
         }
 
         val pendingIntent = PendingIntent.getBroadcast(

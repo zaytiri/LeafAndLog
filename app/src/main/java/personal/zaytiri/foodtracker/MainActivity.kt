@@ -93,10 +93,13 @@ class MainActivity : ComponentActivity() {
                     snackbarHostState = snackbarHostState
                 ) { innerPadding ->
 
-                    ListenForNotifications(
-                        navController,
-                        intent
-                    )
+                    val featureFlagProvider = LocalFeatureFlagProvider.current
+                    if (featureFlagProvider.areNotificationsEnabled()) {
+                        ListenForNotifications(
+                            navController,
+                            intent
+                        )
+                    }
 
                     NavHost(
                         navController = navController,
