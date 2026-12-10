@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import personal.zaytiri.foodtracker.LocalFeatureFlagProvider
 import personal.zaytiri.foodtracker.LocalViewModel
+import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsTimePeriod
 import personal.zaytiri.foodtracker.domain.models.Tag
@@ -131,10 +132,14 @@ fun StatisticsComponent(
             animationTime
         )
 
-        StackedBarChart(
-            growthScale
-        )
 
+        val featureFlagProvider = LocalFeatureFlagProvider.current
+
+        if (featureFlagProvider.areNotificationsEnabled()) {
+            StackedBarChart(
+                growthScale
+            )
+        }
     }
 }
 
