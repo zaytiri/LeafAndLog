@@ -12,7 +12,8 @@ class GetStatisticsQuery(
     private val totalMeals: String = "totalMeals"
 
     fun getStatistics(
-        date: LocalDate? = null
+        fromDate: LocalDate? = null,
+        toDate: LocalDate? = null
     ): List<StatisticsPerTagRow> {
 
         var selectQuery =
@@ -21,9 +22,14 @@ class GetStatisticsQuery(
                     "INNER JOIN ${tagTable.tableName()} AS t ON m.${MealsTable.COL_TAG_ID} = t.${TagsTable.COL_ID} "
 
         var values = emptyArray<String>()
-        if (date != null) {
+        if (fromDate != null && toDate == null) {
             selectQuery += "WHERE date(m.${MealsTable.COL_DATE}) = date(?)"
-            values = arrayOf(date.toString())
+            values = arrayOf(fromDate.toString())
+        }
+
+        if (fromDate != null && toDate != null) {
+            selectQuery += "WHERE date(m.${MealsTable.COL_DATE}) >= date(?) AND date(m.${MealsTable.COL_DATE}) <= date(?)"
+            values = arrayOf(fromDate.toString(), toDate.toString())
         }
 
         selectQuery += "GROUP BY t.${TagsTable.COL_NAME}"

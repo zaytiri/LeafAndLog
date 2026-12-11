@@ -24,4 +24,18 @@ class StatisticsRepository(context: Context) {
 
         return result.toStatisticsModel()
     }
+
+    fun getStatistics(
+        fromDate: LocalDate? = null,
+        toDate: LocalDate? = null
+    ): StatisticsModel {
+        val query = GetStatisticsQuery(
+            mealsTable,
+            tagsTable,
+        )
+
+        val result = query.getStatistics(fromDate, toDate)
+
+        return result.toStatisticsModel()
+    }
 }

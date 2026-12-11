@@ -103,13 +103,13 @@ fun StatisticsComponent(
     var showDatePicker by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        viewModel.loadAllTimeStatistics()
-        viewModel.loadDataForHeatMap(LocalDate.now().withDayOfYear(1), LocalDate.now())
+        viewModel.loadGeneralStatistics(startDate, endDate)
 
         if (featureFlagProvider.isAiAnalysisEnabled()) {
             viewModel.loadLastThreeMonthsMeals(LocalDate.now())
         }
         
+        viewModel.loadDataForHeatMap(startDate, endDate)
         animationTriggered = 1f
     }
 

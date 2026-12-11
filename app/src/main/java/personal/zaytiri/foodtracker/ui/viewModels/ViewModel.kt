@@ -205,9 +205,9 @@ class ViewModel(
         }
     }
 
-    fun loadAllTimeStatistics() {
+    fun loadGeneralStatistics(fromDate: LocalDate, toDate: LocalDate) {
         viewModelScope.launch {
-            statistics = statisticsRepository.getStatistics()
+            statistics = statisticsRepository.getStatistics(fromDate, toDate)
         }
     }
 
