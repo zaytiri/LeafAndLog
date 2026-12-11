@@ -48,7 +48,7 @@ fun ShowMealCardsAnimation(
             return
         }
 
-        val groupedCurrentMeals = currentMeals.groupBy { it.timeOfMeal }
+        val groupedCurrentMeals = currentMeals.groupBy { it.timeOfMeal to it.category }
 
         groupedCurrentMeals.entries.forEachIndexed { index, entry ->
             val meals = entry.value
