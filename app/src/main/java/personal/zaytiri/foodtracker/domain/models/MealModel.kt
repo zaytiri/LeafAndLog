@@ -2,6 +2,12 @@ package personal.zaytiri.foodtracker.domain.models
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import personal.zaytiri.foodtracker.ui.theme.HealthyColor
+import personal.zaytiri.foodtracker.ui.theme.ModeratelyHealthyColor
+import personal.zaytiri.foodtracker.ui.theme.NoDataColor
+import personal.zaytiri.foodtracker.ui.theme.NotHealthyColor
 import java.io.File
 import java.io.FileOutputStream
 import java.time.LocalDate
@@ -119,6 +125,26 @@ data class MealModel(
 //                ),
 //            )
 //        }
+        fun buildHeatmapData(meals: Map<LocalDate, List<MealModel>>): Map<LocalDate, Color> {
+            return meals.mapValues { (_, dayMeals) ->
+                val scores = dayMeals.map { meal -> meal.tag.score }
+                calculateDayHeatmapColor(scores)
+            }
+        }
+
+        fun calculateDayHeatmapColor(mealScores: List<Double>): Color {
+            if (mealScores.isEmpty()) return NoDataColor
+
+            val dailyAverage = mealScores.average().toFloat().coerceIn(0f, 1f)
+
+            return if (dailyAverage < 0.5f) {
+                val fraction = dailyAverage / 0.5f
+                lerp(start = NotHealthyColor, stop = ModeratelyHealthyColor, fraction = fraction)
+            } else {
+                val fraction = (dailyAverage - 0.5f) / 0.5f
+                lerp(start = ModeratelyHealthyColor, stop = HealthyColor, fraction = fraction)
+            }
+        }
 
         fun getOrderedMealsGroupedByDate(meals: List<MealModel>): Map<LocalDate, List<MealModel>> {
             val mutableMappedMeals = mutableMapOf<LocalDate, MutableList<MealModel>>()

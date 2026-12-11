@@ -132,6 +132,9 @@ fun StatisticsComponent(
             animationTime
         )
 
+        Spacer(modifier = Modifier.height(15.dp))
+
+        MealHealthHeatmapSection(MealModel.buildHeatmapData(viewModel.meals))
 
         val featureFlagProvider = LocalFeatureFlagProvider.current
 
