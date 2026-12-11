@@ -138,7 +138,7 @@ fun StatisticsComponent(
 
         val featureFlagProvider = LocalFeatureFlagProvider.current
 
-        if (featureFlagProvider.areNotificationsEnabled()) {
+        if (featureFlagProvider.isDailyStatisticsBarChartEnabled()) {
             StackedBarChart(
                 growthScale
             )

@@ -93,7 +93,11 @@ fun ProfilePage(
 
         UserCardComponent()
 
-        MonthlyWeightChartWithAdd()
+        val featureFlagProvider = LocalFeatureFlagProvider.current
+
+        if (featureFlagProvider.isWeightOverviewChartEnabled()) {
+            MonthlyWeightChartWithAdd()
+        }
     }
 }
 
