@@ -87,13 +87,18 @@ fun StatisticsPage(
 fun StatisticsComponent(
 ) {
     val viewModel = LocalViewModel.current
+    val featureFlagProvider = LocalFeatureFlagProvider.current
 
     var animationTriggered by remember { mutableFloatStateOf(0f) }
 
     LaunchedEffect(Unit) {
         viewModel.loadAllTimeStatistics()
-        viewModel.loadLastThreeMonthsMeals(LocalDate.now())
         viewModel.loadDataForHeatMap(LocalDate.now().withDayOfYear(1), LocalDate.now())
+
+        if (featureFlagProvider.isAiAnalysisEnabled()) {
+            viewModel.loadLastThreeMonthsMeals(LocalDate.now())
+        }
+        
         animationTriggered = 1f
     }
 
