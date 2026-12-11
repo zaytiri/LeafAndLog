@@ -4,6 +4,8 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +29,7 @@ import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -40,6 +43,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -78,6 +83,7 @@ import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.ShowFilterChipsRow
 import personal.zaytiri.foodtracker.ui.theme.Black
 import personal.zaytiri.foodtracker.ui.theme.Gray
+import personal.zaytiri.foodtracker.ui.theme.LightGray
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
 import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
@@ -129,207 +135,236 @@ fun MealEntryForm(
         )
     var showTimePicker by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(24.dp)
-            .navigationBarsPadding()
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.Start,
-    ) {
-        Text(formText, style = MaterialTheme.typography.headlineSmall)
+    Scaffold(
+        containerColor = LightGray,
+        bottomBar = {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                color = LightGray,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(LightGray)
+                        .padding(16.dp)
+                        .navigationBarsPadding()
+                ) {
+                    Button(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        enabled = title.isNotBlank(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Turquoise,
+                            contentColor = White,
+                            disabledContainerColor = Color.LightGray,
+                            disabledContentColor = Color.Gray
+                        ),
+                        onClick = onClick@{
+                            if (ingredients.isEmpty()) {
+                                onShowMessage("Meal must have at least one ingredient.")
+                                return@onClick
+                            }
 
-        if (featureFlagProvider.isFavoriteMealEnabled()) {
+                            var photoPath = ""
+                            if (
+                                photoUri != Uri.EMPTY &&
+                                mealModel?.photoPath != photoUri.path
+                            ) {
+                                MealModel.deletePhotoFile(mealModel?.photoPath ?: "")
+                                val savedPath =
+                                    MealModel.saveImageToInternalStorage(context, photoUri)
+
+                                if (savedPath != null) {
+                                    photoPath = savedPath
+                                } else {
+                                    onShowMessage("Something went wrong with the image upload. Try again")
+                                }
+                            } else {
+                                photoPath = mealModel?.photoPath ?: ""
+                            }
+
+                            val selectedTime =
+                                LocalTime.of(timePickerState.hour, timePickerState.minute)
+
+                            val newMeal = MealModel(
+                                id = id,
+                                title = title,
+                                category = category,
+                                ingredients = ingredients,
+                                timeOfMeal = LocalDateTime.of(selectedDate, selectedTime),
+                                isFavorite = checked,
+                                photoPath = photoPath,
+                                tag = tag,
+                                notes = notes
+                            )
+                            onSave(newMeal)
+                            onNavigateBack()
+                        }
+                    ) {
+                        Text("Save Meal")
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(innerPadding)
+                .padding(24.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.Start,
+        ) {
+            Text(formText, style = MaterialTheme.typography.headlineSmall)
+
+            if (featureFlagProvider.isFavoriteMealEnabled()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Start
+                ) {
+                    Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Switch(
+                        checked = checked,
+                        onCheckedChange = {
+                            checked = it
+                        },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = White,
+                            checkedTrackColor = Turquoise,
+                            checkedBorderColor = Turquoise,
+
+                            uncheckedThumbColor = Turquoise,
+                            uncheckedTrackColor = Turquoise.copy(alpha = 0.5f),
+                            uncheckedBorderColor = Turquoise
+                        )
+                    )
+                }
+            }
+
+            // time select
+            OutlinedButton(
+                onClick = { showTimePicker = true },
+                border = BorderStroke(1.dp, Color.Gray)
+            ) {
+                Text(
+                    text = "Select Time: ${timePickerState.hour}:${
+                        timePickerState.minute.toString().padStart(2, '0')
+                    }",
+                    color = Turquoise,
+                )
+            }
+
+            if (showTimePicker) {
+                DatePickerDialog(
+                    onDismissRequest = { showTimePicker = false },
+                    confirmButton = {
+                        TextButton(onClick = { showTimePicker = false }) { Text("OK") }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showTimePicker = false }) { Text("Cancel") }
+                    }
+                ) {
+                    Box(modifier = Modifier.padding(24.dp)) {
+                        TimePicker(state = timePickerState)
+                    }
+                }
+            }
+            //// time select
+
+            ShowFilterChipsRow(
+                viewModel.categories.map { it.name },
+                onSelected = { category == it },
+                onClick = { category = it }
+            )
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Start
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
-                Spacer(modifier = Modifier.width(10.dp))
-                Switch(
-                    checked = checked,
-                    onCheckedChange = {
-                        checked = it
-                    },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = White,
-                        checkedTrackColor = Turquoise,
-                        checkedBorderColor = Turquoise,
+                viewModel.tags.forEach { tg ->
+                    val color = tg.getTagColor()
 
-                        uncheckedThumbColor = Turquoise,
-                        uncheckedTrackColor = Turquoise.copy(alpha = 0.5f),
-                        uncheckedBorderColor = Turquoise
+                    FilterChip(
+                        selected = tag.name == tg.name,
+                        onClick = { tag = tg },
+                        label = {
+                            Text(tg.name)
+                        },
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = (tag.name == tg.name),
+                            borderColor = color.copy(alpha = 0.1f),
+                            selectedBorderColor = color.copy(alpha = 0.1f),
+                        ),
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = color.copy(alpha = 0.3f),
+                            labelColor = Gray,
+
+                            selectedContainerColor = color,
+                            selectedLabelColor = Black,
+                        )
                     )
+                }
+                MealTagAiAnalysis(
+                    ingredients,
+                    notes,
+                    viewModel,
+                    { tag = it },
+                    onShowMessage
                 )
             }
-        }
 
-        // time select
-        OutlinedButton(onClick = { showTimePicker = true }) {
-            Text(
-                text = "Select Time: ${timePickerState.hour}:${
-                    timePickerState.minute.toString().padStart(2, '0')
-                }",
-                color = Turquoise
+            OutlinedTextField(
+                value = title,
+                onValueChange = { title = it },
+                label = { Text("Name") },
+                placeholder = { Text("e.g. Morning Power Bowl") },
+                modifier = Modifier.fillMaxWidth(),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Black,
+                    unfocusedTextColor = Black,
+                    focusedBorderColor = Turquoise,
+                    focusedLabelColor = Turquoise
+                )
             )
-        }
 
-        if (showTimePicker) {
-            DatePickerDialog(
-                onDismissRequest = { showTimePicker = false },
-                confirmButton = {
-                    TextButton(onClick = { showTimePicker = false }) { Text("OK") }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showTimePicker = false }) { Text("Cancel") }
-                }
-            ) {
-                Box(modifier = Modifier.padding(24.dp)) {
-                    TimePicker(state = timePickerState)
-                }
-            }
-        }
-        //// time select
-
-        ShowFilterChipsRow(
-            viewModel.categories.map { it.name },
-            onSelected = { category == it },
-            onClick = { category = it }
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            viewModel.tags.forEach { tg ->
-                val color = tg.getTagColor()
-
-                FilterChip(
-                    selected = tag.name == tg.name,
-                    onClick = { tag = tg },
-                    label = {
-                        Text(tg.name)
-                    },
-                    border = FilterChipDefaults.filterChipBorder(
-                        enabled = true,
-                        selected = (tag.name == tg.name),
-                        borderColor = color.copy(alpha = 0.1f),
-                        selectedBorderColor = color.copy(alpha = 0.1f),
-                    ),
-                    colors = FilterChipDefaults.filterChipColors(
-                        containerColor = color.copy(alpha = 0.3f),
-                        labelColor = Gray,
-
-                        selectedContainerColor = color,
-                        selectedLabelColor = Black,
-                    )
-                )
-            }
-            MealTagAiAnalysis(
+            IngredientTagInput(
                 ingredients,
-                notes,
-                viewModel,
-                { tag = it },
-                onShowMessage
-            )
-        }
-
-        OutlinedTextField(
-            value = title,
-            onValueChange = { title = it },
-            label = { Text("Name") },
-            placeholder = { Text("e.g. Morning Power Bowl") },
-            modifier = Modifier.fillMaxWidth(),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Black,
-                unfocusedTextColor = Black,
-                focusedBorderColor = Turquoise,
-                focusedLabelColor = Turquoise
-            )
-        )
-
-        IngredientTagInput(
-            ingredients,
-            onAddIngredient = {
-                ingredients.add(it)
-            },
-            onRemoveIngredient = {
-                ingredients.remove(it)
-            }
-        )
-
-        OutlinedTextField(
-            value = notes,
-            onValueChange = { notes = it },
-            label = { Text("Notes") },
-            modifier = Modifier
-                .fillMaxWidth(),
-            minLines = 3,
-            maxLines = 5,
-            textStyle = LocalTextStyle.current.copy(textAlign = TextAlign.Start),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Black,
-                unfocusedTextColor = Black,
-                focusedBorderColor = Turquoise,
-                focusedLabelColor = Turquoise
-            )
-        )
-
-        ImageUploadScreen(
-            photoUri,
-            onPickImage = { photoUri = it }
-        )
-
-        Button(
-            modifier = Modifier
-                .fillMaxWidth(),
-            enabled = title.isNotBlank(),
-            onClick = onClick@{
-
-                if (ingredients.isEmpty()) {
-                    onShowMessage("Meal must have at least one ingredient.")
-                    return@onClick
+                onAddIngredient = {
+                    ingredients.add(it)
+                },
+                onRemoveIngredient = {
+                    ingredients.remove(it)
                 }
+            )
 
-                var photoPath = ""
-                if (
-                    photoUri != Uri.EMPTY &&
-                    mealModel?.photoPath != photoUri.path
-                ) {
-                    MealModel.deletePhotoFile(mealModel?.photoPath ?: "")
-                    val savedPath = MealModel.saveImageToInternalStorage(context, photoUri)
-
-                    if (savedPath != null) {
-                        photoPath = savedPath
-                    } else {
-                        onShowMessage("Something went wrong with the image upload. Try again")
-                    }
-                } else {
-                    photoPath = mealModel?.photoPath ?: ""
-                }
-
-                val selectedTime = LocalTime.of(timePickerState.hour, timePickerState.minute)
-
-                val newMeal = MealModel(
-                    id = id,
-                    title = title,
-                    category = category,
-                    ingredients = ingredients,
-                    timeOfMeal = LocalDateTime.of(selectedDate, selectedTime),
-                    isFavorite = checked,
-                    photoPath = photoPath,
-                    tag = tag,
-                    notes = notes
+            OutlinedTextField(
+                value = notes,
+                onValueChange = { notes = it },
+                label = { Text("Notes") },
+                modifier = Modifier
+                    .fillMaxWidth(),
+                minLines = 3,
+                maxLines = 5,
+                textStyle = LocalTextStyle.current.copy(textAlign = TextAlign.Start),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Black,
+                    unfocusedTextColor = Black,
+                    focusedBorderColor = Turquoise,
+                    focusedLabelColor = Turquoise
                 )
-                onSave(newMeal)
-                onNavigateBack()
-            }
-        ) {
-            Text("Save Meal")
+            )
+
+            ImageUploadScreen(
+                photoUri,
+                onPickImage = { photoUri = it }
+            )
         }
     }
 }
