@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import personal.zaytiri.foodtracker.domain.models.AiAnalysisModel
@@ -27,6 +28,7 @@ import personal.zaytiri.foodtracker.domain.repositories.TagsRepository
 import personal.zaytiri.foodtracker.domain.repositories.UserRepository
 import personal.zaytiri.foodtracker.domain.repositories.WeightsRepository
 import java.time.LocalDate
+import kotlin.time.Duration.Companion.milliseconds
 
 class ViewModel(
     application: Application
@@ -94,8 +96,9 @@ class ViewModel(
     fun loadMeals(fromDate: LocalDate, toDate: LocalDate) {
         viewModelScope.launch {
             isLoading = true
-            val grouped = withContext(Dispatchers.Default) {
+            val grouped = withContext(Dispatchers.IO) {
                 val meals = mealsRepository.get(fromDate, toDate)
+                delay(300L.milliseconds)
                 MealModel.getOrderedMealsGroupedByDate(meals)
             }
             meals = grouped
@@ -105,19 +108,20 @@ class ViewModel(
 
     fun loadDataForHeatMap(fromDate: LocalDate, toDate: LocalDate) {
         viewModelScope.launch {
-            val grouped = withContext(Dispatchers.Default) {
+            val data = withContext(Dispatchers.IO) {
                 val meals = mealsRepository.get(fromDate, toDate)
                 val groupedMeals = MealModel.getOrderedMealsGroupedByDate(meals)
                 MealModel.buildHeatmapData(groupedMeals)
             }
-            heatMapData = grouped
+            heatMapData = data
         }
     }
 
     fun addMeal(meal: MealModel) {
         viewModelScope.launch {
-            mealsRepository.add(meal)
-
+            withContext(Dispatchers.IO) {
+                mealsRepository.add(meal)
+            }
             val timeOfMeal = meal.timeOfMeal.toLocalDate()
             val currentList = meals[timeOfMeal] ?: emptyList()
 
@@ -127,8 +131,9 @@ class ViewModel(
 
     fun deleteMeal(meal: MealModel) {
         viewModelScope.launch {
-            mealsRepository.delete(meal.id)
-
+            withContext(Dispatchers.IO) {
+                mealsRepository.delete(meal.id)
+            }
             val timeOfMeal = meal.timeOfMeal.toLocalDate()
             val currentList = meals[timeOfMeal] ?: emptyList()
 
@@ -152,8 +157,9 @@ class ViewModel(
 
     fun addUser(name: String) {
         viewModelScope.launch {
-            userRepository.addUser(name)
-
+            withContext(Dispatchers.IO) {
+                userRepository.addUser(name)
+            }
             loadUser()
         }
     }
@@ -167,7 +173,9 @@ class ViewModel(
                 return@launch
             }
 
-            userRepository.editUser(id, name)
+            withContext(Dispatchers.IO) {
+                userRepository.editUser(id, name)
+            }
             loadUser()
         }
     }
@@ -177,10 +185,12 @@ class ViewModel(
 
             val existentWeight = lastMonthWeights[newWeight.date]
 
-            if (existentWeight != null && existentWeight.id.isNotEmpty()) {
-                weightsRepository.editWeight(existentWeight.id, newWeight.weight.toString())
-            } else {
-                weightsRepository.addWeight(newWeight)
+            withContext(Dispatchers.IO) {
+                if (existentWeight != null && existentWeight.id.isNotEmpty()) {
+                    weightsRepository.editWeight(existentWeight.id, newWeight.weight.toString())
+                } else {
+                    weightsRepository.addWeight(newWeight)
+                }
             }
 
             loadUserWeights()
@@ -189,34 +199,48 @@ class ViewModel(
 
     fun loadCategories() {
         viewModelScope.launch {
-            categories = mealsCategoryRepository.getCategories()
+            val data = withContext(Dispatchers.IO) {
+                mealsCategoryRepository.getCategories()
+            }
+            categories = data
         }
     }
 
     fun loadIngredients() {
         viewModelScope.launch {
-            ingredients = mealsIngredientsRepository.getIngredients()
+            val data = withContext(Dispatchers.IO) {
+                mealsIngredientsRepository.getIngredients()
+            }
+            ingredients = data
         }
     }
 
     fun loadTags() {
         viewModelScope.launch {
-            tags = tagsRepository.getTags()
+            val data = withContext(Dispatchers.IO) {
+                tagsRepository.getTags()
+            }
+            tags = data
         }
     }
 
     fun loadGeneralStatistics(fromDate: LocalDate, toDate: LocalDate) {
         viewModelScope.launch {
-            statistics = statisticsRepository.getStatistics(fromDate, toDate)
+            val data = withContext(Dispatchers.IO) {
+                statisticsRepository.getStatistics(fromDate, toDate)
+            }
+            statistics = data
         }
     }
 
     fun loadStatisticsForTimePeriod(timePeriod: List<LocalDate>) {
         viewModelScope.launch {
-            timePeriod.reversed().forEach { day ->
-                val dayStats = statisticsRepository.getStatistics(day)
+            withContext(Dispatchers.IO) {
+                timePeriod.reversed().forEach { day ->
+                    val dayStats = statisticsRepository.getStatistics(day)
 
-                lastWeekStatistics = lastWeekStatistics + (day to dayStats)
+                    lastWeekStatistics = lastWeekStatistics + (day to dayStats)
+                }
             }
         }
     }
@@ -230,34 +254,47 @@ class ViewModel(
 
     fun loadUserWeights() {
         viewModelScope.launch {
-            lastMonthWeights = weightsRepository.getWeights()
+            val data = withContext(Dispatchers.IO) {
+                weightsRepository.getWeights()
+            }
+            lastMonthWeights = data
         }
     }
 
     fun loadLastThreeMonthsMeals(date: LocalDate) {
         viewModelScope.launch {
-            lastThreeMonthsMeals = mealsRepository.get(date.minusMonths(3), date)
+            val data = withContext(Dispatchers.IO) {
+                mealsRepository.get(date.minusMonths(3), date)
+            }
+            lastThreeMonthsMeals = data
         }
     }
 
     fun loadLastAiAnalysis() {
         viewModelScope.launch {
-            val aiAnalysis = aiAnalysisRepository.getAiAnalysis()
-            if (!aiAnalysis.isEmpty()) {
-                lastAiAnalysis = aiAnalysis[0]
+            val data = withContext(Dispatchers.IO) {
+                aiAnalysisRepository.getAiAnalysis()
+            }
+
+            if (data.isNotEmpty()) {
+                lastAiAnalysis = data[0]
             }
         }
     }
 
     fun loadAiAnalysis() {
         viewModelScope.launch {
-            aiAnalysis = aiAnalysisRepository.getAiAnalysis()
+            withContext(Dispatchers.IO) {
+                aiAnalysis = aiAnalysisRepository.getAiAnalysis()
+            }
         }
     }
 
     fun addAiAnalysis(newAiAnalysis: AiAnalysisModel) {
         viewModelScope.launch {
-            aiAnalysisRepository.addAiAnalysis(newAiAnalysis)
+            withContext(Dispatchers.IO) {
+                aiAnalysisRepository.addAiAnalysis(newAiAnalysis)
+            }
             loadAiAnalysis()
             loadLastAiAnalysis()
         }
