@@ -5,6 +5,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.yield
 import personal.zaytiri.foodtracker.LocalViewModel
@@ -104,18 +107,28 @@ fun CalendarPage(
 
         Spacer(modifier = Modifier.height(70.dp))
 
-        if (viewModel.isLoading) {
-            LoadingCircle()
-        } else {
-            ShowMealCardsAnimation(
-                viewModel.selectedDate,
-                currentMeals,
-                onNavigateToEditMeal,
-            )
-        }
+        ScrollHorizontal(
+            swipeLeft = {
+                viewModel.selectedDate = viewModel.selectedDate.plusDays(1)
+            },
+            swipeRight = {
+                viewModel.selectedDate = viewModel.selectedDate.minusDays(1)
+            },
+            action = {
+                if (viewModel.isLoading) {
+                    LoadingCircle()
+                } else {
+                    ShowMealCardsAnimation(
+                        viewModel.selectedDate,
+                        currentMeals,
+                        onNavigateToEditMeal,
+                    )
+                }
+            }
+        )
     }
 
-    if (!currentMeals.isEmpty()) {
+    if (currentMeals.isNotEmpty()) {
         TrailLayer(
             selectedDateOffset,
             pathProgress
@@ -125,6 +138,39 @@ fun CalendarPage(
     AddMealFloatingButtonComponent(
         onNavigateTo = { onNavigateToAddMeal() }
     )
+}
+
+@Composable
+fun ScrollHorizontal(
+    swipeLeft: () -> Unit,
+    swipeRight: () -> Unit,
+    action: @Composable () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                var totalDragAmount = 0f
+                detectHorizontalDragGestures(
+                    onDragStart = { totalDragAmount = 0f },
+                    onHorizontalDrag = { change, dragAmount ->
+                        change.consume()
+                        totalDragAmount += dragAmount
+                    },
+                    onDragEnd = {
+                        val threshold = 50.dp.toPx()
+                        if (totalDragAmount > threshold) {
+                            swipeRight()
+                        } else if (totalDragAmount < -threshold) {
+                            swipeLeft()
+                        }
+                    },
+                    onDragCancel = { totalDragAmount = 0f }
+                )
+            }
+    ) {
+        action()
+    }
 }
 
 @Composable
