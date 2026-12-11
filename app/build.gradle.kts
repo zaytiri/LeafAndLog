@@ -10,6 +10,11 @@ android {
             minorApiLevel = 1
         }
     }
+    
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId = "personal.zaytiri.foodtracker"
@@ -22,14 +27,21 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "DB_NAME", "\"food_tracker_debug.db\"")
+            applicationIdSuffix = ".debug"
+        }
         release {
+            buildConfigField("String", "DB_NAME", "\"food_tracker.db\"")
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug") // or your release keystore
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
