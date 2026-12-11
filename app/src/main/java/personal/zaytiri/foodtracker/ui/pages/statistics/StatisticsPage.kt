@@ -19,11 +19,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,7 +61,9 @@ import personal.zaytiri.foodtracker.ui.theme.ModeratelyHealthyColor
 import personal.zaytiri.foodtracker.ui.theme.NoDataColor
 import personal.zaytiri.foodtracker.ui.theme.NotHealthyColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -91,6 +98,10 @@ fun StatisticsComponent(
 
     var animationTriggered by remember { mutableFloatStateOf(0f) }
 
+    var startDate by remember { mutableStateOf(LocalDate.now().withDayOfYear(1)) }
+    var endDate by remember { mutableStateOf(LocalDate.now()) }
+    var showDatePicker by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
         viewModel.loadAllTimeStatistics()
         viewModel.loadDataForHeatMap(LocalDate.now().withDayOfYear(1), LocalDate.now())
@@ -119,10 +130,31 @@ fun StatisticsComponent(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "All Time Overview",
+                text = "Overview",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = Turquoise
+            )
+        }
+
+        Button(onClick = { showDatePicker = true }) {
+            Text("$startDate to $endDate")
+        }
+
+        if (showDatePicker) {
+            MinimalDateRangePicker(
+                onRangeSelected = { startMillis, endMillis ->
+                    startDate = Instant.ofEpochMilli(startMillis)
+                        .atZone(ZoneOffset.UTC)
+                        .toLocalDate()
+                    endDate = Instant.ofEpochMilli(endMillis)
+                        .atZone(ZoneOffset.UTC)
+                        .toLocalDate()
+
+                    showDatePicker = false
+                    viewModel.loadDataForHeatMap(startDate, endDate)
+                },
+                onDismiss = { showDatePicker = false }
             )
         }
 
@@ -148,6 +180,37 @@ fun StatisticsComponent(
                 growthScale
             )
         }
+    }
+}
+
+@Composable
+fun MinimalDateRangePicker(
+    onRangeSelected: (startMillis: Long, endMillis: Long) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val state = rememberDateRangePickerState()
+
+    DatePickerDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    val start = state.selectedStartDateMillis
+                    val end = state.selectedEndDateMillis
+                    if (start != null && end != null) {
+                        onRangeSelected(start, end)
+                    }
+                },
+                enabled = state.selectedStartDateMillis != null && state.selectedEndDateMillis != null
+            ) {
+                Text("OK")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        }
+    ) {
+        DateRangePicker(state = state, modifier = Modifier.weight(1f))
     }
 }
 
