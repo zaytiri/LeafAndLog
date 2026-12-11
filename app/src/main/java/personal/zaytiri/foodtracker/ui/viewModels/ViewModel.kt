@@ -81,14 +81,18 @@ class ViewModel(
     var lastThreeMonthsMeals by mutableStateOf<List<MealModel>>(emptyList())
         private set
 
-    var selectedDate by mutableStateOf(LocalDate.now())
+    var selectedDate: LocalDate by mutableStateOf(LocalDate.now())
 
     var isLoading by mutableStateOf(false)
 
     fun loadMeals(fromDate: LocalDate, toDate: LocalDate) {
         viewModelScope.launch {
             isLoading = true
-            meals = MealModel.getOrderedMealsGroupedByDate(mealsRepository.get(fromDate, toDate))
+            val grouped = withContext(Dispatchers.Default) {
+                val meals = mealsRepository.get(fromDate, toDate)
+                MealModel.getOrderedMealsGroupedByDate(meals)
+            }
+            meals = grouped
             isLoading = false
         }
     }
@@ -156,7 +160,7 @@ class ViewModel(
 
             val existentWeight = lastMonthWeights[newWeight.date]
 
-            if (existentWeight != null && !existentWeight.id.isEmpty()) {
+            if (existentWeight != null && existentWeight.id.isNotEmpty()) {
                 weightsRepository.editWeight(existentWeight.id, newWeight.weight.toString())
             } else {
                 weightsRepository.addWeight(newWeight)

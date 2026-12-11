@@ -45,7 +45,7 @@ data class MealModel(
     }
 
     companion object {
-//        fun getPreviewData(): List<MealModel> {
+        //        fun getPreviewData(): List<MealModel> {
 //            return listOf(
 //                MealModel(
 //                    id = generateNewId(),
@@ -126,7 +126,7 @@ data class MealModel(
 //            )
 //        }
         fun buildHeatmapData(meals: Map<LocalDate, List<MealModel>>): Map<LocalDate, Color> {
-            return meals.mapValues { (_, dayMeals) ->
+            return meals.mapValues { [_, dayMeals] ->
                 val scores = dayMeals.map { meal -> meal.tag.score }
                 calculateDayHeatmapColor(scores)
             }
