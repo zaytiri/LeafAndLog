@@ -10,7 +10,7 @@ android {
             minorApiLevel = 1
         }
     }
-    
+
     defaultConfig {
         applicationId = "personal.zaytiri.foodtracker"
         minSdk = 30
@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.material3)
     implementation(libs.coil3.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.navigation.compose)
