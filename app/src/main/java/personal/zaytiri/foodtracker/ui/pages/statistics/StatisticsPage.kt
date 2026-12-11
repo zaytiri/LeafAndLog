@@ -45,7 +45,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import personal.zaytiri.foodtracker.LocalFeatureFlagProvider
 import personal.zaytiri.foodtracker.LocalViewModel
-import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsTimePeriod
 import personal.zaytiri.foodtracker.domain.models.Tag
@@ -94,6 +93,7 @@ fun StatisticsComponent(
     LaunchedEffect(Unit) {
         viewModel.loadAllTimeStatistics()
         viewModel.loadLastThreeMonthsMeals(LocalDate.now())
+        viewModel.loadDataForHeatMap(LocalDate.now().withDayOfYear(1), LocalDate.now())
         animationTriggered = 1f
     }
 
@@ -134,7 +134,7 @@ fun StatisticsComponent(
 
         Spacer(modifier = Modifier.height(15.dp))
 
-        MealHealthHeatmapSection(MealModel.buildHeatmapData(viewModel.meals))
+        MealHealthHeatmapSection(viewModel.heatMapData)
 
         val featureFlagProvider = LocalFeatureFlagProvider.current
 

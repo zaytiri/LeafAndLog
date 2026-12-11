@@ -4,9 +4,12 @@ import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import personal.zaytiri.foodtracker.domain.models.AiAnalysisModel
 import personal.zaytiri.foodtracker.domain.models.MealCategoryModel
 import personal.zaytiri.foodtracker.domain.models.MealIngredientModel
@@ -49,6 +52,9 @@ class ViewModel(
         AiAnalysisRepository(application.applicationContext)
 
     var meals by mutableStateOf(mapOf<LocalDate, List<MealModel>>())
+        private set
+
+    var heatMapData by mutableStateOf(mapOf<LocalDate, Color>())
         private set
 
     var categories by mutableStateOf<List<MealCategoryModel>>(emptyList())
@@ -94,6 +100,17 @@ class ViewModel(
             }
             meals = grouped
             isLoading = false
+        }
+    }
+
+    fun loadDataForHeatMap(fromDate: LocalDate, toDate: LocalDate) {
+        viewModelScope.launch {
+            val grouped = withContext(Dispatchers.Default) {
+                val meals = mealsRepository.get(fromDate, toDate)
+                val groupedMeals = MealModel.getOrderedMealsGroupedByDate(meals)
+                MealModel.buildHeatmapData(groupedMeals)
+            }
+            heatMapData = grouped
         }
     }
 
