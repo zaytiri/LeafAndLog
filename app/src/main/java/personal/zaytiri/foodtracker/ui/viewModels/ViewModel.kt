@@ -93,7 +93,11 @@ class ViewModel(
 
     var isLoading by mutableStateOf(false)
 
+    private var currentFromDate: LocalDate? = null
+    private var currentToDate: LocalDate? = null
     fun loadMeals(fromDate: LocalDate, toDate: LocalDate) {
+        currentFromDate = fromDate
+        currentToDate = toDate
         viewModelScope.launch {
             isLoading = true
             val grouped = withContext(Dispatchers.IO) {
@@ -119,48 +123,32 @@ class ViewModel(
 
     fun deleteMeal(meal: MealModel) {
         viewModelScope.launch {
-            deleteMealInternal(meal)
+            withContext(Dispatchers.IO) {
+                mealsRepository.delete(meal.id)
+            }
+            loadMeals(currentFromDate!!, currentToDate!!)
         }
     }
 
     fun addMeal(meal: MealModel) {
         viewModelScope.launch {
-            addMealInternal(meal)
+            withContext(Dispatchers.IO) {
+                mealsRepository.add(meal)
+            }
+            loadMeals(currentFromDate!!, currentToDate!!)
+            loadIngredients()
         }
     }
 
     fun editMeal(meal: MealModel) {
         viewModelScope.launch {
-            deleteMealInternal(meal)
-            meal.id = MealModel.generateNewId()
-            addMealInternal(meal)
+            withContext(Dispatchers.IO) {
+                mealsRepository.delete(meal.id)
+                mealsRepository.add(meal)
+            }
+            loadMeals(currentFromDate!!, currentToDate!!)
+            loadIngredients()
         }
-    }
-
-    private suspend fun deleteMealInternal(meal: MealModel) {
-        withContext(Dispatchers.IO) {
-            mealsRepository.delete(meal.id)
-        }
-        val timeOfMeal = meal.timeOfMeal.toLocalDate()
-        val currentList = meals[timeOfMeal] ?: emptyList()
-
-        val updatedList = currentList.filter { it.id != meal.id }
-
-        meals = if (updatedList.isEmpty()) {
-            meals - timeOfMeal
-        } else {
-            meals + (timeOfMeal to updatedList)
-        }
-    }
-
-    private suspend fun addMealInternal(meal: MealModel) {
-        withContext(Dispatchers.IO) {
-            mealsRepository.add(meal)
-        }
-        val timeOfMeal = meal.timeOfMeal.toLocalDate()
-        val currentList = meals[timeOfMeal] ?: emptyList()
-
-        meals = meals + (timeOfMeal to (currentList + meal).sortedBy { it.timeOfMeal })
     }
 
     fun addUser(name: String) {
