@@ -62,7 +62,7 @@ fun MealCardGroupComponent(
 ) {
     Column(
         modifier = Modifier
-            .padding(start = 25.dp, end = 20.dp)
+            .padding(start = 35.dp, end = 20.dp)
     ) {
         MealCategory(
             meals.first()
@@ -72,7 +72,7 @@ fun MealCardGroupComponent(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 10.dp)
+                .padding(start = 20.dp)
                 .background(
                     color = LightTurquoise,
                     shape = RoundedCornerShape(16.dp)
@@ -88,7 +88,8 @@ fun MealCardGroupComponent(
                 ) {
                     MealCardComponentWithImage(
                         mealDataModel,
-                        onNavigateToEditMeal
+                        onNavigateToEditMeal,
+                        modifier = Modifier.padding(start = 5.dp, end = 5.dp)
                     )
                 }
             }
@@ -100,11 +101,13 @@ fun MealCardGroupComponent(
 @Composable
 fun BoxScope.MealCardComponentWithImage(
     mealDataModel: MealModel,
-    onNavigateToEditMeal: (MealModel) -> Unit
+    onNavigateToEditMeal: (MealModel) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     MealCard(
         mealDataModel,
-        onNavigateToEditMeal
+        onNavigateToEditMeal,
+        modifier
     )
 
     if (mealDataModel.isPhotoPathValid()) {
@@ -128,7 +131,7 @@ fun MealCardComponent(
 ) {
     Column(
         modifier = Modifier
-            .padding(start = 25.dp, end = 20.dp)
+            .padding(start = 35.dp, end = 20.dp)
     ) {
         MealCategory(
             mealDataModel
@@ -139,7 +142,8 @@ fun MealCardComponent(
 
             MealCardComponentWithImage(
                 mealDataModel,
-                onNavigateToEditMeal
+                onNavigateToEditMeal,
+                modifier = Modifier.padding(start = 20.dp)
             )
         }
     }
@@ -149,6 +153,7 @@ fun MealCardComponent(
 fun MealCard(
     mealDataModel: MealModel,
     onNavigateToEditMeal: (MealModel) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val viewModel = LocalViewModel.current
 
@@ -158,8 +163,7 @@ fun MealCard(
     val ingredients = mealDataModel.getIngredientsFormatted()
 
     Row(
-        modifier = Modifier
-            .padding(start = 20.dp)
+        modifier = modifier
             .fillMaxWidth()
             .dropShadow(
                 shape = RoundedCornerShape(20.dp),
@@ -260,7 +264,7 @@ fun MealCategory(
             border = BorderStroke(1.dp, Turquoise)
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
