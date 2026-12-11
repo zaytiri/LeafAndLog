@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -38,11 +39,12 @@ import java.time.format.TextStyle
 @Composable
 fun MealHealthHeatmapSection(
     heatmapColors: Map<LocalDate, Color>,
+    fromDate: LocalDate,
+    toDate: LocalDate,
     modifier: Modifier = Modifier
 ) {
-    val today = remember { LocalDate.now() }
-    val endMonth = remember { YearMonth.from(today) }
-    val startMonth = remember { endMonth.minusMonths(11) }
+    val startMonth = remember(fromDate) { YearMonth.from(fromDate) }
+    val endMonth = remember(toDate) { YearMonth.from(toDate) }
     val firstDayOfWeek = remember { firstDayOfWeekFromLocale() }
 
     val state = rememberHeatMapCalendarState(
@@ -86,19 +88,21 @@ fun MealHealthHeatmapSection(
                 )
             },
             dayContent = { day, _ ->
-                if (day.date.isAfter(today)) {
-                    Spacer(modifier = Modifier.size(22.dp))
+                val isInRange = day.date in fromDate..toDate
+                val cellColor = if (isInRange) {
+                    heatmapColors[day.date] ?: NoDataColor
                 } else {
-                    val cellColor = heatmapColors[day.date] ?: NoDataColor
-
-                    Box(
-                        modifier = Modifier
-                            .size(22.dp)
-                            .padding(2.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(cellColor)
-                    )
+                    Color.Transparent
                 }
+
+                Box(
+                    modifier = Modifier
+                        .size(22.dp)
+                        .padding(2.dp)
+                        .alpha(if (isInRange) 1f else 0f)
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(cellColor)
+                )
             }
         )
 
