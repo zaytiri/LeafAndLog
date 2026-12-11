@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -85,23 +86,10 @@ fun MealCardGroupComponent(
                         .fillMaxWidth()
                         .padding(5.dp)
                 ) {
-                    MealCard(
+                    MealCardComponentWithImage(
                         mealDataModel,
                         onNavigateToEditMeal
                     )
-
-                    if (mealDataModel.isPhotoPathValid()) {
-                        AsyncImage(
-                            model = mealDataModel.photoPath,
-                            contentDescription = "Meal Image",
-                            modifier = Modifier
-                                .size(60.dp)
-                                .align(Alignment.TopEnd)
-                                .offset(x = (-10).dp, y = (-20).dp)
-                                .clip(RoundedCornerShape(12.dp)),
-                            contentScale = ContentScale.Crop
-                        )
-                    }
                 }
             }
             Spacer(modifier = Modifier.height(5.dp))
@@ -109,6 +97,29 @@ fun MealCardGroupComponent(
     }
 }
 
+@Composable
+fun BoxScope.MealCardComponentWithImage(
+    mealDataModel: MealModel,
+    onNavigateToEditMeal: (MealModel) -> Unit
+) {
+    MealCard(
+        mealDataModel,
+        onNavigateToEditMeal
+    )
+
+    if (mealDataModel.isPhotoPathValid()) {
+        AsyncImage(
+            model = mealDataModel.photoPath,
+            contentDescription = "Meal Image",
+            modifier = Modifier
+                .size(60.dp)
+                .align(Alignment.TopEnd)
+                .offset(x = (-10).dp, y = (-20).dp)
+                .clip(RoundedCornerShape(12.dp)),
+            contentScale = ContentScale.Crop
+        )
+    }
+}
 
 @Composable
 fun MealCardComponent(
@@ -126,23 +137,10 @@ fun MealCardComponent(
 
         Box(modifier = Modifier.fillMaxWidth()) {
 
-            MealCard(
+            MealCardComponentWithImage(
                 mealDataModel,
                 onNavigateToEditMeal
             )
-
-            if (mealDataModel.isPhotoPathValid()) {
-                AsyncImage(
-                    model = mealDataModel.photoPath,
-                    contentDescription = "Meal Image",
-                    modifier = Modifier
-                        .size(60.dp)
-                        .align(Alignment.TopEnd)
-                        .offset(x = (-10).dp, y = (-20).dp)
-                        .clip(RoundedCornerShape(12.dp)),
-                    contentScale = ContentScale.Crop
-                )
-            }
         }
     }
 }
