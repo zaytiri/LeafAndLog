@@ -19,12 +19,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DateRangePicker
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
@@ -48,6 +52,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import personal.zaytiri.foodtracker.LocalFeatureFlagProvider
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.StatisticsModel
@@ -64,6 +69,7 @@ import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -98,7 +104,7 @@ fun StatisticsComponent(
 
     var animationTriggered by remember { mutableFloatStateOf(0f) }
 
-    var startDate by remember { mutableStateOf(LocalDate.now().withDayOfYear(1)) }
+    var startDate by remember { mutableStateOf(LocalDate.now().minusMonths(6)) }
     var endDate by remember { mutableStateOf(LocalDate.now()) }
     var showDatePicker by remember { mutableStateOf(false) }
 
@@ -108,7 +114,7 @@ fun StatisticsComponent(
         if (featureFlagProvider.isAiAnalysisEnabled()) {
             viewModel.loadLastThreeMonthsMeals(LocalDate.now())
         }
-        
+
         viewModel.loadDataForHeatMap(startDate, endDate)
         animationTriggered = 1f
     }
@@ -126,20 +132,15 @@ fun StatisticsComponent(
             .fillMaxSize()
             .padding(start = 18.dp, end = 18.dp, bottom = 18.dp)
     ) {
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "Overview",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = Turquoise
-            )
-        }
+        
+        DateRangePillButton(
+            startDate,
+            endDate,
+            onClick = { showDatePicker = true },
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
 
-        Button(onClick = { showDatePicker = true }) {
-            Text("$startDate to $endDate")
-        }
+        Spacer(modifier = Modifier.height(12.dp))
 
         if (showDatePicker) {
             MinimalDateRangePicker(
@@ -152,6 +153,7 @@ fun StatisticsComponent(
                         .toLocalDate()
 
                     showDatePicker = false
+                    viewModel.loadGeneralStatistics(startDate, endDate)
                     viewModel.loadDataForHeatMap(startDate, endDate)
                 },
                 onDismiss = { showDatePicker = false }
@@ -164,20 +166,67 @@ fun StatisticsComponent(
             animationTime
         )
 
+        Spacer(modifier = Modifier.height(12.dp))
+
         StatisticsSummaryCard(
             viewModel.statistics,
             animationTime
         )
 
-        Spacer(modifier = Modifier.height(15.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        MealHealthHeatmapSection(viewModel.heatMapData)
+        MealHealthHeatmapSection(viewModel.heatMapData, startDate, endDate)
 
         val featureFlagProvider = LocalFeatureFlagProvider.current
 
         if (featureFlagProvider.isDailyStatisticsBarChartEnabled()) {
             StackedBarChart(
                 growthScale
+            )
+        }
+    }
+}
+
+@Composable
+fun DateRangePillButton(
+    startDate: LocalDate,
+    endDate: LocalDate,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+
+    val formatter = remember { DateTimeFormatter.ofPattern("MMM d, yyyy") }
+    val tealAccent = Color(0xFF3A94A6)
+
+    Surface(
+        onClick = onClick,
+        modifier = modifier,
+        shape = CircleShape,
+        color = Color.White,
+        shadowElevation = 3.dp
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.DateRange,
+                contentDescription = "Select date range",
+                tint = tealAccent,
+                modifier = Modifier.size(18.dp)
+            )
+            Text(
+                text = "${startDate.format(formatter)} – ${endDate.format(formatter)}",
+                color = Color(0xFF1E2429),
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium
+            )
+            Icon(
+                imageVector = Icons.Rounded.KeyboardArrowDown,
+                contentDescription = null,
+                tint = Color(0xFF6E7A84),
+                modifier = Modifier.size(18.dp)
             )
         }
     }
