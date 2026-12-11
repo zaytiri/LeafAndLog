@@ -36,7 +36,6 @@ import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -102,13 +101,15 @@ fun StatisticsComponent(
     val viewModel = LocalViewModel.current
     val featureFlagProvider = LocalFeatureFlagProvider.current
 
-    var animationTriggered by remember { mutableFloatStateOf(0f) }
-
     var startDate by remember { mutableStateOf(LocalDate.now().minusMonths(6)) }
     var endDate by remember { mutableStateOf(LocalDate.now()) }
     var showDatePicker by remember { mutableStateOf(false) }
 
+    var isDataLoaded by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
+        isDataLoaded = false
+
         viewModel.loadGeneralStatistics(startDate, endDate)
 
         if (featureFlagProvider.isAiAnalysisEnabled()) {
@@ -116,13 +117,12 @@ fun StatisticsComponent(
         }
 
         viewModel.loadDataForHeatMap(startDate, endDate)
-        animationTriggered = 1f
+        isDataLoaded = true
     }
 
     val animationTime = 1000
-
     val growthScale by animateFloatAsState(
-        targetValue = animationTriggered,
+        targetValue = if (isDataLoaded) 1f else 0f,
         animationSpec = tween(durationMillis = animationTime, easing = FastOutSlowInEasing),
         label = "growingAnimation"
     )
