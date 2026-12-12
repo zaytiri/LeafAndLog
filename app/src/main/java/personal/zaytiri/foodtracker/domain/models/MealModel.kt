@@ -128,20 +128,20 @@ data class MealModel(
         fun buildHeatmapData(meals: Map<LocalDate, List<MealModel>>): Map<LocalDate, Color> {
             return meals.mapValues { [_, dayMeals] ->
                 val scores = dayMeals.map { meal -> meal.tag.score }
-                calculateDayHeatmapColor(scores)
+                calculateColorOfGroupedMeals(scores)
             }
         }
 
-        fun calculateDayHeatmapColor(mealScores: List<Double>): Color {
+        fun calculateColorOfGroupedMeals(mealScores: List<Double>): Color {
             if (mealScores.isEmpty()) return NoDataColor
 
-            val dailyAverage = mealScores.average().toFloat().coerceIn(0f, 1f)
+            val average = mealScores.average().toFloat().coerceIn(0f, 1f)
 
-            return if (dailyAverage < 0.5f) {
-                val fraction = dailyAverage / 0.5f
+            return if (average < 0.5f) {
+                val fraction = average / 0.5f
                 lerp(start = NotHealthyColor, stop = ModeratelyHealthyColor, fraction = fraction)
             } else {
-                val fraction = (dailyAverage - 0.5f) / 0.5f
+                val fraction = (average - 0.5f) / 0.5f
                 lerp(start = ModeratelyHealthyColor, stop = HealthyColor, fraction = fraction)
             }
         }

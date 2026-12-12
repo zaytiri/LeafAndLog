@@ -1,6 +1,5 @@
 package personal.zaytiri.foodtracker.ui.pages.homepage
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -48,8 +47,8 @@ import androidx.compose.ui.window.Popup
 import coil3.compose.AsyncImage
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.domain.models.MealModel
+import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.calculateColorOfGroupedMeals
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.deletePhotoFile
-import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.ui.theme.LightTurquoise
 import personal.zaytiri.foodtracker.ui.theme.ShadowColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
@@ -65,7 +64,7 @@ fun MealCardGroupComponent(
             .padding(start = 35.dp, end = 20.dp)
     ) {
         MealCategory(
-            meals.first()
+            meals
         )
         Spacer(modifier = Modifier.height(10.dp))
 
@@ -134,7 +133,7 @@ fun MealCardComponent(
             .padding(start = 35.dp, end = 20.dp)
     ) {
         MealCategory(
-            mealDataModel
+            listOf(mealDataModel)
         )
         Spacer(modifier = Modifier.height(10.dp))
 
@@ -253,22 +252,22 @@ fun MealCard(
 
 @Composable
 fun MealCategory(
-    mealDataModel: MealModel
+    mealDataModel: List<MealModel>
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
-            color = TagModel.getTagColor(mealDataModel.tag.name).copy(alpha = 0.5f),
+            color = calculateColorOfGroupedMeals(mealDataModel.map { it.tag.score }).copy(alpha = 0.5f),
             shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, Turquoise)
+//            border = BorderStroke(1.dp, Turquoise)
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = mealDataModel.getTimeOfMealFormatted(),
+                    text = mealDataModel.first().getTimeOfMealFormatted(),
                     style = MaterialTheme.typography.labelMedium,
                     color = White,
                     fontWeight = FontWeight.Bold
@@ -277,7 +276,7 @@ fun MealCategory(
         }
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = mealDataModel.category,
+            text = mealDataModel.first().category,
             fontSize = 12.sp,
             style = MaterialTheme.typography.labelLarge
         )
