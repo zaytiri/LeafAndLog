@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -51,6 +52,7 @@ import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.calculateC
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.deletePhotoFile
 import personal.zaytiri.foodtracker.ui.theme.LightTurquoise
 import personal.zaytiri.foodtracker.ui.theme.ShadowColor
+import personal.zaytiri.foodtracker.ui.theme.StarGold
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
 
@@ -198,10 +200,26 @@ fun MealCard(
                     .weight(1f),
                 verticalArrangement = Arrangement.SpaceEvenly
             ) {
-                Text(
-                    text = mealDataModel.title,
-                    fontSize = 18.sp,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (mealDataModel.isFavorite) {
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = "Favorite",
+                            tint = StarGold,
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                    }
+
+                    Text(
+                        text = mealDataModel.title,
+                        fontSize = 18.sp,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                }
+
                 Spacer(modifier = Modifier.height(5.dp))
                 Text(
                     text = ingredients,
@@ -227,6 +245,13 @@ fun MealCard(
                     modifier = Modifier.padding(8.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    IconButton(onClick = {
+                        viewModel.markAsFavorite(mealDataModel.id, !mealDataModel.isFavorite)
+                        showMenu = false
+                    }) {
+                        val color = if (mealDataModel.isFavorite) StarGold else Color.Gray
+                        Icon(Icons.Default.Star, contentDescription = "Favorite", tint = color)
+                    }
                     IconButton(onClick = {
                         onNavigateToEditMeal(mealDataModel)
                         showMenu = false
