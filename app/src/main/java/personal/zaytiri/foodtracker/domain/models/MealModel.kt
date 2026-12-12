@@ -1,6 +1,8 @@
 package personal.zaytiri.foodtracker.domain.models
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.net.Uri
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -168,16 +170,32 @@ data class MealModel(
             return UUID.randomUUID().toString()
         }
 
-        fun saveImageToInternalStorage(context: Context, uri: Uri): String? {
-            val fileName = "meal_${System.currentTimeMillis()}.jpg"
-            val file = File(context.filesDir, fileName)
+        fun saveImageToInternalStorage(
+            context: Context,
+            uri: Uri,
+            maxDimension: Int = 720,
+            quality: Int = 75
+        ): String? {
+            val file = File(context.filesDir, "meal_${System.currentTimeMillis()}.webp")
 
             return try {
-                context.contentResolver.openInputStream(uri)?.use { inputStream ->
-                    FileOutputStream(file).use { outputStream ->
-                        inputStream.copyTo(outputStream)
+                val source = ImageDecoder.createSource(context.contentResolver, uri)
+                val bitmap = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                    val maxSide = maxOf(info.size.width, info.size.height)
+                    if (maxSide > maxDimension) {
+                        val scale = maxDimension.toFloat() / maxSide
+                        decoder.setTargetSize(
+                            (info.size.width * scale).toInt(),
+                            (info.size.height * scale).toInt()
+                        )
                     }
                 }
+
+                FileOutputStream(file).use { out ->
+                    bitmap.compress(Bitmap.CompressFormat.WEBP_LOSSY, quality, out)
+                }
+                bitmap.recycle()
+
                 file.absolutePath
             } catch (e: Exception) {
                 e.printStackTrace()

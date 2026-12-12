@@ -260,7 +260,6 @@ fun MealCategory(
         Surface(
             color = calculateColorOfGroupedMeals(mealDataModel.map { it.tag.score }).copy(alpha = 0.5f),
             shape = RoundedCornerShape(16.dp),
-//            border = BorderStroke(1.dp, Turquoise)
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
