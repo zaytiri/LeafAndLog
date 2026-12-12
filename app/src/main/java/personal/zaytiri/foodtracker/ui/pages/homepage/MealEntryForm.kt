@@ -428,7 +428,6 @@ fun IngredientTagInput(
                 IconButton(
                     onClick = {
                         if (searchQuery.isNotBlank()) {
-                            ingredients.add(searchQuery.trim())
                             onAddIngredient(searchQuery.trim())
                             searchQuery = ""
                         }
@@ -491,7 +490,6 @@ fun IngredientTagInput(
                             Modifier
                                 .size(18.dp)
                                 .clickable {
-                                    ingredients.remove(ingredient)
                                     onRemoveIngredient(ingredient)
                                 }
                         )
