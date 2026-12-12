@@ -10,8 +10,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,16 +22,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -52,6 +57,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -69,7 +75,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.LocalFeatureFlagProvider
@@ -82,8 +90,11 @@ import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNe
 import personal.zaytiri.foodtracker.domain.models.TagModel
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.ShowFilterChipsRow
 import personal.zaytiri.foodtracker.ui.theme.Black
+import personal.zaytiri.foodtracker.ui.theme.DarkTurquoise
 import personal.zaytiri.foodtracker.ui.theme.Gray
 import personal.zaytiri.foodtracker.ui.theme.LightGray
+import personal.zaytiri.foodtracker.ui.theme.StarGold
+import personal.zaytiri.foodtracker.ui.theme.TextColor
 import personal.zaytiri.foodtracker.ui.theme.Turquoise
 import personal.zaytiri.foodtracker.ui.theme.White
 import personal.zaytiri.foodtracker.ui.viewModels.ViewModel
@@ -93,7 +104,6 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MealEntryForm(
     mealModel: MealModel?,
@@ -105,7 +115,10 @@ fun MealEntryForm(
     val viewModel = LocalViewModel.current
     val onShowMessage = LocalShowSnackbar.current
     val context = LocalContext.current
-    val featureFlagProvider = LocalFeatureFlagProvider.current
+
+    LaunchedEffect(Unit) {
+        viewModel.loadFavoriteMeals()
+    }
 
     var id by remember { mutableStateOf(mealModel?.id ?: generateNewId()) }
     var title by remember { mutableStateOf(mealModel?.title.orEmpty()) }
@@ -219,31 +232,40 @@ fun MealEntryForm(
         ) {
             Text(formText, style = MaterialTheme.typography.headlineSmall)
 
-            if (featureFlagProvider.isFavoriteMealEnabled()) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Start
-                ) {
-                    Text("Toggle Favorite Meal", style = MaterialTheme.typography.labelMedium)
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Switch(
-                        checked = checked,
-                        onCheckedChange = {
-                            checked = it
-                        },
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = White,
-                            checkedTrackColor = Turquoise,
-                            checkedBorderColor = Turquoise,
-
-                            uncheckedThumbColor = Turquoise,
-                            uncheckedTrackColor = Turquoise.copy(alpha = 0.5f),
-                            uncheckedBorderColor = Turquoise
-                        )
-                    )
+            QuickFillFromFavorites(
+                onQuickFill = { favMeal ->
+                    title = favMeal.title
+                    category = favMeal.category
+                    tag = favMeal.tag
+                    notes = favMeal.notes
+                    ingredients.clear()
+                    ingredients.addAll(favMeal.ingredients)
                 }
+            )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Start
+            ) {
+                Text("Mark as favorite", style = MaterialTheme.typography.labelMedium)
+                Spacer(modifier = Modifier.width(10.dp))
+                Switch(
+                    checked = checked,
+                    onCheckedChange = {
+                        checked = it
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = White,
+                        checkedTrackColor = Turquoise,
+                        checkedBorderColor = Turquoise,
+
+                        uncheckedThumbColor = Turquoise,
+                        uncheckedTrackColor = Turquoise.copy(alpha = 0.5f),
+                        uncheckedBorderColor = Turquoise
+                    )
+                )
             }
 
             // time select
@@ -380,7 +402,7 @@ fun MealEntryForm(
 
 @Composable
 fun IngredientTagInput(
-    ingredients: List<String>,
+    ingredients: MutableList<String>,
     onAddIngredient: (String) -> Unit,
     onRemoveIngredient: (String) -> Unit,
 ) {
@@ -395,11 +417,6 @@ fun IngredientTagInput(
         }
     }
 
-    val ingredientList =
-        remember {
-            ingredients.toMutableStateList()
-        }
-
     Column()
     {
         OutlinedTextField(
@@ -411,7 +428,7 @@ fun IngredientTagInput(
                 IconButton(
                     onClick = {
                         if (searchQuery.isNotBlank()) {
-                            ingredientList.add(searchQuery.trim())
+                            ingredients.add(searchQuery.trim())
                             onAddIngredient(searchQuery.trim())
                             searchQuery = ""
                         }
@@ -462,7 +479,7 @@ fun IngredientTagInput(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ingredientList.forEach { ingredient ->
+            ingredients.forEach { ingredient ->
                 InputChip(
                     selected = false,
                     onClick = { },
@@ -474,7 +491,7 @@ fun IngredientTagInput(
                             Modifier
                                 .size(18.dp)
                                 .clickable {
-                                    ingredientList.remove(ingredient)
+                                    ingredients.remove(ingredient)
                                     onRemoveIngredient(ingredient)
                                 }
                         )
@@ -544,6 +561,77 @@ fun ImageUploadScreen(
                     .clip(RoundedCornerShape(8.dp)),
                 contentScale = ContentScale.Crop
             )
+        }
+    }
+}
+
+@Composable
+fun QuickFillFromFavorites(
+    onQuickFill: (MealModel) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val viewModel = LocalViewModel.current
+
+    if (viewModel.favoriteMeals.isNotEmpty()) {
+        var expanded by remember { mutableStateOf(false) }
+        var selectedTitle by remember { mutableStateOf<String?>(null) }
+
+        Box(modifier = modifier) {
+            OutlinedButton(
+                onClick = { expanded = true },
+                shape = CircleShape,
+                border = BorderStroke(1.dp, Gray.copy(alpha = 0.5f)),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = DarkTurquoise
+                ),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.height(40.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Star,
+                    contentDescription = null,
+                    tint = StarGold,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = selectedTitle ?: "Quick Fill Favorite",
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Icon(
+                    imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                containerColor = White,
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                viewModel.favoriteMeals.forEach { favMeal ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = "${favMeal.title} • ${favMeal.category}",
+                                fontSize = 14.sp,
+                                color = TextColor
+                            )
+                        },
+                        onClick = {
+                            onQuickFill(favMeal)
+                            selectedTitle = favMeal.title
+                            expanded = false
+                        }
+                    )
+                }
+            }
         }
     }
 }
