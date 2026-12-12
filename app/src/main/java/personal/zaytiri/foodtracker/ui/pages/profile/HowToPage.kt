@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
@@ -18,9 +20,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import personal.zaytiri.foodtracker.R
@@ -47,6 +55,7 @@ fun HowToGuidePage() {
 
         Column(
             modifier = Modifier
+                .verticalScroll(rememberScrollState())
                 .padding(top = 8.dp, start = 18.dp, end = 18.dp, bottom = 18.dp)
         ) {
 
@@ -83,6 +92,23 @@ fun HowToGuidePage() {
                         "• Healthy = 1.0 point\n" +
                         "• Moderately Healthy = 0.5 points\n" +
                         "• Not Healthy = 0.0 points"
+            )
+
+            InstructionItem(
+                icon = rememberVectorPainter(image = ImageVector.vectorResource(id = R.drawable.lunch)),
+                title = "How to Label Your Meals",
+                description = "Rate your meal based on how fresh, balanced, and minimally processed it is:\n" +
+                        "• Healthy: Mostly fresh, whole ingredients cooked simply (grilled, baked, or steamed) without much sugar or heavy fat.\n" +
+                        "• Moderately Healthy: A normal everyday meal, which is healthy mixed with white carbs, rich sauces, extra butter or oil, or a small treat.\n" +
+                        "• Not Healthy: Fast food, deep-fried dishes, or packaged snacks loaded with sugar, salt, and heavy fats."
+            )
+
+            InstructionItem(
+                icon = rememberVectorPainter(image = ImageVector.vectorResource(id = R.drawable.idea)),
+                title = "Labeling Tips & Tricks",
+                description = "• Half-Plate Rule: If at least half your plate is fresh, healthy food, it belongs in Healthy or Moderately Healthy.\n" +
+                        "• Watch the Extras: Heavy sauces, toppings, sides, and sweet drinks can drop a Healthy meal down a label.\n" +
+                        "• Judge the Main Meal: Don't overthink small ingredients. Label based on what you ate the most of."
             )
         }
     }
@@ -122,11 +148,31 @@ fun InstructionItem(
                 modifier = Modifier.padding(bottom = 4.dp)
             )
             Text(
-                text = description,
+                text = formatBulletBoldText(description),
                 fontSize = 14.sp,
                 color = TextColor,
                 lineHeight = 20.sp
             )
+        }
+    }
+}
+
+private fun formatBulletBoldText(text: String): AnnotatedString {
+    return buildAnnotatedString {
+        val lines = text.split("\n")
+        lines.forEachIndexed { index, line ->
+            if (line.startsWith("•") && line.contains(":")) {
+                val colonIndex = line.indexOf(":")
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                    append(line.substring(0, colonIndex + 1))
+                }
+                append(line.substring(colonIndex + 1))
+            } else {
+                append(line)
+            }
+            if (index < lines.lastIndex) {
+                append("\n")
+            }
         }
     }
 }
