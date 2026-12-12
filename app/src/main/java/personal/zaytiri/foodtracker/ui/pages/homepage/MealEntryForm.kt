@@ -320,9 +320,18 @@ fun MealEntryForm(
                 )
             }
 
+            val maxChars = 25
             OutlinedTextField(
                 value = title,
-                onValueChange = { title = it },
+                onValueChange = { newText ->
+                    if (newText.length <= maxChars) {
+                        title = newText
+                    }
+                },
+                singleLine = true,
+                supportingText = {
+                    Text(text = "${title.length} / $maxChars")
+                },
                 label = { Text("Name") },
                 placeholder = { Text("e.g. Morning Power Bowl") },
                 modifier = Modifier.fillMaxWidth(),
