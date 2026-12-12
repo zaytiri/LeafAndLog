@@ -91,7 +91,6 @@ fun SettingsPage(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Separate section card for external / project links
         Card(
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = White),
