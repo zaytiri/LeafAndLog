@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -11,7 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -22,7 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -40,6 +45,7 @@ fun SettingsPage(
     onNavigateToHowTo: () -> Unit,
     onNavigateToNotificationsSettings: () -> Unit,
 ) {
+    val uriHandler = LocalUriHandler.current
 
     Column(
         modifier = Modifier
@@ -80,7 +86,30 @@ fun SettingsPage(
                     arrowColor = Turquoise,
                     onClick = onNavigateToHowTo
                 )
+            }
+        }
 
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Separate section card for external / project links
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = White),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column {
+                SettingsRow(
+                    icon = rememberVectorPainter(image = Icons.Default.Info),
+                    title = "Source Code on GitHub",
+                    iconColor = Turquoise,
+                    textColor = Gray,
+                    arrowColor = Turquoise,
+                    trailingIcon = Icons.AutoMirrored.Filled.ExitToApp,
+                    onClick = {
+                        uriHandler.openUri("https://github.com/zaytiri/LeafAndLog")
+                    }
+                )
             }
         }
     }
@@ -94,6 +123,7 @@ fun SettingsRow(
     textColor: Color,
     arrowColor: Color,
     isBold: Boolean = false,
+    trailingIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
     onClick: () -> Unit
 ) {
     Row(
@@ -122,7 +152,7 @@ fun SettingsRow(
         )
 
         Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            imageVector = trailingIcon,
             contentDescription = "Navigate",
             tint = arrowColor,
             modifier = Modifier.size(20.dp)
