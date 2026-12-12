@@ -24,6 +24,7 @@ and easily monitor your nutrition with a clear health score and statistics.
   ingredients, notes, and photos.
 - **Health Score & Statistics:** See your overall health score calculated from your meals, along
   with visual breakdowns of healthy and unhealthy choices.
+- **Quick Favorites:** Easily add meals using your saved favorites.
 
 ## Future Features
 
@@ -31,7 +32,6 @@ and easily monitor your nutrition with a clear health score and statistics.
 - **AI-Powered Feedback:** Get smart AI feedback and insights based on your last 3 months of meal
   logs.
 - **Weight Tracking:** Monitor and track your weight progress over time.
-- **Quick Favorites:** Easily add meals using your saved favorites.
 - **Food & Ingredient Statistics:** View insights on your most frequent foods and ingredients.
 - **Photo Timeline:** Browse a visual timeline of your meals with photos.
 - **Local Data Backup:** Export and backup all your data locally on your device.
