@@ -6,9 +6,11 @@ and easily monitor your nutrition with a clear health score and statistics.
 
 ## Screenshots / Images
 
-  <img src="readme-images/CalendarView_LeafAndLog.jpg" width="720" alt="Calendar View" />
+<p align="center">
+  <img src="readme-images/CalendarView_LeafAndLog.jpg" width="320" alt="Calendar View" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="readme-images/Statistics_LeafAndLog.jpg" width="720" alt="Statistics View" />
+  <img src="readme-images/Statistics_LeafAndLog.jpg" width="320" alt="Statistics View" />
+</p>
 
 ## Android Requirements
 
