@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -83,6 +84,12 @@ fun HowToGuidePage() {
                 icon = painterResource(id = R.drawable.upload_image),
                 title = "Upload Meal Photos",
                 description = "Upload an image to your dishes to visually track your portions and plating."
+            )
+
+            InstructionItem(
+                icon = rememberVectorPainter(image = Icons.Default.Star),
+                title = "Favorite Meals",
+                description = "Mark frequent meals as favorites to reuse them later via Quick Fill without re-typing their details."
             )
 
             InstructionItem(
