@@ -93,6 +93,9 @@ class ViewModel(
 
     var isLoading by mutableStateOf(false)
 
+    var favoriteMeals by mutableStateOf<List<MealModel>>(emptyList())
+        private set
+
     private var currentFromDate: LocalDate? = null
     private var currentToDate: LocalDate? = null
     fun loadMeals(fromDate: LocalDate, toDate: LocalDate) {
@@ -110,6 +113,15 @@ class ViewModel(
         }
     }
 
+    fun markAsFavorite(mealId: String, isFavorite: Boolean) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                mealsRepository.markAsFavorite(mealId, isFavorite)
+            }
+            loadMeals(currentFromDate!!, currentToDate!!)
+        }
+    }
+
     fun loadDataForHeatMap(fromDate: LocalDate, toDate: LocalDate) {
         viewModelScope.launch {
             val data = withContext(Dispatchers.IO) {
@@ -118,6 +130,15 @@ class ViewModel(
                 MealModel.buildHeatmapData(groupedMeals)
             }
             heatMapData = data
+        }
+    }
+
+    fun loadFavoriteMeals() {
+        viewModelScope.launch {
+            val favorites = withContext(Dispatchers.IO) {
+                mealsRepository.getFavoriteMeals()
+            }
+            favoriteMeals = favorites
         }
     }
 
