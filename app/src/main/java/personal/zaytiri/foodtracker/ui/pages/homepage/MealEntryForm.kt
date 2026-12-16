@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
@@ -76,6 +78,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -423,20 +426,24 @@ fun IngredientTagInput(
 
     Column()
     {
+        val addIngredientAction = {
+            if (searchQuery.isNotBlank()) {
+                onAddIngredient(searchQuery.trim())
+                searchQuery = ""
+            }
+        }
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
             label = { Text("Add Ingredient") },
             modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(
+                onDone = { addIngredientAction() }
+            ),
             trailingIcon = {
-                IconButton(
-                    onClick = {
-                        if (searchQuery.isNotBlank()) {
-                            onAddIngredient(searchQuery.trim())
-                            searchQuery = ""
-                        }
-                    }
-                ) {
+                IconButton(onClick = addIngredientAction) {
                     Icon(Icons.Default.AddCircle, contentDescription = "Add", tint = Turquoise)
                 }
             },
