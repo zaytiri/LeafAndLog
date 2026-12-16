@@ -45,6 +45,7 @@ fun SettingsPage(
     onNavigateToHowTo: () -> Unit,
     onNavigateToNotificationsSettings: () -> Unit,
 ) {
+    val featureFlagProvider = LocalFeatureFlagProvider.current
     val uriHandler = LocalUriHandler.current
 
     Column(
@@ -57,60 +58,42 @@ fun SettingsPage(
         PageTitle(
             "Settings",
         )
-
-        Card(
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            val featureFlagProvider = LocalFeatureFlagProvider.current
-
-            Column {
-                if (featureFlagProvider.areNotificationsEnabled()) {
-                    SettingsRow(
-                        icon = rememberVectorPainter(image = Icons.Default.Notifications),
-                        title = "Notifications",
-                        iconColor = Turquoise,
-                        textColor = Gray,
-                        arrowColor = Turquoise,
-                        onClick = onNavigateToNotificationsSettings
-                    )
-                }
-
-                SettingsRow(
-                    icon = painterResource(id = R.drawable.user_guide),
-                    title = "How-To Guide",
-                    iconColor = Turquoise,
-                    textColor = Gray,
-                    arrowColor = Turquoise,
-                    onClick = onNavigateToHowTo
-                )
-            }
+        
+        if (featureFlagProvider.areNotificationsEnabled()) {
+            SettingsRow(
+                icon = rememberVectorPainter(image = Icons.Default.Notifications),
+                title = "Notifications",
+                iconColor = Turquoise,
+                textColor = Gray,
+                arrowColor = Turquoise,
+                onClick = onNavigateToNotificationsSettings
+            )
         }
+
+        SettingsRow(
+            icon = painterResource(id = R.drawable.user_guide),
+            title = "How-To Guide",
+            iconColor = Turquoise,
+            textColor = Gray,
+            arrowColor = Turquoise,
+            onClick = onNavigateToHowTo
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Card(
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column {
-                SettingsRow(
-                    icon = rememberVectorPainter(image = Icons.Default.Info),
-                    title = "Source Code on GitHub",
-                    iconColor = Turquoise,
-                    textColor = Gray,
-                    arrowColor = Turquoise,
-                    trailingIcon = Icons.AutoMirrored.Filled.ExitToApp,
-                    onClick = {
-                        uriHandler.openUri("https://github.com/zaytiri/LeafAndLog")
-                    }
-                )
+        SettingsRow(
+            icon = rememberVectorPainter(image = Icons.Default.Info),
+            title = "Source Code on GitHub",
+            iconColor = Turquoise,
+            textColor = Gray,
+            arrowColor = Turquoise,
+            trailingIcon = Icons.AutoMirrored.Filled.ExitToApp,
+            onClick = {
+                uriHandler.openUri("https://github.com/zaytiri/LeafAndLog")
             }
-        }
+        )
+
+        DataBackupSection()
     }
 }
 
@@ -123,38 +106,47 @@ fun SettingsRow(
     arrowColor: Color,
     isBold: Boolean = false,
     trailingIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        modifier = Modifier.fillMaxWidth()
     ) {
-        Icon(
-            painter = icon,
-            contentDescription = null,
-            tint = iconColor,
-            modifier = Modifier.size(24.dp)
-        )
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .clickable(onClick = onClick)
+                    .padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painter = icon,
+                    contentDescription = null,
+                    tint = iconColor,
+                    modifier = Modifier.size(24.dp)
+                )
 
-        Text(
-            text = title,
-            fontSize = 16.sp,
-            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            color = textColor,
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 16.dp)
-        )
+                Text(
+                    text = title,
+                    fontSize = 16.sp,
+                    fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
+                    color = textColor,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 16.dp)
+                )
 
-        Icon(
-            imageVector = trailingIcon,
-            contentDescription = "Navigate",
-            tint = arrowColor,
-            modifier = Modifier.size(20.dp)
-        )
+                Icon(
+                    imageVector = trailingIcon,
+                    contentDescription = "Navigate",
+                    tint = arrowColor,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
     }
 }
