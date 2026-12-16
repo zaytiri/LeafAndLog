@@ -1,5 +1,7 @@
 # Leaf&Log
 
+[![Downloads](https://img.shields.io/github/downloads/zaytiri/LeafAndLog/total?style=for-the-badge&color=brightgreen)](https://github.com/zaytiri/LeafAndLog/releases)
+
 Leaf&Log is a simple and clean app designed to help you stay mindful of your eating habits. It acts
 as your personal food diary, allowing you to log what you eat every day, keep track of ingredients,
 and easily monitor your nutrition with a clear health score and statistics.
