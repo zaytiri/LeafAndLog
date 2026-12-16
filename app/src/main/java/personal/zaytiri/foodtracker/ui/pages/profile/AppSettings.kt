@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -53,6 +55,7 @@ fun SettingsPage(
             .fillMaxSize()
             .padding(top = 8.dp, start = 18.dp, end = 18.dp, bottom = 18.dp)
             .background(LightGray)
+            .verticalScroll(rememberScrollState())
     ) {
 
         PageTitle(
