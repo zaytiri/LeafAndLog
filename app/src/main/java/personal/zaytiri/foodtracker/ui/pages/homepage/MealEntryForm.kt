@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePickerDialog
@@ -78,6 +79,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -93,6 +95,7 @@ import personal.zaytiri.foodtracker.domain.ai.analyzeMealTag
 import personal.zaytiri.foodtracker.domain.models.MealModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.generateNewId
 import personal.zaytiri.foodtracker.domain.models.TagModel
+import personal.zaytiri.foodtracker.ui.configurations.AiPreferences
 import personal.zaytiri.foodtracker.ui.pages.reusablecomponents.ShowFilterChipsRow
 import personal.zaytiri.foodtracker.ui.theme.Black
 import personal.zaytiri.foodtracker.ui.theme.DarkTurquoise
@@ -653,35 +656,109 @@ fun MealTagAiAnalysis(
     onSetTag: (TagModel) -> Unit,
     onShowMessage: (String) -> Unit
 ) {
-
+    val context = LocalContext.current
     val featureFlagProvider = LocalFeatureFlagProvider.current
     val scope = rememberCoroutineScope()
 
-    //need to test it after refactoring
+    var showDialog by remember { mutableStateOf(false) }
+    var dialogTitle by remember { mutableStateOf("") }
+    var dialogMessage by remember { mutableStateOf("") }
+
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            containerColor = Color.White,
+            shape = RoundedCornerShape(16.dp),
+            title = {
+                Text(
+                    text = dialogTitle,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Turquoise,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    text = dialogMessage,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Black
+                )
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(
+                    onClick = { showDialog = false },
+                    colors = ButtonDefaults.textButtonColors(contentColor = Turquoise)
+                ) {
+                    Text("Dismiss", fontWeight = FontWeight.Bold)
+                }
+            }
+        )
+    }
+
     if (featureFlagProvider.isAiAnalysisEnabled()) {
         IconButton(onClick = {
-            if (ingredients.isNotEmpty()) {
-                scope.launch {
-                    val response = analyzeMealTag(ingredients.joinToString(","), notes)
+            val aiPrefs = AiPreferences(context)
+            val apiKey = aiPrefs.getApiKey()
+            val modelName = aiPrefs.getModelName()
 
-                    if (response.contains(",")) {
-                        val tagName = response.split("|")[0]
-                        val reason = response.split("|")[1]
-                        val matchedTag =
-                            viewModel.tags.find {
-                                it.name.equals(
-                                    tagName,
-                                    ignoreCase = true
-                                )
-                            }
-                        if (matchedTag != null) {
-                            onSetTag(matchedTag)
-                            onShowMessage("$tagName: $reason")
-                        } else {
-                            onShowMessage("Analyzing the tag of the meal didn't work. Try again later.")
+            if (apiKey.isBlank()) {
+                onShowMessage("Please add your API key in Settings.")
+                return@IconButton
+            }
+
+            if (ingredients.isEmpty()) {
+                onShowMessage("At least one ingredient must be added.")
+                return@IconButton
+            }
+
+            scope.launch {
+                analyzeMealTag(
+                    apiKey = apiKey,
+                    modelName = modelName,
+                    ingredients = ingredients.joinToString(","),
+                    notes = notes
+                ).onSuccess { analysis ->
+                    val matchedTag =
+                        viewModel.tags.find {
+                            it.name.equals(
+                                analysis.category,
+                                ignoreCase = true
+                            )
                         }
+                    if (matchedTag != null) {
+                        onSetTag(matchedTag)
+                        dialogTitle = "Why ${matchedTag.name}?"
+                        dialogMessage = analysis.explanation
+                        showDialog = true
+                    } else {
+                        onShowMessage("Analyzing the tag of the meal didn't work. Try again later.")
                     }
                 }
+                    .onFailure { error ->
+                        val errorMessage = when {
+                            error.message?.contains("429") == true ||
+                                    error.message?.contains(
+                                        "quota",
+                                        ignoreCase = true
+                                    ) == true ||
+                                    error.message?.contains(
+                                        "max_tokens",
+                                        ignoreCase = true
+                                    ) == true ->
+                                "Rate limit reached. Try again depending on reset time for this AI model."
+
+                            error.message?.contains(
+                                "API_KEY_INVALID",
+                                ignoreCase = true
+                            ) == true ||
+                                    error.message?.contains("403") == true ->
+                                "Invalid API key. Add your key in Settings."
+
+                            else -> error.localizedMessage ?: "AI analysis failed. Try again."
+                        }
+                        onShowMessage(errorMessage)
+                    }
             }
         }) {
             Icon(
