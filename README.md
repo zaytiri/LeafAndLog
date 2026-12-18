@@ -29,6 +29,10 @@ and easily monitor your nutrition with a clear health score and statistics.
 - **Health Score & Statistics:** See your overall health score calculated from your meals, along
   with visual breakdowns of healthy and unhealthy choices.
 - **Quick Favorites:** Easily add meals using your saved favorites.
+- **AI Meal Tagging:** Integrated AI analysis to evaluate new meal ingredients and suggest the most
+  appropriate health label (Healthy, Moderately Healthy, Not Healthy)
+- **Local Data Backup:** Export and backup all your data locally on your device (including meal
+  pictures).
 
 ## Future Features
 
@@ -38,6 +42,5 @@ and easily monitor your nutrition with a clear health score and statistics.
 - **Weight Tracking:** Monitor and track your weight progress over time.
 - **Food & Ingredient Statistics:** View insights on your most frequent foods and ingredients.
 - **Photo Timeline:** Browse a visual timeline of your meals with photos.
-- **Local Data Backup:** Export and backup all your data locally on your device.
 - **Cloud Backup via Gmail:** Integrate with Gmail/Google account to securely store and restore
   cloud backups.
