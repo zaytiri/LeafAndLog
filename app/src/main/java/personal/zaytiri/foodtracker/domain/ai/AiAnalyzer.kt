@@ -56,4 +56,30 @@ suspend fun analyzeLastMonthsPatterns(meals: String): String {
     } catch (e: Exception) {
         "Error: ${e.localizedMessage}"
     }
-}
+}//suspend fun analyzeLastMonthsPatterns(meals: String): String {
+//    val prompt = """
+//        You are an expert nutrition coach. I will provide a list of my meals from the last 3 months.
+//    Each entry includes the date, the ingredients, and the initial health category.
+//
+//    Data: $meals
+//
+//    CATEGORIES:
+//    - PATTERN: Good and Bad eating patterns throughout the time period.
+//    - NEGATIVE TREND: Recurring bad ingredients in 'Not Healthy' meals.
+//    - TOP 3 WINS: 3 specific positive habits (combined into one sentence).
+//    - THE NEXT 6 MONTHS: One actionable change.
+//
+//    CONSTRAINTS:
+//        1. Use exactly this format: <PATTERN:text|NEGATIVE TREND:text|TOP 3 WINS:text|THE NEXT 6 MONTHS:text>
+//        2. For 'TOP 3 WINS', combine all three wins into one continuous sentence separated by semicolons.
+//
+//    Keep the tone encouraging, professional, and concise. Avoid medical jargon.
+//    """.trimIndent()
+//
+//    return try {
+//        val response = generativeModel.generateContent(prompt)
+//        response.text?.trim() ?: "Unknown"
+//    } catch (e: Exception) {
+//        "Error: ${e.localizedMessage}"
+//    }
+//}

@@ -34,7 +34,6 @@ import kotlinx.coroutines.launch
 import personal.zaytiri.foodtracker.LocalShowSnackbar
 import personal.zaytiri.foodtracker.LocalViewModel
 import personal.zaytiri.foodtracker.R
-import personal.zaytiri.foodtracker.domain.ai.analyzeLastMonthsPatterns
 import personal.zaytiri.foodtracker.domain.models.AiAnalysisModel
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatAnalysisResult
 import personal.zaytiri.foodtracker.domain.models.MealModel.Companion.formatMeals
@@ -129,7 +128,8 @@ fun AiAnalysis() {
                                 return@launch
                             }
 
-                            val analysis = analyzeLastMonthsPatterns(formattedMeals)
+//                            val analysis = analyzeLastMonthsPatterns(formattedMeals)
+                            val analysis = ""
                             val formattedResult = formatAnalysisResult(analysis)
 
                             if (formattedResult == null) {
