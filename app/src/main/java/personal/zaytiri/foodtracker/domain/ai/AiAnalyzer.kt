@@ -35,7 +35,6 @@ suspend fun analyzeMealTag(
            - Focuses on whole, unprocessed, or minimally processed foods.
            - Rich in lean proteins (chicken, fish, tofu, eggs), high fiber (vegetables, whole grains, legumes), and healthy fats (avocado, olive oil, nuts).
            - Free from added sugars, artificial additives, or excessive sodium.
-           - Cooking methods: steamed, grilled, baked, or raw.
         2. Moderately Healthy:
            - A balanced mix of nutritious foods with occasional moderate indulgences.
            - May contain refined carbohydrates (white rice, pasta, white bread), moderate amounts of cheese, dairy, or healthy meals cooked with extra butter, oil, or rich sauces.

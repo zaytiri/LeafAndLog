@@ -33,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Star
@@ -146,7 +147,6 @@ fun MealEntryForm(
     }
 
     var checked by remember { mutableStateOf(mealModel?.isFavorite ?: false) }
-
 
     val timePickerState = rememberTimePickerState(
         initialHour = timeOfMeal.hour,
@@ -385,21 +385,11 @@ fun MealEntryForm(
                 }
             )
 
-            OutlinedTextField(
-                value = notes,
-                onValueChange = { notes = it },
-                label = { Text("Notes") },
-                modifier = Modifier
-                    .fillMaxWidth(),
-                minLines = 3,
-                maxLines = 5,
-                textStyle = LocalTextStyle.current.copy(textAlign = TextAlign.Start),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Black,
-                    unfocusedTextColor = Black,
-                    focusedBorderColor = Turquoise,
-                    focusedLabelColor = Turquoise
-                )
+            NotesField(
+                notes,
+                onChange = {
+                    notes = it
+                }
             )
 
             ImageUploadScreen(
@@ -407,6 +397,72 @@ fun MealEntryForm(
                 onPickImage = { photoUri = it }
             )
         }
+    }
+}
+
+@Composable
+fun NotesField(
+    notes: String,
+    onChange: (String) -> Unit,
+) {
+    var showNotesInfoDialog by remember { mutableStateOf(false) }
+
+    OutlinedTextField(
+        value = notes,
+        onValueChange = { onChange(it) },
+        label = { Text("Notes") },
+        modifier = Modifier
+            .fillMaxWidth(),
+        minLines = 3,
+        maxLines = 5,
+        trailingIcon = {
+            IconButton(onClick = { showNotesInfoDialog = true }) {
+                Icon(
+                    imageVector = Icons.Default.Info,
+                    contentDescription = "Notes info",
+                    tint = Turquoise
+                )
+            }
+        },
+        textStyle = LocalTextStyle.current.copy(textAlign = TextAlign.Start),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = Black,
+            unfocusedTextColor = Black,
+            focusedBorderColor = Turquoise,
+            focusedLabelColor = Turquoise
+        )
+    )
+
+    if (showNotesInfoDialog) {
+        AlertDialog(
+            onDismissRequest = { showNotesInfoDialog = false },
+            containerColor = Color.White,
+            shape = RoundedCornerShape(16.dp),
+            title = {
+                Text(
+                    text = "Meal Notes Tips",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Turquoise,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    text = "Adding notes about how your meal was prepared and the quantities used helps give you a more accurate AI analysis on the appropriate health tag.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Black
+                )
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(
+                    onClick = { showNotesInfoDialog = false },
+                    colors = ButtonDefaults.textButtonColors(contentColor = Turquoise)
+                ) {
+                    Text("Got it", fontWeight = FontWeight.Bold)
+                }
+            }
+        )
     }
 }
 
@@ -438,7 +494,7 @@ fun IngredientTagInput(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            label = { Text("Add Ingredient") },
+            label = { Text("Add an ingredient") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -690,7 +746,7 @@ fun MealTagAiAnalysis(
                     onClick = { showDialog = false },
                     colors = ButtonDefaults.textButtonColors(contentColor = Turquoise)
                 ) {
-                    Text("Dismiss", fontWeight = FontWeight.Bold)
+                    Text("Got it", fontWeight = FontWeight.Bold)
                 }
             }
         )
