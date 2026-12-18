@@ -448,7 +448,8 @@ fun NotesField(
             },
             text = {
                 Text(
-                    text = "Adding notes about how your meal was prepared and the quantities used helps give you a more accurate AI analysis on the appropriate health tag.",
+                    text = "Add notes about how your meal was prepared, type of ingredients and the quantities used.\n" +
+                            "This helps give you a more accurate on the appropriate health tag, if AI analysis is used.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Black
                 )
@@ -802,7 +803,7 @@ fun MealTagAiAnalysis(
                                         "max_tokens",
                                         ignoreCase = true
                                     ) == true ->
-                                "Rate limit reached. Try again depending on reset time for this AI model."
+                                "Rate limit reached. Try again later depending on reset time for this AI model."
 
                             error.message?.contains(
                                 "API_KEY_INVALID",
@@ -818,8 +819,10 @@ fun MealTagAiAnalysis(
             }
         }) {
             Icon(
-                ImageVector.vectorResource(id = R.drawable.generative),
-                contentDescription = null
+                ImageVector.vectorResource(id = R.drawable.ai),
+                contentDescription = null,
+                tint = Turquoise,
+                modifier = Modifier.size(30.dp)
             )
         }
     }
